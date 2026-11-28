@@ -18,7 +18,7 @@ These run on local files only: no login is needed, and GitHub is reached only by
 ### Download the standard
 ```bash
 STD_REPO="${REPO_STANDARD_SOURCE:-wpgenius/wordpress-plugin-boilerplate}"
-STD_SHA="${REPO_STANDARD_SHA:-dfe798f5f5aa215ca3e8aa8b89f2daefc73a27d9}"   # pinned standard: boilerplate main after v2.0.10, runtime check own_screen (2026-11-27)
+STD_SHA="${REPO_STANDARD_SHA:-5f2cf92b12c8269a169f49e08417f778197349be}"   # pinned standard: boilerplate main after v2.0.10, deploy only the newest release (2026-11-28)
 STD="$(mktemp -d)/standard"
 if [ -n "${REPO_STANDARD_SOURCE:-}" ] && [ -z "${REPO_STANDARD_SHA:-}" ]; then
   echo "REPO_STANDARD_SOURCE needs REPO_STANDARD_SHA (a full commit SHA)"
@@ -122,7 +122,7 @@ If the user says no, drop it. Never send a report without showing it first.
   2. writes the version and changelog into the plugin header (or `style.css` for a theme) and `readme.txt`;
   3. commits that to `main`;
   4. tags it and publishes a GitHub release with the zip.
-- **Deploys:** `deploy.yml`, with an on/off switch. It deploys only while the repo variable `DEPLOY_ENABLED` is `true`, which is off by default. `DEPLOY_METHOD` picks the target: `ftps`, `ssh` or `wporg`.
+- **Deploys:** `deploy.yml`, with an on/off switch. It deploys only while the repo variable `DEPLOY_ENABLED` is `true`, which is off by default. `DEPLOY_METHOD` picks the target: `ftps`, `ssh` or `wporg`. An automatic deploy waits `DEPLOY_DELAY_MINUTES` (default 15) and deploys only if its release is still the newest, so when several PRs merge in a row, only the last release deploys. Manual runs deploy at once.
 - **Linked issue check:** `linked-issue.yml`. A PR must close an issue, and the release changelog is built from those issues. It has an on/off switch, the repo variable `REQUIRE_LINKED_ISSUE`: on unless it is `false`. When off, the check still runs but always passes (so the required check stays green), and the changelog uses PR titles. On is the standard; off suits repos that don't want an issue for every PR.
 - **Dependabot** for GitHub Actions.
 - **Recorded standard:** `.github/standard-version` holds the full commit of the standard the repo last took (written by adopt and new), so a later adopt run lists exactly what changed upstream since.

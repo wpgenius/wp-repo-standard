@@ -64,7 +64,7 @@ Run them with the repo's own `bin/presubmit/run.sh` (the boilerplate's, added by
 ```bash
 bin/presubmit/run.sh          # all checks; or: pcp, runtime
 ```
-It packages the plugin with `.distignore`, runs Plugin Check with every static check (experimental ones included) and the `WP_DEBUG` runs on the "Requires PHP" version and the newest PHP, and writes the results to `release/presubmit/`. Read the header comment of `run.sh` for what it needs (Node and a network connection) and say so before running it. Read the result files, not only the exit code.
+`--strict` exits 1 on any failure, as the CI `presubmit` job runs it. It packages the plugin with `.distignore`, runs Plugin Check with every static check (experimental ones included) and the `WP_DEBUG` runs on the "Requires PHP" version and the newest PHP, and writes the results to `release/presubmit/`. Read the header comment of `run.sh` for what it needs (Node and a network connection) and say so before running it. Read the result files, not only the exit code.
 
 Before trusting the results, check `bin/presubmit/plugin.php` describes this plugin (adopt step 4, "Adapt them to this plugin"): one that still renders the boilerplate's example blocks and shortcode proves nothing about this plugin. Write it first, as its own issue. A repo with older, plugin-specific copies of the scripts gets the generic ones from the standard plus its own `plugin.php`.
 

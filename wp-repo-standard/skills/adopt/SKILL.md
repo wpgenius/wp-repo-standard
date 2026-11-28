@@ -96,6 +96,7 @@ Create a branch from an up-to-date default branch, e.g. `git switch -c repo-stan
     - The `src/` and `tests/` rules (FileName exclusions, test-only comment rules, the test bootstraps) are for the boilerplate's autoloaded layout: drop them, or point them at this plugin's folders, for a classic `includes/class-*.php` plugin.
   - **Fit `ci.yml` to this plugin.** The boilerplate's file tests the boilerplate's own layout. Remove what doesn't apply, and remove the same job names from the `needs:` list of the final `ci` job (otherwise it waits on jobs that don't exist):
     - `rename`: always remove; it tests the boilerplate's `bin/rename.sh`.
+    - `presubmit`: keep it when the pre-submission checks are copied (it runs `bin/presubmit/run.sh --strict`), but remove its step "Boilerplate only - rename before checking". Without the checks, remove the job.
     - Unit tests: without them (audit's "Code shape"), remove `composer test` from the PHP job and name it "PHP <version> syntax"; in `composer.json` drop `phpunit/phpunit`, `brain/monkey`, `yoast/phpunit-polyfills`, the `test` script and `autoload-dev`; don't copy `phpunit.xml.dist`, `tests/bootstrap.php`, `tests/TestCase.php` or `tests/Unit`.
     - `integration`: remove unless the plugin has integration tests (`tests/Integration`, `phpunit-integration.xml.dist`).
     - `js-css-lint`: without a build step, remove its `npm run build` and "build/ is committed" steps and rename it "JS/CSS lint"; without any JS or CSS, remove the job.
