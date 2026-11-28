@@ -116,7 +116,7 @@ Create a branch from an up-to-date default branch, e.g. `git switch -c repo-stan
   - When a step returns `WP_Error` (`media_handle_sideload()`, `wp_insert_post()` and the like), `throw new Exception(...)` with its message, so the blueprint fails visibly instead of opening an empty demo.
   - Before the PR, ask the user to try the blueprint in WordPress Playground and check the landing page shows the sample content. Playground's documentation explains how to load a blueprint that isn't pushed yet; the hosted site can't fetch a `localhost` `blueprint-url`. Until the repo has a release, the zip step has nothing to install, so the full blueprint can only be tried after the first release.
 - **Slug:** if the audit says the repo name isn't a valid slug, `PLUGIN_SLUG` must be set (step 7).
-- **README:** add a short "How changes ship" section, adapted from the boilerplate's.
+- **README:** add a short "How changes ship" section, adapted from the boilerplate's, and the badges from "README badges" in the rules.
 
 ## 5. Verify before pushing
 - **Script syntax:** run `bash -n` on every `.github/scripts/*.sh` and on `bin/setup-github.sh`, and `actionlint` if it's installed.

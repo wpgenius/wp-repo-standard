@@ -114,6 +114,26 @@ Then, with the user's yes:
 
 If the user says no, drop it. Never send a report without showing it first.
 
+### README badges
+One line of badges under the README's title, in this order. Replace `OWNER/REPO` and `<slug>`, and keep only the ones that apply:
+```markdown
+[![Latest release](https://img.shields.io/github/v/release/OWNER/REPO)](https://github.com/OWNER/REPO/releases/latest)
+[![CI](https://github.com/OWNER/REPO/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/REPO/actions/workflows/ci.yml)
+[![Release](https://github.com/OWNER/REPO/actions/workflows/release.yml/badge.svg)](https://github.com/OWNER/REPO/actions/workflows/release.yml)
+[![Deploy](https://github.com/OWNER/REPO/actions/workflows/deploy.yml/badge.svg)](https://github.com/OWNER/REPO/actions/workflows/deploy.yml)
+[![License: GPL v2+](https://img.shields.io/badge/license-GPL--2.0--or--later-blue)](LICENSE)
+[![Try it in your browser](https://img.shields.io/badge/WordPress_Playground-Try_it_in_your_browser-3858e9?logo=wordpress)](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/OWNER/REPO/main/.wordpress-org/blueprints/blueprint.json)
+[![WordPress.org](https://img.shields.io/wordpress/plugin/v/<slug>?label=WordPress.org)](https://wordpress.org/plugins/<slug>/)
+[![WordPress tested](https://img.shields.io/wordpress/plugin/tested/<slug>)](https://wordpress.org/plugins/<slug>/)
+[![Active installs](https://img.shields.io/wordpress/plugin/installs/<slug>)](https://wordpress.org/plugins/<slug>/)
+```
+- **CI:** only when the repo has `ci.yml`. **Deploy:** only while `DEPLOY_ENABLED` is `true` (otherwise it shows no runs).
+- **License:** the plugin's own licence from its header (`GPL-3.0-or-later` gives `GPL--3.0--or--later` in the badge URL, with `-` doubled).
+- **Playground:** only for a public repo with the demo blueprint.
+- **WordPress.org version, tested and active installs:** only for a plugin listed there. Check with `curl -fsS "https://api.wordpress.org/plugins/info/1.2/?action=plugin_information&request%5Bslug%5D=<slug>" 2>/dev/null | grep -o '"slug"'`: no output means it isn't listed yet; submit adds them once it's live.
+- **Private repo:** keep only the workflow badges (CI, Release, Deploy), which show to people with access, and the licence. shields.io can't read a private repo's releases.
+- Keep badges the README already has; add the missing ones and fix wrong links.
+
 ## What the standard gives a repo
 
 - **Ignore files:** `.gitignore`, plus `.distignore`, which decides what ships (the zip and deploys).
