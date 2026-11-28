@@ -71,7 +71,7 @@ Before trusting the results, check `bin/presubmit/plugin.php` describes this plu
 If the repo has no `bin/presubmit/`, say which checks couldn't run, and offer to add the scripts through `/wp-repo-standard:adopt`. Report every result with numbers (checks run, errors, warnings, notices).
 
 ## 4. Fix
-Follow the working rules: one issue per finding, all fixes in one PR, merge only when the user asks. Title each issue as the changelog line it becomes. Each fix gets tested before the PR (the checks in step 3, or the part of them it affects).
+Follow the working rules: one issue per finding, all fixes in one PR, merge only when the user asks. Title each issue as the changelog line it becomes, and create dev-only issues (CI, tooling, images, docs) with `--label changelog:skip` so they stay out of the changelog. Each fix gets tested before the PR (the checks in step 3, or the part of them it affects).
 
 After the merge, the release workflow publishes the new version and its zip. Run steps 2–3 on that release's zip before telling the user it's ready.
 
@@ -83,15 +83,19 @@ After the merge, the release workflow publishes the new version and its zip. Run
 - **Optional, screenshots:** if the readme lists screenshots, the images go in `.wordpress-org/` as `screenshot-1.png` and so on, matching the captions in order.
 
 ## 6. After approval
-The review team emails the SVN address `https://plugins.svn.wordpress.org/<slug>/`. Then:
+Two emails arrive: the review team's (with the reviewed zip's hash and a Playground link) and an automatic one. No reply is needed. Commit access starts within an hour. The SVN address is `https://plugins.svn.wordpress.org/<slug>/`, and the SVN username is the WordPress.org username: case-sensitive, never the email. The reviewed version may be older than the latest release; deploying the latest is fine.
+
+The user's own steps: set the SVN password, add plugins@wordpress.org to their email allowlist, and follow make.wordpress.org/plugins. Then:
 1. **SVN password:** the user creates it on their WordPress.org profile (Account & Security). It's separate from the login.
-2. **Secrets:** the user adds `SVN_USERNAME` (WordPress.org username) and `SVN_PASSWORD` as repo secrets. You never handle the password; give them `gh secret set SVN_PASSWORD --repo OWNER/REPO`, which prompts for the value, or point them to Settings → Secrets and variables → Actions.
+2. **Secrets:** `gh secret set SVN_USERNAME --repo OWNER/REPO --body <username>` can run anywhere. `gh secret set SVN_PASSWORD --repo OWNER/REPO` prompts for the value, so the user runs it in a real terminal (the app's Terminal panel or the system one), never in a shell without a TTY and never by pasting the password into the chat. Confirm both with `gh secret list` (names and update times only); never read the terminal for it.
 3. **Variables:** `gh variable set DEPLOY_METHOD --body wporg`, and `WPORG_SLUG` only if the WordPress.org slug differs from `PLUGIN_SLUG` or the repo name.
-4. **Directory images** in `.wordpress-org/`, through an issue and PR: `icon-128x128.png` and `icon-256x256.png`, `banner-772x250.png` and `banner-1544x500.png`, and the screenshots. The deploy uploads them to SVN `assets/`.
-5. **Test the connection:** run the Deploy workflow by hand with "deploy" unticked. It only checks SVN access.
+4. **Directory images:** make them with `/wp-repo-standard:assets` (icon, banner, screenshots in `.wordpress-org/`). The deploy uploads them to SVN `assets/`, but only when it runs: `.wordpress-org/` isn't in the zip, so a PR that changes only images makes no release and no deploy. After merging one, run Deploy by hand for the latest release with "deploy" ticked, or say they go out with the next release.
+5. **Test the connection:** run the Deploy workflow by hand with "deploy" unticked. It checks that the slug's SVN repo exists, which is publicly readable; check the workflow's own output for whether it also tests the password. If it doesn't, a wrong password only shows on the first real deploy, which then fails with an authorization error and changes nothing.
 6. **Switch on:** `gh variable set DEPLOY_ENABLED --body true`, with the user's yes, then run Deploy for the latest release with "deploy" ticked. From then on, every release deploys to WordPress.org on its own.
 
 Check the Deploy run once and report the result, and the plugin page `https://wordpress.org/plugins/<slug>/` once it's live.
+
+**Renaming after approval:** only the slug is fixed; the display name can change in a normal release (with deploys on, it goes live by itself). Change the title everywhere it shows: the plugin header `Plugin Name:`, the readme title, the README heading, the GitHub repo description and topics, `composer.json` and `package.json` descriptions, `block.json` titles, widget titles (for example Elementor), admin menu labels, notices and the demo blueprint. Leave code names alone (slug, Text Domain, classes, JS globals, CSS classes, test namespaces) and earlier changelog entries. The "never Gutenberg" rule covers the GitHub repo description too.
 
 ## Last: report problems with this plugin
 If this run hit problems in the plugin or the standard (not in the repo), follow "Report problems with this plugin" in the rules.

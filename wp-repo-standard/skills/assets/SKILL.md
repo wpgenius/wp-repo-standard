@@ -1,0 +1,48 @@
+---
+name: assets
+description: Make or refresh a WordPress plugin's directory images in .wordpress-org/ - the icon, the banner and the screenshots that match readme.txt's captions - from a local site and headless Chrome, then ship them through an issue and PR. Use when the user runs /wp-repo-standard:assets, or asks for WordPress.org icons, banners or screenshots, at launch or after a UI change.
+argument-hint: "[icon | banner | screenshots, default: all; path to repo]"
+---
+
+# /wp-repo-standard:assets
+
+First read `${CLAUDE_PLUGIN_ROOT}/rules.md`, and follow it throughout.
+
+Work in the repo given as `$ARGUMENTS`, or in the current folder. Make what the arguments name (`icon`, `banner`, `screenshots`), or all three. Everything you draw is a **draft**: show it to the user and change it until they approve; never ship images they haven't seen.
+
+## 1. What's needed
+Files in `.wordpress-org/` (the repo's deploy uploads them to the WordPress.org SVN `assets/` folder; `.distignore` keeps them out of the zip):
+
+| File | Size | Notes |
+|---|---|---|
+| `icon-128x128.png`, `icon-256x256.png` | square | The same design at both sizes; readable at 32px. |
+| `banner-772x250.png`, `banner-1544x500.png` | 772×250 and 1544×500 | Text and key art away from the bottom-left corner, where the directory overlays the plugin name. |
+| `screenshot-1.png`, `screenshot-2.png`, … | any size, same width throughout | One per caption under `== Screenshots ==` in `readme.txt`, in the same order. |
+
+List what exists, what's missing, and which screenshots no longer match the plugin (after a UI change). Original artwork only: never another product's logo, the WordPress logo or a trademark.
+
+## 2. Icon and banner
+Draw them as SVG, simple and flat, in the plugin's colours if it has them. Render each to the exact PNG size with the installed Chrome in headless mode (no browser download): put the SVG in an HTML page sized to the image, then screenshot it at that window size, for example on macOS:
+```bash
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars \
+  --default-background-color=00000000 --window-size=256,256 --screenshot="$OUT/icon-256x256.png" "file://$PAGE"
+```
+(`google-chrome` or `chromium` on Linux.) Write the pages and drafts to the scratchpad, not the repo, until approved. Check each PNG's size with `sips -g pixelWidth -g pixelHeight` (macOS) or `file`.
+
+## 3. Screenshots
+1. **A site that shows the plugin:** start the repo's local environment the way its README says (its Docker setup, or WordPress Playground with the demo blueprint, following Playground's own documentation). The blueprint's sample content makes the shots realistic; use placeholder names, never client data.
+2. **Clean up the page before each shot**, with a small local-only mu-plugin in that site (never in the repo):
+   - **Admin bar:** Playground's `login: true` logs in every visitor, so front-end shots show the admin bar: `add_filter( 'show_admin_bar', '__return_false' );`. A lightbox or full-screen view can still leave a 32px strip from the `admin-bar` body class; remove it there too.
+   - **Block editor welcome guide:** dismiss it with `wp.data.dispatch( 'core/preferences' ).set( 'core/edit-post', 'welcomeGuide', false )`, added to the block editor with `wp_add_inline_script()`. To show a block's settings, select it the same way: `wp.data.dispatch( 'core/block-editor' ).selectBlock( clientId )`.
+   - **Elementor:** close its promo dialogs and the Structure panel before an editor shot.
+3. **Take each shot** with headless Chrome, as for the icon (`--window-size=1400,1100 --virtual-time-budget=9000` lets scripts and animations settle), one per caption, in caption order. Crop with `sips --cropToHeightWidth` if needed. Headless Chrome won't go narrower than about 500px, so check mobile views in a real browser instead.
+4. **Check them against the captions:** each shows what its caption says, with no debug output, notices or personal data, and readable text.
+
+## 4. Ship them
+With the user's yes:
+1. One issue, created with `--label changelog:skip` (images aren't a user-facing change), titled for example "Update the WordPress.org directory images".
+2. A branch and PR with the files in `.wordpress-org/`, closing it. Merge only when the user asks.
+3. **After the merge:** `.wordpress-org/` isn't in the zip, so the merge makes no release and no deploy. If WordPress.org deploys are on (`DEPLOY_ENABLED=true`, `DEPLOY_METHOD=wporg`), run the Deploy workflow by hand for the latest release with "deploy" ticked, to upload them now; otherwise they go out with the next release. Check the run once and report it.
+
+## Last: report problems with this plugin
+If this run hit problems in the plugin or the standard (not in the repo), follow "Report problems with this plugin" in the rules.

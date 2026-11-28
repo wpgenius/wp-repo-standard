@@ -1,6 +1,6 @@
 # Repo standard: shared rules
 
-`/wp-repo-standard:new`, `/wp-repo-standard:adopt` and `/wp-repo-standard:submit` follow these rules, and each ends with "Report problems with this plugin".
+`/wp-repo-standard:new`, `/wp-repo-standard:adopt`, `/wp-repo-standard:submit` and `/wp-repo-standard:assets` follow these rules, and each ends with "Report problems with this plugin".
 **The user's own instructions win:** if their CLAUDE.md or messages say otherwise, follow them.
 
 ## Source of the standard
@@ -87,6 +87,7 @@ If `gh` is missing, not signed in, or not an admin (common in cloud sessions), d
 - **Issues and PRs:** one GitHub issue per change. All changes from one request go in one PR that closes every issue, with one `Closes #N` line per issue. Squash-merge.
   - In a repo whose linked-issue switch is off (`REQUIRE_LINKED_ISSUE=false`), PRs need no issue and the release changelog uses PR titles instead. Open issues anyway unless the user says not to, and always write PR titles that read well as changelog lines.
   - A risky change unrelated to the rest (e.g. code restructuring) gets its own PR, so it can be reverted alone.
+  - Issue titles become changelog lines, so write them for users. Create dev-only issues (CI, tooling, directory images, docs) with `--label changelog:skip` from the start, in a repo whose release script has that label, so they stay out of the changelog.
 - **Skip markers:** never write `[skip ci]`, `[ci skip]`, `[no ci]`, `[skip actions]` or `[actions skip]` in a PR title or body, not even quoted. The squash commit inherits it and GitHub then skips every workflow, including the release.
 - **`main`:** never push to it directly. The only exception is the very first commit of a brand-new repo in `/wp-repo-standard:new`.
 - **Secrets:** never ask the user to paste a secret value into the chat. Give them the exact `gh secret set NAME --repo OWNER/REPO` command to run themselves.
