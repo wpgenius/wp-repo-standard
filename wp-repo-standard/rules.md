@@ -87,7 +87,11 @@ If `gh` is missing, not signed in, or not an admin (common in cloud sessions), d
 - **Issues and PRs:** one GitHub issue per change. All changes from one request go in one PR that closes every issue, with one `Closes #N` line per issue. Squash-merge.
   - In a repo whose linked-issue switch is off (`REQUIRE_LINKED_ISSUE=false`), PRs need no issue and the release changelog uses PR titles instead. Open issues anyway unless the user says not to, and always write PR titles that read well as changelog lines.
   - A risky change unrelated to the rest (e.g. code restructuring) gets its own PR, so it can be reverted alone.
-  - Issue titles become changelog lines, so write them for users. Create dev-only issues (CI, tooling, directory images, docs) with `--label changelog:skip` from the start, in a repo whose release script has that label, so they stay out of the changelog.
+  - Issue titles become changelog lines, so write them for users, as plain sentences without a type word in front (the release adds it).
+  - **One type label on every issue**, which the release turns into the line's prefix: `enhancement` (Enhancement:), `fix` or `bug` (Fix:), `maintenance` (Maintenance:), `security` (Security:). Lines are grouped in that order under a dated heading, `= X.Y.Z - YYYY-MM-DD =`.
+  - **Dev-only issues** (CI, tooling, directory images, docs) also get `changelog:skip`, so they stay out of the changelog. It hides the line, not the release: a change to anything in the zip, `readme.txt` included, still makes a release and, with deploys on, an update for every user.
+  - **`release:skip`** on a PR holds a zip change back: no release, and it ships with the next real one. Use it for readme-only edits and other changes users needn't get on their own.
+  - These labels need a repo whose release script supports them (`grep -n release:skip .github/scripts/release-plan.sh`); older repos get it on their next adopt run. `setup-github.sh` creates the labels.
 - **Skip markers:** never write `[skip ci]`, `[ci skip]`, `[no ci]`, `[skip actions]` or `[actions skip]` in a PR title or body, not even quoted. The squash commit inherits it and GitHub then skips every workflow, including the release.
 - **`main`:** never push to it directly. The only exception is the very first commit of a brand-new repo in `/wp-repo-standard:new`.
 - **Secrets:** never ask the user to paste a secret value into the chat. Give them the exact `gh secret set NAME --repo OWNER/REPO` command to run themselves.

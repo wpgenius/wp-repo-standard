@@ -40,7 +40,7 @@ Draw them as SVG, simple and flat, in the plugin's colours if it has them. Rende
 
 ## 4. Ship them
 With the user's yes:
-1. One issue, created with `--label changelog:skip` (images aren't a user-facing change), titled for example "Update the WordPress.org directory images".
+1. One issue, created with `--label maintenance --label changelog:skip` (images aren't a user-facing change), titled for example "Update the WordPress.org directory images".
 2. A branch and PR with the files in `.wordpress-org/`, closing it. Merge only when the user asks.
 3. **After the merge:** `.wordpress-org/` isn't in the zip, so the merge makes no release and no deploy. If WordPress.org deploys are on (`DEPLOY_ENABLED=true`, `DEPLOY_METHOD=wporg`), run the Deploy workflow by hand for the latest release with "deploy" ticked, to upload them now; otherwise they go out with the next release. Check the run once and report it.
 

@@ -50,7 +50,7 @@ Ask everything in one round, with the recommended answer first. A question tool 
 - **readme.txt details:** only if the repo has no `readme.txt`. The WordPress.org username(s) for `Contributors` (optional; leave a placeholder if none), and confirm `Requires at least`, `Requires PHP` and `Tested up to` (offer values from the README or code, and the latest WordPress from the audit).
 
 ## 3. Issues
-Create one issue per change you'll actually make. Each body says what's wrong now and the expected outcome. A typical set:
+Create one issue per change you'll actually make, each with one type label (these are mostly `maintenance`). Each body says what's wrong now and the expected outcome. A typical set:
 - **Standard ignore files:** `.gitignore`, and `.distignore` deciding what ships.
 - **Automatic releases:** `release.yml` and `.github/scripts/`, including the `readme.txt` Stable tag and changelog.
 - **Deploy workflow:** off by default, naming the chosen target.
@@ -84,6 +84,7 @@ Create a branch from an up-to-date default branch, e.g. `git switch -c repo-stan
   - If the file is missing, create one in WordPress readme format from the header fields and the answers in step 2. Seed `== Changelog ==` with the earlier versions you can find in tags or commit messages, newest first, so the history isn't lost.
   - An entry for the current header version may stay: with no tags, the first release is that version, and the release keeps an existing `= X.Y.Z =` entry instead of adding a second one.
   - Keep every existing changelog entry.
+  - **Changelog style:** generated entries look like `= X.Y.Z - YYYY-MM-DD =` with lines such as `* Fix: …`, from issue titles and type labels. Compare with the existing entries: if they use other prefixes ("New:", "Fixed:") or another date format, tell the user how new entries will look next to them, and let them choose to keep the old entries as they are or reword them in this PR.
 - **Header `Version:`** must be `X.Y.Z`. Fix it if it isn't, and say so.
 - **Plain blocks** (the audit's "Code shape" found `block.json` in `blocks/` and no build): in the merged `.distignore`, comment out `/blocks` with a note (`# /blocks  - kept: this plugin's blocks are plain JS, no build step`). This is the one allowed edit to the standard part. Exclude only what really is source, if anything.
 - **Tooling group** (if chosen):

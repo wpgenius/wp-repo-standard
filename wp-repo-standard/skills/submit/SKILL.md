@@ -44,7 +44,7 @@ Read every PHP file, the JS sources, `block.json` files, the plugin header and `
 - **Plugin URI** differs from **Author URI**; WordPress.org's upload form refuses them when equal.
 - **Contributors:** each is a real WordPress.org username (`https://profiles.wordpress.org/<name>/` exists).
 - **Tested up to** is the current WordPress version; **Stable tag** equals the header `Version:`; at most 5 tags.
-- **Changelog wording:** release changelog lines come from issue titles. Look at the titles of recent closed issues: they're user-facing, so no "Gutenberg" and no CI or tooling noise. Reword such issues before the next release, or label dev-only ones `changelog:skip`, which the standard's release script leaves out of the changelog (`setup-github.sh` creates the label; check the repo's `release-plan.sh` has it, else update it through adopt).
+- **Changelog wording:** release changelog lines come from issue titles plus a type prefix from the issue's label (see the working rules). Look at recent closed issues: titles are user-facing, so no "Gutenberg" and no CI or tooling noise, and each has one type label. Reword or relabel before the next release; dev-only ones get `changelog:skip`. A readme-only fix still releases and deploys unless its PR has `release:skip`.
 
 **Licences**
 - The plugin is GPL-2.0-or-later or compatible, with a licence file.
@@ -71,7 +71,7 @@ Before trusting the results, check `bin/presubmit/plugin.php` describes this plu
 If the repo has no `bin/presubmit/`, say which checks couldn't run, and offer to add the scripts through `/wp-repo-standard:adopt`. Report every result with numbers (checks run, errors, warnings, notices).
 
 ## 4. Fix
-Follow the working rules: one issue per finding, all fixes in one PR, merge only when the user asks. Title each issue as the changelog line it becomes, and create dev-only issues (CI, tooling, images, docs) with `--label changelog:skip` so they stay out of the changelog. Each fix gets tested before the PR (the checks in step 3, or the part of them it affects).
+Follow the working rules: one issue per finding, all fixes in one PR, merge only when the user asks. Title each issue as the changelog line it becomes, give it one type label (`fix`, `enhancement`, `maintenance` or `security`), and create dev-only issues (CI, tooling, images, docs) with `changelog:skip` too. Each fix gets tested before the PR (the checks in step 3, or the part of them it affects).
 
 After the merge, the release workflow publishes the new version and its zip. Run steps 2–3 on that release's zip before telling the user it's ready.
 
