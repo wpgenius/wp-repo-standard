@@ -93,7 +93,7 @@ The user's own steps: set the SVN password, add plugins@wordpress.org to their e
 5. **Test the connection:** run the Deploy workflow by hand with "deploy" unticked. It checks that the slug's SVN repo exists, which is publicly readable; check the workflow's own output for whether it also tests the password. If it doesn't, a wrong password only shows on the first real deploy, which then fails with an authorization error and changes nothing.
 6. **Switch on:** `gh variable set DEPLOY_ENABLED --body true`, with the user's yes, then run Deploy for the latest release with "deploy" ticked. From then on, every release deploys to WordPress.org on its own.
 
-Check the Deploy run once and report the result, and the plugin page `https://wordpress.org/plugins/<slug>/` once it's live.
+Check the Deploy run once and report the result, and the plugin page `https://wordpress.org/plugins/<slug>/` once it's live. Then add the WordPress.org badges and the Deploy badge to the README ("README badges" in the rules), through an issue labelled `maintenance` and `changelog:skip`.
 
 **Renaming after approval:** only the slug is fixed; the display name can change in a normal release (with deploys on, it goes live by itself). Change the title everywhere it shows: the plugin header `Plugin Name:`, the readme title, the README heading, the GitHub repo description and topics, `composer.json` and `package.json` descriptions, `block.json` titles, widget titles (for example Elementor), admin menu labels, notices and the demo blueprint. Leave code names alone (slug, Text Domain, classes, JS globals, CSS classes, test namespaces) and earlier changelog entries. The "never Gutenberg" rule covers the GitHub repo description too.
 

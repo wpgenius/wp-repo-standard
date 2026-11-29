@@ -2,6 +2,10 @@
 
 Written by the release workflow: one entry per release, one line per issue it closed.
 
+## 1.1.21 (2026-11-28)
+
+* README badges after adopt and new (#84)
+
 ## 1.1.20 (2026-11-28)
 
 * Pin the standard to boilerplate main after #121 and #123 (#80)
