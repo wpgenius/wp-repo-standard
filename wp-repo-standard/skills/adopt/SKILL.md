@@ -165,6 +165,7 @@ Check CI once and report. Merge only when asked. After the merge, check the Rele
 
 ## Already on the standard?
 Run this again to update. Update the plugin first: its version decides which standard is pinned.
+- **New labels:** the standard's labels change over time (type labels, `changelog:skip`, `release:skip`). Run `bin/setup-github.sh` again in an update run (step 7, with the user's yes): it creates the missing ones and keeps the rest.
 - **With `.github/standard-version`:** the audit's "Recorded standard" check lists every file the standard changed since, tooling files included. Replace the copied files, carry the change into fitted files, merge the merged ones again, and update `.github/standard-version` in the same PR.
 - **Without it** (adopted before plugin 1.1.17): use section 6's comparison with the names swapped to find real standard changes, then write the record in the same PR.
 
