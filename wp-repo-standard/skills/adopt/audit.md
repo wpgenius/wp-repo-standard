@@ -84,9 +84,11 @@ for f in .github/workflows/ci.yml composer.json phpcs.xml.dist phpstan.neon.dist
   [ -f "$STD/$f" ] || continue
   if [ ! -f "$f" ]; then echo "missing  $f"; elif cmp -s "$STD/$f" "$f"; then echo "same     $f"; else echo "differs  $f"; fi
 done
-[ -d bin/presubmit ] && { [ -f bin/presubmit/plugin.php ] && echo "present  bin/presubmit/plugin.php" || echo "missing  bin/presubmit/plugin.php"; }
+for f in bin/presubmit/plugin.php bin/presubmit/accepted-warnings.txt; do
+  [ -d bin/presubmit ] && { [ -f "$f" ] && echo "present  $f" || echo "missing  $f"; }
+done
 ```
-- **Copied unchanged** (`bin/presubmit/run.sh`, `activate.php`, `plugin-check.php`, `runtime.php`, `bin/asset-guard.js`): `differs` means take the standard's file. `bin/presubmit/plugin.php` is per plugin: only report it missing.
+- **Copied unchanged** (`bin/presubmit/run.sh`, `activate.php`, `plugin-check.php`, `runtime.php`, `bin/asset-guard.js`): `differs` means take the standard's file. `bin/presubmit/plugin.php` and `bin/presubmit/accepted-warnings.txt` are per plugin: only report them missing.
 - **Fitted files differ by design**, because they carry the plugin's names and its own steps. When section 5 has a recorded standard, its list says which changed upstream. Without one, compare with the boilerplate's names swapped for the plugin's, so only real standard changes are left (set `SLUG` to the Text Domain and `PREFIX` to the plugin's prefix):
   ```bash
   SLUG=acme-events PREFIX=acme_events
