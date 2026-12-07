@@ -18,7 +18,7 @@ Source of the **WP Repo Standard** Claude Code plugin: `/wp-repo-standard:adopt`
 | `.github/` | CI, the release workflow and its scripts. Not part of the plugin. |
 | `CHANGELOG.md` | Written by the release workflow. |
 
-The plugin folder holds only Markdown, JSON and images: the plugin directory accepts scripts only from Verified organizations, and CI enforces that. Commands the skills need are written as steps in the skills, not as script files.
+The plugin folder holds only Markdown, text, JSON and YAML files (plus LICENSE): the plugin directory accepts scripts only from Verified organizations and refuses unread images from the rest, so images stay out until the organisation is Verified (#59). CI enforces both. Commands the skills need are written as steps in the skills, not as script files.
 
 ## Changing it
 

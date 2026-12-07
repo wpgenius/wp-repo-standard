@@ -13,7 +13,7 @@ The standard itself lives in [wpgenius/wordpress-plugin-boilerplate](https://git
 | `/wp-repo-standard:submit [path]` | Gets a plugin ready for the WordPress.org directory and through review: audits the code, readme, licences and package against what reviewers flag, runs the repo's pre-submission checks, fixes findings through issues and one PR, says what to upload and drafts replies to review emails, then sets up WordPress.org deploys after approval. |
 | `/wp-repo-standard:assets [icon \| banner \| screenshots]` | Makes or refreshes the WordPress.org directory images in `.wordpress-org/`: icon and banner drafts, and screenshots matching `readme.txt`'s captions, taken from a local site with headless Chrome. Ships them through an issue and PR, and runs the deploy that uploads them. |
 
-Both ask before anything outward-facing: creating a repo, changing GitHub settings, creating a deploy key, opening or merging a PR.
+Each command asks before anything outward-facing: creating a repo, changing GitHub settings, creating a deploy key, opening or merging a PR.
 
 ## What a repo gets
 
@@ -39,7 +39,7 @@ Updates: `/plugin marketplace update wpgenius`, or turn on auto-update for the m
 ## Requirements
 
 - `git` and `bash`.
-- The [GitHub CLI](https://cli.github.com) signed in (`gh auth login`) as an admin of the repo, for the GitHub settings. Without it (for example in a cloud session) the commands still do the file work and the PR, then give you the one command to run on your own computer: `bin/setup-github.sh OWNER/REPO`.
+- The [GitHub CLI](https://cli.github.com) signed in (`gh auth login`) as an admin of the repo, for the GitHub settings. Without it (for example in a cloud session) the commands still do the file work and the PR, then give you the one command to run on your own computer: `bin/setup-github.sh OWNER/REPO --linked-issue on` (or `off`, as you chose).
 - `php` for the syntax checks; Composer and npm only if you add the tooling.
 
 ## Data and network use
@@ -49,7 +49,7 @@ The plugin has no server of its own and collects or stores no personal data. Not
 | Service | What for | What is sent |
 |---|---|---|
 | **GitHub** (`github.com`, through `git` and the GitHub CLI) | Download the public boilerplate; read the repo's settings; create the repo, issues, PRs, labels, the ruleset and the release deploy key; push the branch | Your repo's code and the issue and PR text, to your own GitHub repo, signed in as you. Every outward step is confirmed with you first. |
-| **WordPress.org** (`api.wordpress.org`) | Look up the latest WordPress version, to check `readme.txt` "Tested up to" | Nothing about you or your repo (a plain public request) |
+| **WordPress.org** (`api.wordpress.org`) | Look up the latest WordPress version, to check `readme.txt` "Tested up to"; check whether the plugin is listed there, for the README badges | The plugin's slug for the listing check; nothing else about you or your repo (plain public requests) |
 | **Packagist and npm** | Only if you add the optional tooling group: `composer install` and `npm install` download the dev tools | The package names in `composer.json` and `package.json` |
 
 **Problem reports:** when a command hits a problem in this plugin or the standard, it ends by showing you a short report (plugin version, pinned standard, shell and OS, what failed and the fix that worked) with nothing that identifies your project. Only with your yes does it open an issue on [wpgenius/wp-repo-standard](https://github.com/wpgenius/wp-repo-standard/issues), as you. Maintainers can set `WP_REPO_STANDARD_MAINTAINER_SESSION` to the name of their maintenance Claude session to get reports there instead.

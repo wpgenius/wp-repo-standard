@@ -8,4 +8,4 @@ Closes #
 ## How it was tested
 
 - [ ] CI passes (script syntax, ShellCheck, JSON, plugin validation)
-- [ ] Ran the changed command (`/wp-repo-standard:adopt` or `/wp-repo-standard:new`) against a test repo, with the plugin loaded via `claude --plugin-dir .`
+- [ ] Ran the changed command (`/wp-repo-standard:adopt`, `new`, `submit` or `assets`) against a test repo, with the plugin loaded via `claude --plugin-dir wp-repo-standard`
