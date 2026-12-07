@@ -1,7 +1,26 @@
 # Repo standard: shared rules
 
 `/wp-repo-standard:new`, `/wp-repo-standard:adopt`, `/wp-repo-standard:submit` and `/wp-repo-standard:assets` follow these rules, and each ends with "Report problems with this plugin".
-**The user's own instructions win:** if their CLAUDE.md or messages say otherwise, follow them.
+**The user's own instructions win:** if their CLAUDE.md, AGENTS.md, their agent's own instructions file or their messages say otherwise, follow them.
+
+## Other coding agents
+
+These commands are written for Claude Code but are plain Markdown any coding agent can follow; `AGENTS.md` in this plugin's folder explains how to start one. Outside Claude Code:
+- **Plugin folder:** where a command says `${CLAUDE_PLUGIN_ROOT}`, use the folder that holds this file.
+- **`$ARGUMENTS`:** whatever the user gave after the command's name (a path, a plugin name), or nothing.
+- **Command names:** `/wp-repo-standard:adopt` and the others mean "the adopt command" (`skills/adopt/SKILL.md`), however the user asked for it.
+- **Questions:** where a command names a question tool, use the agent's own, or ask in one numbered message.
+- **Claude Code-only steps:** a step that names a Claude Code tool (`ListAgents`, `SendMessage`) is skipped where the agent has no such tool; each one says what to do instead.
+
+### WordPress skills in other coding agents
+The standard puts the WordPress skills in `.claude/skills/`, where Claude Code finds them. For other agents, keep them there and point to them from the repo's `AGENTS.md` (create it if missing; keep what's there), with only the skills the repo has:
+```markdown
+## WordPress skills
+Before changing plugin code, read and follow:
+- `.claude/skills/wp-plugin-development/SKILL.md`: WordPress security, hooks and lifecycle.
+- `.claude/skills/wp-plugin-directory-guidelines/SKILL.md`: the WordPress.org guidelines and Plugin Check.
+```
+`AGENTS.md` must not ship: check "Preview the package", and if it's listed, add `/AGENTS.md` to the project-specific block of `.distignore`.
 
 ## Source of the standard
 
@@ -105,11 +124,11 @@ While a command runs, note every problem that lies in this plugin or in the stan
 
 At the end of the run, if there is at least one, write one report:
 - **Title:** `<command>: <short problem>`, for example `adopt: audit misses unguarded asset files`.
-- **Body:** this plugin's version (`version` in `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json`), the pinned standard (the `Standard:` line from the download), the shell and OS, then each problem: step, what happened, the fix that worked.
+- **Body:** this plugin's version (`version` in `.claude-plugin/plugin.json` in the plugin folder), the pinned standard (the `Standard:` line from the download), the shell and OS, then each problem: step, what happened, the fix that worked.
 - **Privacy:** nothing that identifies the user's project. No repo, client or site names, hosts, paths, code, issue text or secrets; use placeholders such as `OWNER/REPO` and `<plugin>`. Show the user the full text before sending it anywhere.
 
 Then, with the user's yes:
-1. **Maintainer session:** if the environment variable `WP_REPO_STANDARD_MAINTAINER_SESSION` is set and a session with that exact name is listed by `ListAgents`, send the report there with `SendMessage`. That session maintains this plugin, so no issue is needed.
+1. **Maintainer session** (Claude Code only): if the environment variable `WP_REPO_STANDARD_MAINTAINER_SESSION` is set and a session with that exact name is listed by `ListAgents`, send the report there with `SendMessage`. That session maintains this plugin, so no issue is needed.
 2. **Otherwise, an issue** on wpgenius/wp-repo-standard, where every problem is triaged, including ones in the boilerplate:
    ```bash
    gh issue create --repo wpgenius/wp-repo-standard --title "…" --body-file <file>
@@ -150,7 +169,7 @@ One line of badges under the README's title, in this order. Replace `OWNER/REPO`
 - **Linked issue check:** `linked-issue.yml`. A PR must close an issue, and the release changelog is built from those issues. It has an on/off switch, the repo variable `REQUIRE_LINKED_ISSUE`: on unless it is `false`. When off, the check still runs but always passes (so the required check stays green), and the changelog uses PR titles. On is the standard; off suits repos that don't want an issue for every PR.
 - **Dependabot** for GitHub Actions.
 - **Recorded standard:** `.github/standard-version` holds the full commit of the standard the repo last took (written by adopt and new), so a later adopt run lists exactly what changed upstream since.
-- **WordPress skills for Claude:** `.claude/skills/wp-plugin-development` (security, hooks, lifecycle) and `.claude/skills/wp-plugin-directory-guidelines` (the WordPress.org guidelines and Plugin Check), copied from WordPress/agent-skills by the boilerplate and kept current there. They're committed to the repo, so Claude uses them in every session there, and they never ship.
+- **WordPress skills for coding agents:** `.claude/skills/wp-plugin-development` (security, hooks, lifecycle) and `.claude/skills/wp-plugin-directory-guidelines` (the WordPress.org guidelines and Plugin Check), copied from WordPress/agent-skills by the boilerplate and kept current there. They're committed to the repo, so Claude Code uses them in every session there, other agents through the `AGENTS.md` pointer ("WordPress skills in other coding agents"), and they never ship.
 - **Setup script:** `bin/setup-github.sh` applies the GitHub settings that templates don't copy:
   - squash-only merges;
   - the release labels;

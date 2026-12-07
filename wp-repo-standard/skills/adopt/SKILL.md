@@ -6,13 +6,13 @@ argument-hint: "[path to repo, default: current folder]"
 
 # /wp-repo-standard:adopt
 
-First read `${CLAUDE_PLUGIN_ROOT}/rules.md`, and follow it throughout.
+First read `rules.md` in this plugin's folder, and follow it throughout. The plugin folder is `${CLAUDE_PLUGIN_ROOT}` in Claude Code; in another coding agent it's the folder that holds `rules.md` and `AGENTS.md`, two levels above this file.
 
 The goal is to add the standard files and settings automatically. Code changes are only **proposed**. Work in the repo given as `$ARGUMENTS`, or in the current folder if none is given.
 
 ## 1. Audit
 1. Download the standard ("Download the standard" in the rules).
-2. Work through `${CLAUDE_PLUGIN_ROOT}/skills/adopt/audit.md`, every section, and give the user the report.
+2. Work through `skills/adopt/audit.md` in the plugin folder, every section, and give the user the report.
 
 Then read the boilerplate's `README.md` in `$STD` ("How changes ship", "Deploys"), so you can explain the flow.
 
@@ -24,7 +24,7 @@ Stop and explain if any of these is true:
 If only this session can't reach GitHub as an admin (no `gh`, not signed in, a cloud session) but the user is an admin, don't stop: follow "Where it runs" in the rules.
 
 ## 2. One round of questions
-Ask everything in one round, with the recommended answer first. A question tool may take only a few questions per call (AskUserQuestion: 4): group them, for example the optional groups (tooling, community files, Playground) as one multi-select, or use two calls back to back. Skip questions that don't apply.
+Ask everything in one round, with the recommended answer first. A question tool may take only a few questions per call (Claude Code's AskUserQuestion: 4): group them, for example the optional groups (tooling, community files, Playground) as one multi-select, or use two calls back to back. Without a question tool, ask in one numbered message with the options under each question. Skip questions that don't apply.
 - **Linked-issue rule:** must every PR close an issue?
   - *on* (recommended, the standard): the changelog lists the closed issues;
   - *off*: PRs need no issue; the check always passes and the changelog uses PR titles.
@@ -57,7 +57,7 @@ Create one issue per change you'll actually make, each with one type label (thes
 - **Linked issue check on PRs:** the workflow, with the chosen on/off setting.
 - **Dependabot for GitHub Actions.**
 - **GitHub setup script:** `bin/setup-github.sh`.
-- **WordPress skills for Claude:** plugins only, when the standard has them (audit section 5).
+- **WordPress skills for coding agents:** plugins only, when the standard has them (audit section 5).
 - **Tooling group:** if chosen (name PHPStan and Plugin Check in it, and any job kept report-only).
 - **Community files:** if chosen.
 - **Playground demo:** if chosen.
@@ -71,6 +71,7 @@ Create a branch from an up-to-date default branch, e.g. `git switch -c repo-stan
   - `.github/scripts/*`;
   - `bin/setup-github.sh` (keep it executable);
   - for a plugin, the WordPress skills from `$STD/.claude/skills/` as whole folders: `wp-plugin-development` always, and `wp-plugin-directory-guidelines` for a public plugin or a WordPress.org deploy. They replace any older copy of the same folder; other skills in `.claude/skills/` stay. `.distignore` already keeps `/.claude` out of the zip.
+  - **Other coding agents:** Claude Code reads `.claude/skills/`; other agents may not. If this run isn't in Claude Code, or the repo has an `AGENTS.md` (or the user says the team uses another agent), add the pointer from "WordPress skills in other coding agents" in the rules to the repo's `AGENTS.md`.
 - **Merge** each of `.gitignore` and `.distignore`:
   as "Merge an ignore file" in the rules describes, including reading the "Project-specific" block afterwards.
 - **Merge `.github/dependabot.yml`:** take the standard's file, then add back the repo's own `updates` entries, groups and ignore rules that the standard doesn't have (for example a group for a bundled library, with the exclude-pattern it needs on the catch-all group). Say in the PR what was kept.
@@ -129,7 +130,7 @@ Create a branch from an up-to-date default branch, e.g. `git switch -c repo-stan
   Fix `.distignore` until the list is right.
 - **Ignored runtime files:** run the audit's section 8 check again, now with the merged `.gitignore`. Nothing under a runtime folder may be ignored; fix the rule and commit the missing files (they may be missing from `main` today).
 - **PHP syntax:** run `find . -name '*.php' -not -path './vendor/*' -not -path './node_modules/*' -exec php -l {} \;`.
-- **PHPCS really scans** (tooling group): `vendor/bin/phpcs --report=summary` must list the plugin's files. A clean run that checked 0 files means an exclude pattern matched the whole checkout; for example, an absolute `/.claude/*` pattern hides everything when the repo sits in a Claude worktree under `.claude/worktrees/`. Fix the pattern (the standard anchors its folder excludes to the repo root with `type="relative"`, such as `^\.claude/*`; keep that when fitting `phpcs.xml.dist`), or run PHPCS from a checkout outside `.claude/`, before trusting the result. The list must not include `release/` either, where the pre-submission checks write a packaged copy.
+- **PHPCS really scans** (tooling group): `vendor/bin/phpcs --report=summary` must list the plugin's files. A clean run that checked 0 files means an exclude pattern matched the whole checkout; for example, an absolute `/.claude/*` pattern hides everything when the repo sits in an agent's worktree inside a dot-folder, such as Claude Code's `.claude/worktrees/`. Fix the pattern (the standard anchors its folder excludes to the repo root with `type="relative"`, such as `^\.claude/*`; keep that when fitting `phpcs.xml.dist`), or run PHPCS from a checkout outside `.claude/`, before trusting the result. The list must not include `release/` either, where the pre-submission checks write a packaged copy.
 
 ## 6. Code restructuring: propose only
 Compare the code with the boilerplate's current structure (its README's "What's in the box" and its `src/` folders). Write a short proposal: what you'd move or rename, why, and the risk.

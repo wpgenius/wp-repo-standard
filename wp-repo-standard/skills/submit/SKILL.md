@@ -6,7 +6,7 @@ argument-hint: "[path to repo, default: current folder]"
 
 # /wp-repo-standard:submit
 
-First read `${CLAUDE_PLUGIN_ROOT}/rules.md`, and follow it throughout.
+First read `rules.md` in this plugin's folder, and follow it throughout. The plugin folder is `${CLAUDE_PLUGIN_ROOT}` in Claude Code; in another coding agent it's the folder that holds `rules.md` and `AGENTS.md`, two levels above this file.
 
 Work in the repo given as `$ARGUMENTS`, or in the current folder if none is given. This is for **plugins** going to WordPress.org. The repo should already be on the standard; if it isn't (no `release.yml`), run `/wp-repo-standard:adopt` first, because the zip you upload comes from the release workflow.
 
@@ -18,7 +18,7 @@ Ask, or read from the conversation, which stage this is:
 - **Review email received:** the user pastes the email. Every point in it becomes an issue first (step 4), then run steps 2–3 again on the whole plugin, because reviewers check everything again on each upload.
 - **Approved:** go to step 6.
 
-Download the standard ("Download the standard" in the rules). Check that the repo has `.claude/skills/wp-plugin-development` and `.claude/skills/wp-plugin-directory-guidelines`. If the standard has them and the repo doesn't, or its copies differ, copying them is the first issue. Use both skills for the checks below: the guidelines skill for the 18 directory guidelines, naming and Plugin Check, the development skill for security and lifecycle.
+Download the standard ("Download the standard" in the rules). Check that the repo has `.claude/skills/wp-plugin-development` and `.claude/skills/wp-plugin-directory-guidelines`. If the standard has them and the repo doesn't, or its copies differ, copying them is the first issue. Outside Claude Code, read them from there, and add the `AGENTS.md` pointer from "WordPress skills in other coding agents" in the rules if the repo lacks it. Use both skills for the checks below: the guidelines skill for the 18 directory guidelines, naming and Plugin Check, the development skill for security and lifecycle.
 
 ## 2. Audit
 Read every PHP file, the JS sources, `block.json` files, the plugin header and `readme.txt`, the way a reviewer would. Report each finding with file and line. Look for:
@@ -56,7 +56,7 @@ Read every PHP file, the JS sources, `block.json` files, the plugin header and `
 Run "Preview the package" from the rules on the latest release tag's contents, or on `main`. The main file, `build/`, `languages/` and bundled libraries with their licences must be in it; nothing dev-only.
 
 ## 3. Checks
-- **PHPCS:** `vendor/bin/phpcs --report=summary` must have scanned the plugin's files (not 0), and nothing under `release/`, the pre-submission output. In a Claude worktree an absolute `/.claude/*` exclude hides every file, so a local pass can hide errors CI then reports (see adopt step 5, "PHPCS really scans").
+- **PHPCS:** `vendor/bin/phpcs --report=summary` must have scanned the plugin's files (not 0), and nothing under `release/`, the pre-submission output. In an agent's worktree inside a dot-folder (such as Claude Code's `.claude/worktrees/`) an absolute `/.claude/*` exclude hides every file, so a local pass can hide errors CI then reports (see adopt step 5, "PHPCS really scans").
 - **Plugin Check:** with the experimental checks, on the packaged files, not the repo. CI's Plugin Check job covers the basic run; read its last result.
 - **Runtime:** a clean site with `WP_DEBUG` on, on the lowest and highest PHP the plugin supports: activation prints nothing, the front end, settings pages and blocks render, uninstall cleans up, and the debug log stays empty.
 

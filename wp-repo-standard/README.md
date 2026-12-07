@@ -36,6 +36,10 @@ From the Claude plugin directory, or in Claude Code:
 
 Updates: `/plugin marketplace update wpgenius`, or turn on auto-update for the marketplace in `/plugin`.
 
+### Other coding agents
+
+The commands are plain Markdown, so other coding agents (for example Codex, Cursor, Gemini CLI or GitHub Copilot) can run them too: clone a release of this repo outside your project and ask the agent to follow [`AGENTS.md`](AGENTS.md), for example "Follow `<path>/wp-repo-standard/AGENTS.md` and run adopt in this repo". `rules.md` says how the Claude Code-specific parts map to other agents. In the repos it sets up, the WordPress skills stay in `.claude/skills/`, and a short `AGENTS.md` section points other agents to them. Claude Code is the setup the commands are tested with.
+
 ## Requirements
 
 - `git` and `bash`.

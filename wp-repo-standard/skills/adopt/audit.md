@@ -65,7 +65,7 @@ done
 ```
 The workflows, scripts and setup script are copied as-is; `dependabot.yml` and the two ignore files are merged. `differs` on an already-adopted repo means the standard has moved on, or (for merged files) that the repo has its own additions: check which.
 
-WordPress skills for Claude (copied as whole folders):
+WordPress skills for coding agents (copied as whole folders):
 ```bash
 for s in wp-plugin-development wp-plugin-directory-guidelines; do d=".claude/skills/$s"
   if [ ! -d "$STD/$d" ]; then echo "not in standard  $d"; elif [ ! -d "$d" ]; then echo "missing          $d"
