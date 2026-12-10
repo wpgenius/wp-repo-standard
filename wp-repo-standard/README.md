@@ -13,7 +13,7 @@ The standard itself lives in [wpgenius/wordpress-plugin-boilerplate](https://git
 | `/wp-repo-standard:submit [path]` | Gets a plugin ready for the WordPress.org directory and through review: audits the code, readme, licences and package against what reviewers flag, runs the repo's pre-submission checks, fixes findings through issues and one PR, says what to upload and drafts replies to review emails, then sets up WordPress.org deploys after approval. |
 | `/wp-repo-standard:assets [icon \| banner \| screenshots]` | Makes or refreshes the WordPress.org directory images in `.wordpress-org/`: icon and banner drafts, and screenshots matching `readme.txt`'s captions, taken from a local site with headless Chrome. Ships them through an issue and PR, and runs the deploy that uploads them. |
 
-Both ask before anything outward-facing: creating a repo, changing GitHub settings, creating a deploy key, opening or merging a PR.
+Both ask before anything outward-facing: creating a repo, changing GitHub settings, creating a deploy key, opening or merging a PR. Nothing is deployed to WordPress.org, and deploys aren't switched on, unless you explicitly ask.
 
 ## What a repo gets
 

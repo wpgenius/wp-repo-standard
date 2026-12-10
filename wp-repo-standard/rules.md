@@ -97,6 +97,7 @@ If `gh` is missing, not signed in, or not an admin (common in cloud sessions), d
 - **Secrets:** never ask the user to paste a secret value into the chat. Give them the exact `gh secret set NAME --repo OWNER/REPO` command to run themselves.
 - **Shell:** commands must work in zsh as well as bash. zsh doesn't split unquoted variables or `${var:+--flag "$var"}` into separate words, so write optional flags out explicitly (for example `gh issue create --label changelog:skip …`), and avoid globs that fail when nothing matches.
 - **Outward-facing steps:** creating a repo, applying GitHub settings, creating a deploy key, opening or merging a PR. Confirm each one first, unless the user already asked for it in this conversation.
+- **Deploys only on request:** never run Deploy with "deploy" ticked, or set `DEPLOY_ENABLED` or `WPORG_AUTO_DEPLOY` to `true`, unless the user explicitly asks for that deploy or setting in this conversation. A yes to a plan, a merge or another step doesn't count. A WordPress.org deploy reaches every site and can't be taken back: when one would help, say which tag would go out and ask. A dry run (Deploy with "deploy" unticked) uploads nothing and is fine.
 - **CI:** after opening a PR, check CI once and report the result. Don't poll in a loop, and merge only when the user asks.
 
 ## Report problems with this plugin
@@ -146,7 +147,7 @@ One line of badges under the README's title, in this order. Replace `OWNER/REPO`
   2. writes the version and changelog into the plugin header (or `style.css` for a theme) and `readme.txt`;
   3. commits that to `main`;
   4. tags it and publishes a GitHub release with the zip.
-- **Deploys:** `deploy.yml`, with an on/off switch. It deploys only while the repo variable `DEPLOY_ENABLED` is `true`, which is off by default. `DEPLOY_METHOD` picks the target: `ftps`, `ssh` or `wporg`. An automatic deploy waits `DEPLOY_DELAY_MINUTES` (default 15) and deploys only if its release is still the newest, so when several PRs merge in a row, only the last release deploys. Manual runs deploy at once.
+- **Deploys:** `deploy.yml`, with an on/off switch. It deploys only while the repo variable `DEPLOY_ENABLED` is `true`, which is off by default. `DEPLOY_METHOD` picks the target: `ftps`, `ssh` or `wporg`. An automatic deploy waits `DEPLOY_DELAY_MINUTES` (default 15) and deploys only if its release is still the newest, so when several PRs merge in a row, only the last release deploys. Manual runs deploy at once. With `wporg`, releases deploy automatically only if `WPORG_AUTO_DEPLOY` is `true` (off by default, in standards with wpgenius/wordpress-plugin-boilerplate#138); otherwise a release reaches WordPress.org only through a manual Deploy run.
 - **Linked issue check:** `linked-issue.yml`. A PR must close an issue, and the release changelog is built from those issues. It has an on/off switch, the repo variable `REQUIRE_LINKED_ISSUE`: on unless it is `false`. When off, the check still runs but always passes (so the required check stays green), and the changelog uses PR titles. On is the standard; off suits repos that don't want an issue for every PR.
 - **Dependabot** for GitHub Actions.
 - **Recorded standard:** `.github/standard-version` holds the full commit of the standard the repo last took (written by adopt and new), so a later adopt run lists exactly what changed upstream since.
