@@ -60,6 +60,21 @@ Check the list, and tell the user what you find:
 - **Everything needed at runtime ships:** for example `build/`, `vendor/` for runtime dependencies, `languages/`.
 - **No symlinks:** the last command must print nothing; the release refuses symlinks.
 
+### Name check
+For a plugin headed to WordPress.org, before its name is final. The slug comes from the name and can't change after approval, and a rename later means a new text domain, zip and review round.
+1. **Script:** `bin/presubmit/name-check.sh` (or `"$STD/bin/presubmit/name-check.sh" "Name"` for a plugin that doesn't exist yet) writes `release/presubmit/name-check*.txt`: the header and readme names and whether they match, the 5-character minimum and slug format, banned and discouraged terms from `naming-rules.md`, whether the slug is free, and the closest listed plugins with their active installs. It ends with `name_check=blocked|review|clear`. It reports only; it never fails CI.
+2. **Judgment:** read that file with `.claude/skills/wp-plugin-directory-guidelines/references/naming-rules.md` (Guideline 17 and the Plugin Check namer rules) and decide what the script can't:
+   - **Generic:** would the name stand out among about 60,000 plugins? A purely descriptive name ("Media Library Export Import") is generic; an invented word at the start is the accepted fix.
+   - **Similar:** is it close to a listed plugin in the search results? Name it, with its installs.
+   - **Function:** does the name say what the plugin does, without keyword stuffing?
+   - **Trademarks:** a trademark or project name only after `for`, `with`, `using` or `and`; no portmanteaus (`-Press`, `Woo-`).
+3. **Verdict**, one of:
+   - **Pass:** no rule hit and nothing close in the directory.
+   - **At risk:** generic or similar, with the evidence lines and 2–3 alternative names.
+   - **Blocked:** any `BLOCKED` line, a header/readme mismatch, a failed technical rule, or a taken slug. Fix before upload.
+4. **Alternatives:** every name you suggest gets its own script run (slug free, no term hits, nothing near-identical) and a web search for the exact name with "software", "app" and "plugin", to catch an existing product ("Media Shuttle" is a free slug but a Signiant product). Say this is a screen, not legal clearance. Prefer a short invented leading word to a longer descriptive phrase.
+5. The user chooses the name. Renaming after this check is "Renaming before approval" in submit.
+
 ## Where it runs
 
 The file work (audit, adding files, branch, commits, PR) needs only `git`. The GitHub settings (step "GitHub settings" in each command, `bin/setup-github.sh`) need the GitHub CLI signed in as a repo admin.
