@@ -27,6 +27,8 @@ Read `$STD/README.md`, section "Start a new plugin". It is the source of truth f
 - **Deploy target:** none (recommended), ftps, ssh or wporg.
 - **Linked-issue rule:** on (recommended: every PR closes an issue and the changelog lists them) or off (no issue needed; the changelog uses PR titles).
 
+If the plugin will go to WordPress.org (a `wporg` deploy target, or the user says so), run "Name check" in the rules on the name now, before anything is renamed, and report its verdict with the questions' answers. This is the cheapest point to change it.
+
 Before creating anything, confirm the plan in one message:
 - the repo `OWNER/SLUG` and its visibility;
 - the settings that `setup-github.sh` will apply;

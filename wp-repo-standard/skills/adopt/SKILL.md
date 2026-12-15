@@ -14,6 +14,8 @@ The goal is to add the standard files and settings automatically. Code changes a
 1. Download the standard ("Download the standard" in the rules).
 2. Work through `${CLAUDE_PLUGIN_ROOT}/skills/adopt/audit.md`, every section, and give the user the report.
 
+For a plugin not yet on WordPress.org that the user plans to submit (no `"slug"` from the plugin_information check in "README badges" in the rules), add "Name check" from the rules to the report, report-only, run with the standard's copy on the plugin's name (`"$STD/bin/presubmit/name-check.sh" "<Plugin Name>"`), since the repo may not have the script yet. Skip it for a listed plugin (`slug_status=listed`): its slug can't change.
+
 Then read the boilerplate's `README.md` in `$STD` ("How changes ship", "Deploys"), so you can explain the flow.
 
 Stop and explain if any of these is true:

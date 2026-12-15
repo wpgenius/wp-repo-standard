@@ -18,6 +18,8 @@ Ask, or read from the conversation, which stage this is:
 - **Review email received:** the user pastes the email. Every point in it becomes an issue first (step 4), then run steps 2–3 again on the whole plugin, because reviewers check everything again on each upload.
 - **Approved:** go to step 6.
 
+On a first submission, or when a review email raises the name, run "Name check" in the rules before the audit, and settle the name with the user first: a rename changes the slug, the text domain and the zip, so everything after it would run again.
+
 Download the standard ("Download the standard" in the rules). Check that the repo has `.claude/skills/wp-plugin-development` and `.claude/skills/wp-plugin-directory-guidelines`. If the standard has them and the repo doesn't, or its copies differ, copying them is the first issue. Use both skills for the checks below: the guidelines skill for the 18 directory guidelines, naming and Plugin Check, the development skill for security and lifecycle.
 
 ## 2. Audit
@@ -39,7 +41,7 @@ Read every PHP file, the JS sources, `block.json` files, the plugin header and `
 
 **readme.txt and header**
 - **External services:** a section that names every outside address the plugin contacts, when (on save, on page view, by cron), what data it sends, and links to that service's terms and privacy policy. Check it against the code; it must be accurate.
-- **Naming:** no trademarks in the name, slug, description or tags, and never "Gutenberg" (say "block editor").
+- **Naming:** the name passed "Name check" in the rules (step 1). Also no trademarks in the description or tags, and never "Gutenberg" (say "block editor").
 - **Header in sync:** the header `Description:` matches the readme's short description (150 characters at most) and promises nothing the plugin doesn't do yet. `package.json` and `composer.json` descriptions too.
 - **Plugin URI** differs from **Author URI**; WordPress.org's upload form refuses them when equal.
 - **Contributors:** each is a real WordPress.org username (`https://profiles.wordpress.org/<name>/` exists).
