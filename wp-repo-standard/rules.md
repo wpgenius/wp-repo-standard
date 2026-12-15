@@ -18,7 +18,7 @@ These run on local files only: no login is needed, and GitHub is reached only by
 ### Download the standard
 ```bash
 STD_REPO="${REPO_STANDARD_SOURCE:-wpgenius/wordpress-plugin-boilerplate}"
-STD_SHA="${REPO_STANDARD_SHA:-e6953bc4b1bf4ea477697dd0a29fa78d0d40876b}"   # pinned standard: boilerplate v2.0.12, name check and block sources (2026-12-15)
+STD_SHA="${REPO_STANDARD_SHA:-e74168017fdf6b786096845d1af8bed075ce3c92}"   # pinned standard: boilerplate v2.0.12 + theme-aware run.sh and deploy guard (2026-12-15)
 STD="$(mktemp -d)/standard"
 if [ -n "${REPO_STANDARD_SOURCE:-}" ] && [ -z "${REPO_STANDARD_SHA:-}" ]; then
   echo "REPO_STANDARD_SOURCE needs REPO_STANDARD_SHA (a full commit SHA)"
