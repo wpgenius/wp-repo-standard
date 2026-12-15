@@ -87,7 +87,7 @@ Read every file that ships the way a reviewer would: `style.css`, `readme.txt`, 
 **Package**
 Run "Preview the package" from the rules on the latest release's contents. Then check:
 - The zip's top folder is the slug.
-- These are in the zip: `style.css`, `readme.txt`, `theme.json`, `templates/`, `parts/`, `patterns/`, `styles/`, `assets/`, `functions.php`, `screenshot.png`, `languages/` and `LICENSE`.
+- These are in the zip: `style.css`, `readme.txt`, `theme.json`, `templates/`, `parts/`, `patterns/`, `styles/`, `assets/`, `functions.php`, `screenshot.png` and `languages/`, each where the theme has it, and `LICENSE` if the repo has one (not required: the licence in `style.css` and `readme.txt` is enough).
 - None of these are in it: `.git` or other VCS folders, hidden files, zips, `.sh`, `.sql`, `.xml` (except `wpml-config.xml`, `loco.xml` and `phpcs.xml`), `thumbs.db`, `desktop.ini`, `__MACOSX`, `php.ini`, `error_log`, `favicon.ico`, or anything else dev-only.
 - Each file uses one kind of line ending.
 
@@ -96,7 +96,7 @@ Run "Preview the package" from the rules on the latest release's contents. Then 
   - Theme Check, the same plugin the review uses, on the packaged files. Its REQUIRED results fail `--strict`. WARNING and RECOMMENDED results fail too unless `bin/presubmit/accepted-warnings.txt` matches them.
   - A `WP_DEBUG` run on the lowest and newest PHP. It activates the theme, checks every block and pattern it uses exists, and renders home, single, page, archive, search and 404.
 
-  Read its header comment, say what it needs (Node and a network connection), then read the result files in `release/presubmit/`. Report the numbers (tests run, REQUIRED, WARNING, RECOMMENDED, INFO). Call INFO results INFO, not warnings; the usual ones (an example.com link, one text domain) don't block. A repo without `bin/presubmit/` gets the scripts from the theme starter through its own issue.
+  Read its header comment, say what it needs (Node and a network connection), then read the result files in `release/presubmit/`. Report the numbers (tests run, REQUIRED, WARNING, RECOMMENDED, INFO). Call INFO results INFO, not warnings; the usual ones (an example.com link, one text domain) don't block. Whether this applies: the repo has `bin/presubmit/run.sh` and its header mentions themes ("A theme (style.css with \"Theme Name:\") gets the theme checks"). A repo without it gets the scripts from the theme starter through its own issue; until then, run Theme Check yourself in Playground (below) and say so in the report.
 - **PHPCS:** as in SKILL.md step 3. It must have scanned the theme's PHP files.
 - **Theme Unit Test:** this content test is what reviewers use. Run it on the packaged zip, on a local site (the repo's Docker setup, `wp-env`) or in WordPress Playground, with `WP_DEBUG` on.
   1. Import https://raw.githubusercontent.com/WordPress/theme-test-data/master/themeunittestdata.wordpress.xml (the old WPTT address redirects there): with Tools > Import > WordPress, ticking "Download and import file attachments", running it again until it says "All done"; or in Playground with a blueprint (below).
@@ -117,10 +117,12 @@ Run "Preview the package" from the rules on the latest release's contents. Then 
   Never import the test data into a live site.
 - **Test every URL, not a sample:**
   - **PHP notices:** take every post, page, category and tag URL from the REST API, plus home, a search, an empty search, an author, a date archive and a 404. Fetch each and grep the response for `<b>(Fatal error|Warning|Notice|Deprecated)</b>`.
-  - **Overflow:** render each URL at 375, 768 and 1280 px wide and flag any where `document.documentElement.scrollWidth > clientWidth`. A small mu-plugin that reports this with `postMessage` makes hundreds of renders practical.
+  - **Overflow:** render each URL at 375, 768 and 1280 px wide and flag any where `document.documentElement.scrollWidth > clientWidth`. The `postMessage` mu-plugin (below) makes hundreds of renders practical.
   - **Accessibility scan, per page type:** one `h1` and no skipped heading levels; one `main`, `header` and `footer`; the skip link first in tab order; no `img` without `alt`; no link, button or field without a name; no duplicate IDs; a `:focus-visible` outline on everything focusable.
 - **Playground:** a blueprint with `login`; `defineWpConfigConsts` for `WP_DEBUG`, `WP_DEBUG_LOG` and `WP_DEBUG_DISPLAY`; `installTheme`; `importWxr` with the test data URL; `installPlugin` for `theme-check`; `setSiteOptions` (`posts_per_page` 5, `thread_comments` 1, `thread_comments_depth` 5, `page_comments` 1, `comments_per_page` 5); and `setSiteLanguage` for the RTL site. Things that trip it up:
   - The hosted Playground can't download a zip from `http://127.0.0.1`. To test the exact package without pushing it, serve a local page from localhost that imports `https://playground.wordpress.net/client/index.js` and calls `startPlaygroundWeb` with `installTheme` and `themeData: { resource: 'literal', name: '<slug>.zip', contents: <Uint8Array> }` (a `File` object fails validation); then drive it with `client.request()`, `client.writeFile()` and `client.goTo()`.
+  - **Theme Check without clicking:** `installPlugin` `theme-check`, then with `client.request()` GET `/wp-admin/themes.php?page=themecheck`, take the form's `_wpnonce`, and POST `themename=<slug>`, `_wpnonce` and `_wp_http_referer` to the same page. Read the counts from the response.
+  - **Layout data:** the Playground iframe is cross-origin from the host page, so the host can't read computed styles. A mu-plugin written with `client.writeFile()` sends what's needed (overflow, the heading list, focus outlines) to `window.top` with `postMessage`.
   - A blueprint in the URL hash doesn't reload in an open tab: open a new tab for each site.
   - When the hosted service won't start, render the patterns with PHP CLI and small stand-ins for the WordPress functions they call (`esc_url`, `home_url`, `get_option`, `__`) to check their links, and say in the PR that Playground wasn't available.
 - **Don't assume CI covers it:** read `ci.yml` before saying CI lints JS or CSS. `wp-scripts lint-js` needs Node 22.12 or later (`ERR_REQUIRE_ESM` before that).

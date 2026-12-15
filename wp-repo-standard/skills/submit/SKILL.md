@@ -75,7 +75,7 @@ Before trusting the results, check `bin/presubmit/plugin.php` describes this plu
 If the repo has no `bin/presubmit/`, say which checks couldn't run, and offer to add the scripts through `/wp-repo-standard:adopt`. Report every result with numbers (checks run, errors, warnings, notices).
 
 ## 4. Fix
-Follow the working rules: one issue per finding, all fixes in one PR, merge only when the user asks. Title each issue as the changelog line it becomes, give it one type label (`fix`, `enhancement`, `maintenance` or `security`), and create dev-only issues (CI, tooling, images, docs) with `changelog:skip` too. Each fix gets tested before the PR (the checks in step 3, or the part of them it affects).
+Follow the working rules: one issue per finding, all fixes in one PR, merge only when the user asks. Title each issue as the changelog line it becomes, give it one type label (`fix`, `enhancement`, `maintenance` or `security`), never `documentation` or another label (the release changelog gives those lines no prefix; docs fixes are `maintenance`), and create dev-only issues (CI, tooling, images, docs) with `changelog:skip` too. Each fix gets tested before the PR (the checks in step 3, or the part of them it affects).
 
 After the merge, the release workflow publishes the new version and its zip. Run steps 2–3 on that release's zip before telling the user it's ready.
 
