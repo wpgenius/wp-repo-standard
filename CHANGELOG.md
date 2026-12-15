@@ -2,6 +2,10 @@
 
 Written by the release workflow: one entry per release, one line per issue it closed.
 
+## 1.1.28 (2026-12-15)
+
+* Pin the standard to boilerplate main after PR #149 (#107)
+
 ## 1.1.27 (2026-12-15)
 
 * Check the plugin name against WordPress.org naming rules before submission (#100)
