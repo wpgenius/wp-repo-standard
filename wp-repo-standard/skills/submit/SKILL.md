@@ -1,6 +1,6 @@
 ---
 name: submit
-description: Prepare a WordPress plugin for the WordPress.org plugin directory and see it through review. It audits the code, readme and package against what reviewers flag, runs the repo's pre-submission checks, fixes findings through issues and one PR, says what to upload and drafts replies to review emails, then sets up WordPress.org deploys after approval. Use when the user runs /wp-repo-standard:submit or asks to submit, resubmit or get a plugin ready for WordPress.org.
+description: Prepare a WordPress plugin or theme for the WordPress.org plugin or theme directory and see it through review. It audits the code, readme and package against what reviewers flag, runs the repo's pre-submission checks, fixes findings through issues and one PR, says what to upload and drafts replies to review emails, then sets up WordPress.org deploys after approval (themes: the update uploads). Use when the user runs /wp-repo-standard:submit or asks to submit, resubmit or get a plugin or theme ready for WordPress.org.
 argument-hint: "[path to repo, default: current folder]"
 ---
 
@@ -8,7 +8,7 @@ argument-hint: "[path to repo, default: current folder]"
 
 First read `${CLAUDE_PLUGIN_ROOT}/rules.md`, and follow it throughout.
 
-Work in the repo given as `$ARGUMENTS`, or in the current folder if none is given. This is for **plugins** going to WordPress.org. The repo should already be on the standard; if it isn't (no `release.yml`), run `/wp-repo-standard:adopt` first, because the zip you upload comes from the release workflow.
+Work in the repo given as `$ARGUMENTS`, or in the current folder if none is given. This is for plugins and themes going to WordPress.org. **A theme** (`style.css` has `Theme Name:`): read `${CLAUDE_PLUGIN_ROOT}/skills/submit/theme.md` and follow it instead of steps 2, 3, 5 and 6 below. The rest of this file still applies, with Trac ticket comments in place of review emails and the Theme Review handbook in place of the plugin skills. The repo should already be on the standard; if it isn't (no `release.yml`), run `/wp-repo-standard:adopt` first, because the zip you upload comes from the release workflow.
 
 The user does everything on WordPress.org themselves: uploading, replying to the review team, the SVN password. You prepare, check and draft; never sign in, upload or send for them.
 
