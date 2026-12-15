@@ -2,6 +2,10 @@
 
 Written by the release workflow: one entry per release, one line per issue it closed.
 
+## 1.1.26 (2026-12-15)
+
+* submit: standard .distignore drops block sources; WordPress.org rejects minified block build (guideline 4) (#103)
+
 ## 1.1.25 (2026-12-06)
 
 * submit: strict pre-submission checks can't accept a known Plugin Check warning; no rename-before-approval steps (#90)
