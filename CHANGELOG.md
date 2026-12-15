@@ -2,6 +2,11 @@
 
 Written by the release workflow: one entry per release, one line per issue it closed.
 
+## 1.1.27 (2026-12-15)
+
+* Check the plugin name against WordPress.org naming rules before submission (#100)
+* Use the boilerplate that ships readable block sources (#106)
+
 ## 1.1.26 (2026-12-15)
 
 * submit: standard .distignore drops block sources; WordPress.org rejects minified block build (guideline 4) (#103)
