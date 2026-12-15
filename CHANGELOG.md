@@ -2,6 +2,10 @@
 
 Written by the release workflow: one entry per release, one line per issue it closed.
 
+## 1.1.29 (2026-12-15)
+
+* submit: prepare and see through a WordPress.org theme submission (#109)
+
 ## 1.1.28 (2026-12-15)
 
 * Pin the standard to boilerplate main after PR #149 (#107)
