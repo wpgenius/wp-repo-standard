@@ -136,6 +136,8 @@ Create a branch from an up-to-date default branch, e.g. `git switch -c repo-stan
 ## 6. Code restructuring: propose only
 Compare the code with the boilerplate's current structure (its README's "What's in the box" and its `src/` folders). Write a short proposal: what you'd move or rename, why, and the risk.
 
+For a classic theme, compare with the classic theme starter's structure instead: the "Theme structure" section of its README (https://github.com/wpgenius/wordpress-classic-theme-boilerplate). Read it as it is now. At the time of writing, root files hold no code, `functions.php` only loads `includes/theme-init.php`, functionality lives in one class per file in `includes/`, the CSS lives in `assets/css/`, and templates call action hooks while classes add the default markup from `template-parts/`.
+
 For anything that changes behaviour, say what existing sites would notice: renamed hooks, options, classes or namespaces.
 
 Do nothing until the user says yes. Then do it in its own issues and its own PR, after the standard PR.

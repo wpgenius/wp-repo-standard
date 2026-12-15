@@ -10,6 +10,8 @@ Read `${CLAUDE_PLUGIN_ROOT}/rules.md` first and follow it throughout.
 
 The boilerplate is a plugin, so this command makes plugins. For a theme, build the theme first, then run `/wp-repo-standard:adopt` in its repo.
 
+A classic theme can be built from the classic theme starter (https://github.com/wpgenius/wordpress-classic-theme-boilerplate): follow its README, section "Start a new theme", as it is now. Its `bin/rename.sh` also renames the class files in `includes/` and gives the classes the function prefix with capitals (`Acme_Journal_Setup` for the prefix `acme_journal`), because the coding standards' prefix and file name rules need both. Use the script; don't rename by hand.
+
 ## 1. Fetch and read
 Download the standard ("Download the standard" in the rules).
 Read `$STD/README.md`, section "Start a new plugin". It is the source of truth for the rename variables and commands, and it changes over time. Use what it says now, not what you remember.
