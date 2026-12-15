@@ -54,6 +54,8 @@ Read every PHP file, the JS sources, `block.json` files, the plugin header and `
 
 **Package**
 Run "Preview the package" from the rules on the latest release tag's contents, or on `main`. The main file, `build/`, `languages/` and bundled libraries with their licences must be in it; nothing dev-only.
+- **Readable sources (guideline 4):** for every compiled or minified file in the package (`build/**/*.js`, `*.css`, minified files under `assets/`), its readable source must ship too: block sources (`blocks/<block>/` or `src/`) next to `build/<block>/`, SCSS next to compiled CSS. A `.distignore` line that drops them (older standards dropped `/blocks`) is a finding. Reviewers reject a minified build with no source in the zip even when Plugin Check passes.
+- **"Source code and build" in the readme:** a `= Source code and build =` section in the description with the public repo URL, which source folder builds which `build/` folder, the build commands (`npm install`, `npm run build`, the Node version from `package.json` `engines`), and a repository link (not only the website) for every bundled library. A link in a FAQ answer isn't enough.
 
 ## 3. Checks
 - **PHPCS:** `vendor/bin/phpcs --report=summary` must have scanned the plugin's files (not 0), and nothing under `release/`, the pre-submission output. In a Claude worktree an absolute `/.claude/*` exclude hides every file, so a local pass can hide errors CI then reports (see adopt step 5, "PHPCS really scans").
