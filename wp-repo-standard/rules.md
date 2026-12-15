@@ -18,7 +18,7 @@ These run on local files only: no login is needed, and GitHub is reached only by
 ### Download the standard
 ```bash
 STD_REPO="${REPO_STANDARD_SOURCE:-wpgenius/wordpress-plugin-boilerplate}"
-STD_SHA="${REPO_STANDARD_SHA:-e71bc1b715866f70540919c575dc0dff22f9768e}"   # pinned standard: boilerplate main after v2.0.10, accepted Plugin Check warnings (2026-12-06)
+STD_SHA="${REPO_STANDARD_SHA:-4f56f9c232449398f4d5e3c900fa37b6eddc3696}"   # pinned standard: boilerplate main after v2.0.11, plugin name check (2026-12-15)
 STD="$(mktemp -d)/standard"
 if [ -n "${REPO_STANDARD_SOURCE:-}" ] && [ -z "${REPO_STANDARD_SHA:-}" ]; then
   echo "REPO_STANDARD_SOURCE needs REPO_STANDARD_SHA (a full commit SHA)"
@@ -62,12 +62,13 @@ Check the list, and tell the user what you find:
 
 ### Name check
 For a plugin headed to WordPress.org, before its name is final. The slug comes from the name and can't change after approval, and a rename later means a new text domain, zip and review round.
-1. **Script:** `bin/presubmit/name-check.sh` (or `"$STD/bin/presubmit/name-check.sh" "Name"` for a plugin that doesn't exist yet) writes `release/presubmit/name-check*.txt`: the header and readme names and whether they match, the 5-character minimum and slug format, banned and discouraged terms from `naming-rules.md`, whether the slug is free, and the closest listed plugins with their active installs. It ends with `name_check=blocked|review|clear`. It reports only; it never fails CI.
+1. **Script:** `bin/presubmit/name-check.sh` (the plugin's own name; also `bin/presubmit/run.sh name`) or `bin/presubmit/name-check.sh "Candidate Name"`. For a plugin that doesn't exist yet, run the standard's copy: `"$STD/bin/presubmit/name-check.sh" "Name"`. It needs `curl`, `jq` and `perl`, and reads the term lists from `.claude/skills/wp-plugin-directory-guidelines/references/naming-rules.md` (copy the skills first; without them it reports `terms=unavailable`). It writes `release/presubmit/name-check.txt` (`name-check-<slug>.txt` for a candidate): the header and readme names and whether they match, the 5-character minimum and slug format, `BLOCKED` and `WARN` term lines, `slug_status` (`free`, `taken`, `listed` = already in the directory under this exact name, or `unknown`), and the closest listed plugins with their active installs, `SIMILAR` for same-words names. The header comment lists every key. The last line is `name_check=blocked|review|clear`. It reports only: it exits 0 and never runs in CI or under `--strict`.
 2. **Judgment:** read that file with `.claude/skills/wp-plugin-directory-guidelines/references/naming-rules.md` (Guideline 17 and the Plugin Check namer rules) and decide what the script can't:
    - **Generic:** would the name stand out among about 60,000 plugins? A purely descriptive name ("Media Library Export Import") is generic; an invented word at the start is the accepted fix.
    - **Similar:** is it close to a listed plugin in the search results? Name it, with its installs.
    - **Function:** does the name say what the plugin does, without keyword stuffing?
    - **Trademarks:** a trademark or project name only after `for`, `with`, `using` or `and`; no portmanteaus (`-Press`, `Woo-`).
+   - **Owner's own "wp" brand:** the static list blocks "wp" anywhere in the slug. If the owner's brand starts with "wp" and WordPress.org accepts it for them, read that `BLOCKED slug` line as allowed and say why, as with `accepted-warnings.txt`.
 3. **Verdict**, one of:
    - **Pass:** no rule hit and nothing close in the directory.
    - **At risk:** generic or similar, with the evidence lines and 2–3 alternative names.
