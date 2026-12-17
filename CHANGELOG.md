@@ -2,6 +2,10 @@
 
 Written by the release workflow: one entry per release, one line per issue it closed.
 
+## 1.1.32 (2026-12-17)
+
+* assets/submit: directory images merged after a release never reach WordPress.org (#115)
+
 ## 1.1.31 (2026-12-17)
 
 * Themes: fit the classic theme starter's own checks and class structure into submit, adopt and new (#113)
