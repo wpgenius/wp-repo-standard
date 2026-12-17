@@ -89,6 +89,7 @@ for f in bin/presubmit/plugin.php bin/presubmit/accepted-warnings.txt; do
 done
 ```
 - **Copied unchanged** (`bin/presubmit/run.sh`, `activate.php`, `plugin-check.php`, `runtime.php`, `bin/asset-guard.js`): `differs` means take the standard's file. `bin/presubmit/plugin.php` and `bin/presubmit/accepted-warnings.txt` are per plugin: only report them missing.
+- **A classic theme's presubmit files:** when `bin/presubmit/run.sh` lists a `themecheck` argument, it is the classic theme starter's script, with its own `theme-check.php`, `activate.php` and `content.php`. Leave all of them as they are, and don't report the standard's plugin presubmit files as missing, because the standard's runtime checks are written for block themes and haven't been tried on a classic one.
 - **Fitted files differ by design**, because they carry the plugin's names and its own steps. When section 5 has a recorded standard, its list says which changed upstream. Without one, compare with the boilerplate's names swapped for the plugin's, so only real standard changes are left (set `SLUG` to the Text Domain and `PREFIX` to the plugin's prefix):
   ```bash
   SLUG=acme-events PREFIX=acme_events
