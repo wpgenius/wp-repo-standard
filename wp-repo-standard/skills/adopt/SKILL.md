@@ -61,7 +61,7 @@ Create one issue per change you'll actually make, each with one type label (thes
 - **Linked issue check on PRs:** the workflow, with the chosen on/off setting.
 - **Dependabot for GitHub Actions.**
 - **GitHub setup script:** `bin/setup-github.sh`.
-- **WordPress skills for Claude:** for a plugin, the standard's (audit section 5). For a theme, the matching theme starter's `.claude/skills/` (`wp-block-themes` and `wp-patterns` for a block theme, `wp-patterns` for a classic one), read from a second download with `STD_KIND=block-theme` or `classic-theme` ("Download the standard" in the rules).
+- **WordPress skills for Claude:** for a plugin, the standard's (audit section 5). For a theme, the matching theme starter's `.claude/skills/` (`wp-block-themes` and `wp-patterns` for a block theme, `wp-patterns` for a classic one); audit section 5 lists them, since `$STD` is the theme starter.
 - **Tooling group:** if chosen (name PHPStan and Plugin Check in it, and any job kept report-only).
 - **Community files:** if chosen.
 - **Playground demo:** if chosen.
@@ -75,7 +75,7 @@ Create a branch from an up-to-date default branch, e.g. `git switch -c repo-stan
   - `.github/workflows/release.yml`, `deploy.yml` and `linked-issue.yml`;
   - `.github/scripts/*`;
   - `bin/setup-github.sh` (keep it executable);
-  - for a plugin, the WordPress skills from `$STD/.claude/skills/` as whole folders: `wp-plugin-development` always, and `wp-plugin-directory-guidelines` for a public plugin or a WordPress.org deploy. They replace any older copy of the same folder; other skills in `.claude/skills/` stay. `.distignore` already keeps `/.claude` out of the zip.
+  - for a plugin, the WordPress skills from `$STD/.claude/skills/` as whole folders: `wp-plugin-development` always, and `wp-plugin-directory-guidelines` for a public plugin or a WordPress.org deploy. Copy `$STD/.claude/skills/LICENSE` and `README.md` with them (the skills' upstream licence and source). They replace any older copy of the same folder; other skills in `.claude/skills/` stay. A theme gets its starter's skill folders the same way ("Themes" below). `.distignore` already keeps `/.claude` out of the zip.
 - **Merge** each of `.gitignore` and `.distignore`:
   as "Merge an ignore file" in the rules describes, including reading the "Project-specific" block afterwards.
 - **Merge `.github/dependabot.yml`:** take the standard's file, then add back the repo's own `updates` entries, groups and ignore rules that the standard doesn't have (for example a group for a bundled library, with the exclude-pattern it needs on the catch-all group). Say in the PR what was kept.

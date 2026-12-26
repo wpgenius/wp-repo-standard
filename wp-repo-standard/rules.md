@@ -20,11 +20,11 @@ Set `STD_KIND` first when a command says so: `classic-theme` or `block-theme` fo
 ```bash
 case "${STD_KIND:-plugin}" in
   classic-theme) STD_DEFAULT_REPO=wpgenius/wordpress-classic-theme-boilerplate
-                 STD_DEFAULT_SHA=e2ce68a10f2c99d2a0061c2357731f5325333558 ;;   # pinned classic theme starter (2026-12-15)
+                 STD_DEFAULT_SHA=acc66dec82da69e9a0077d7fcee10969461f85b3 ;;   # pinned classic theme starter: core includes list, plugin deploy.yml (2026-12-26)
   block-theme)   STD_DEFAULT_REPO=wpgenius/wordpress-block-theme-boilerplate
-                 STD_DEFAULT_SHA=7617aa8e2662a744c27f8261fdc5dff08c039c55 ;;   # pinned block theme starter (2026-12-15)
+                 STD_DEFAULT_SHA=854a3f344fce95d4d678be0e7500555fffbcf926 ;;   # pinned block theme starter: plugin run.sh and deploy.yml (2026-12-26)
   *)             STD_DEFAULT_REPO=wpgenius/wordpress-plugin-boilerplate
-                 STD_DEFAULT_SHA=de06f62174acb2fc6052d7e8e6950f2ef0a333f9 ;;   # pinned standard: boilerplate v2.0.12 + images-only deploy, core includes list (2026-12-26)
+                 STD_DEFAULT_SHA=6da8beff91ef9f7f321624f6da7eca992606e045 ;;   # pinned standard: boilerplate v2.0.13, rename fixes (2026-12-26)
 esac
 STD_REPO="${REPO_STANDARD_SOURCE:-$STD_DEFAULT_REPO}"
 STD_SHA="${REPO_STANDARD_SHA:-$STD_DEFAULT_SHA}"

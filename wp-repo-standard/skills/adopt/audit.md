@@ -73,12 +73,12 @@ The workflows, scripts and setup script are copied as-is; `dependabot.yml` and t
 
 WordPress skills for Claude (copied as whole folders):
 ```bash
-for s in wp-plugin-development wp-plugin-directory-guidelines; do d=".claude/skills/$s"
-  if [ ! -d "$STD/$d" ]; then echo "not in standard  $d"; elif [ ! -d "$d" ]; then echo "missing          $d"
+for d in $(cd "$STD" && find .claude/skills -mindepth 1 -maxdepth 1 -type d | sort); do
+  if [ ! -d "$d" ]; then echo "missing          $d"
   elif diff -rq "$STD/$d" "$d" >/dev/null; then echo "same             $d"; else echo "differs          $d"; fi
 done
 ```
-`wp-plugin-development` goes in every plugin repo. `wp-plugin-directory-guidelines` goes in public plugins and plugins deployed to WordPress.org. A theme gets its starter's skills instead (`wp-block-themes` and `wp-patterns` for a block theme, `wp-patterns` for a classic one), which this loop lists when `$STD` is the theme starter. `not in standard` means the boilerplate doesn't ship them yet: skip them and say so.
+`wp-plugin-development` goes in every plugin repo. `wp-plugin-directory-guidelines` goes in public plugins and plugins deployed to WordPress.org. A theme gets its starter's skills instead (`wp-block-themes` and `wp-patterns` for a block theme, `wp-patterns` for a classic one), which this loop lists when `$STD` is the theme starter.
 
 ## 6. Optional groups
 ```bash
@@ -101,10 +101,10 @@ done
   UPPER=$(printf %s "$PREFIX" | tr '[:lower:]' '[:upper:]')
   case "${STD_KIND:-plugin}" in block-theme) OLD=wordpress-block-theme-boilerplate ;; classic-theme) OLD=wordpress-classic-theme-boilerplate ;; *) OLD=wordpress-plugin-boilerplate ;; esac
   OLD_=$(printf %s "$OLD" | tr - _); OLDU=$(printf %s "$OLD_" | tr '[:lower:]' '[:upper:]')
-  swap() { sed -e "s/$OLD/$SLUG/g" -e "s/$OLDU/$UPPER/g" -e "s/$OLD_/$PREFIX/g" -e "s/MYPLUGIN/$UPPER/g" -e "s/myplugin/$PREFIX/g" "$1"; }
+  swap() { sed -e "s/$OLD/$SLUG/g" -e "s/$OLDU/$UPPER/g" -e "s/$OLD_/$PREFIX/g" -e "s/MYPLUGIN/$UPPER/g" -e "s/myplugin/$PREFIX/g" -e "s/MYTHEME/$UPPER/g" -e "s/mytheme/$PREFIX/g" "$1"; }
   diff <(swap "$STD/$f") "$f"   # for each fitted file f that differs
   ```
-  Lines that still differ only by namespace (`WPGenius\MyPlugin` against the plugin's) or by the plugin's own CI steps and paths are adaptations, not changes to carry over.
+  Lines that still differ only by namespace or class prefix (`WPGenius\MyPlugin`, or the classic starter's `MyTheme_`, against the project's), by the display name or description, or by the plugin's own CI steps and paths are adaptations, not changes to carry over.
 Group them for the user: **tooling** (CI, coding standards, static analysis, tests, local Docker), **community files**, and the **Playground demo** (public plugins with a release only).
 
 ## 7. Code shape
