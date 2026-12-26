@@ -22,7 +22,7 @@ case "${STD_KIND:-plugin}" in
   classic-theme) STD_DEFAULT_REPO=wpgenius/wordpress-classic-theme-boilerplate
                  STD_DEFAULT_SHA=acc66dec82da69e9a0077d7fcee10969461f85b3 ;;   # pinned classic theme starter: core includes list, plugin deploy.yml (2026-12-26)
   block-theme)   STD_DEFAULT_REPO=wpgenius/wordpress-block-theme-boilerplate
-                 STD_DEFAULT_SHA=854a3f344fce95d4d678be0e7500555fffbcf926 ;;   # pinned block theme starter: plugin run.sh and deploy.yml (2026-12-26)
+                 STD_DEFAULT_SHA=7ef147f887616a9fecd7bff6944541465e5d9de7 ;;   # pinned block theme starter: deploy.yml, release.yml and setup script from boilerplate c705110, rename lockfile fix (2026-12-26)
   *)             STD_DEFAULT_REPO=wpgenius/wordpress-plugin-boilerplate
                  STD_DEFAULT_SHA=177b9d2b3abc328df3d0da412564d959660eb00f ;;   # pinned standard: boilerplate v2.0.13 + WPORG_AUTO_DEPLOY, wporg commit messages (2026-12-26)
 esac
