@@ -27,7 +27,7 @@ Both ask before anything outward-facing: creating a repo, changing GitHub settin
 
 ## Install
 
-From the Claude plugin directory, or in Claude Code:
+From the [Claude plugin directory](https://claude.ai/customize/plugins/id/79b782a9-6c8c-41f9-bef5-64db744f573e%40anthropic-plugin-directory) (sign in and choose "Add"), or in Claude Code:
 
 ```
 /plugin marketplace add wpgenius/wp-repo-standard
