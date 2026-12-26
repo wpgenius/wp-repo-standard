@@ -20,9 +20,9 @@ Set `STD_KIND` first when a command says so: `classic-theme` or `block-theme` fo
 ```bash
 case "${STD_KIND:-plugin}" in
   classic-theme) STD_DEFAULT_REPO=wpgenius/wordpress-classic-theme-boilerplate
-                 STD_DEFAULT_SHA=acc66dec82da69e9a0077d7fcee10969461f85b3 ;;   # pinned classic theme starter: core includes list, plugin deploy.yml (2026-12-26)
+                 STD_DEFAULT_SHA=8eea627cdbcd690bf921611d3b751f8cbeb37519 ;;   # pinned classic theme starter: v1.1.0 includes/ structure, deploy opt-in sync, rename lockfile fix, no /blocks in .distignore (2026-12-26)
   block-theme)   STD_DEFAULT_REPO=wpgenius/wordpress-block-theme-boilerplate
-                 STD_DEFAULT_SHA=7ef147f887616a9fecd7bff6944541465e5d9de7 ;;   # pinned block theme starter: deploy.yml, release.yml and setup script from boilerplate c705110, rename lockfile fix (2026-12-26)
+                 STD_DEFAULT_SHA=06563d47ccb2e4faa85681e32e3e91c6da400198 ;;   # pinned block theme starter: deploy opt-in sync from boilerplate c705110, rename lockfile fix, no /blocks in .distignore (2026-12-26)
   *)             STD_DEFAULT_REPO=wpgenius/wordpress-plugin-boilerplate
                  STD_DEFAULT_SHA=eda5ad96f17a41feec7c0b52180da385652381d1 ;;   # pinned standard: boilerplate v2.0.13 + WPORG_AUTO_DEPLOY, wporg commit messages, name-check descriptive search (2026-12-26)
 esac
