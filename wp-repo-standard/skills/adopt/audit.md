@@ -150,6 +150,7 @@ gh variable list --repo OWNER/REPO
 gh secret list --repo OWNER/REPO
 gh release list --repo OWNER/REPO --limit 20
 ```
+- `DEPLOY_ENABLED`, `DEPLOY_METHOD` and `WPORG_AUTO_DEPLOY` in the variables: report them. `DEPLOY_ENABLED=true` with `DEPLOY_METHOD=wporg` and no `WPORG_AUTO_DEPLOY=true` is a finding when the repo's `release.yml` doesn't mention `WPORG_AUTO_DEPLOY` (adopt, "Already on the standard?").
 - `REQUIRE_LINKED_ISSUE` in the variables: report it. Not set means the linked-issue rule is on; `false` means off (the check always passes and the changelog uses PR titles); anything else means on.
 - Secret values are never readable; the list shows names only.
 - Note draft releases: one named like a future version would clash with it.
