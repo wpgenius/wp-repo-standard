@@ -1,6 +1,6 @@
 ---
 name: assets
-description: Make or refresh a WordPress plugin's directory images in .wordpress-org/ - the icon, the banner and the screenshots that match readme.txt's captions - from a local site and headless Chrome, then ship them through an issue and PR. Plugins only: a theme's one directory image is screenshot.png, which /wp-repo-standard:submit checks. Use when the user runs /wp-repo-standard:assets, or asks for WordPress.org icons, banners or screenshots, at launch or after a UI change.
+description: Make or refresh a WordPress plugin's directory images in .wordpress-org/ - the icon, the banner and the screenshots that match readme.txt's captions - from a local site and headless Chrome, then ship them through an issue and PR. For a theme, makes its one directory image, screenshot.png (1200 × 900). Use when the user runs /wp-repo-standard:assets, or asks for WordPress.org icons, banners, screenshots or a theme screenshot, at launch or after a UI change.
 argument-hint: "[icon | banner | screenshots, default: all; path to repo]"
 ---
 
@@ -43,6 +43,11 @@ With the user's yes:
 1. One issue, created with `--label maintenance --label changelog:skip` (images aren't a user-facing change), titled for example "Update the WordPress.org directory images".
 2. A branch and PR with the files in `.wordpress-org/`, closing it. Merge only when the user asks.
 3. **After the merge:** `.wordpress-org/` isn't in the zip, so the merge makes no release and no deploy. If WordPress.org deploys are on (`DEPLOY_ENABLED=true`, `DEPLOY_METHOD=wporg`), run the Deploy workflow by hand with "assets_only" and "deploy" ticked, to upload them now: it commits only SVN `assets/`, taken from the default branch, so it works after that version was already deployed. Deploys take `.wordpress-org/` from the default branch, so the next release's deploy also carries them. Check the run once and report it. A repo whose `deploy.yml` has no `assets_only` input (an older standard) uploads images from the release tag and can't redeploy a version: update its workflow from the standard first, through its own issue.
+
+## Themes
+A theme (`style.css` has `Theme Name:`) has no icon, banner or screenshot set: the directory shows only `screenshot.png` from the theme's zip. So:
+- **Make `screenshot.png`:** 1200 × 900 (4:3), in the theme root. Either render the theme's own artwork with the starter's `bin/screenshot.sh` (from `.wordpress-org/screenshot.svg`, or `bin/screenshot.sh path/to/artwork.svg`), or capture the theme's front page on a local site with headless Chrome (`--window-size=1200,900`) after activation, with ordinary content. It shows the theme, not an advert: no sales text, no logos you don't own, no customised header art. Every image in it is the theme's own work or GPL-compatible, and is listed under `== Resources ==` in `readme.txt`.
+- **Ship it:** one issue (`--label maintenance`), a branch and PR. `screenshot.png` is in the zip, so the merge makes a release: the new screenshot reaches WordPress.org when the user uploads that release's zip (`/wp-repo-standard:submit`, "After approval" in its theme guide).
 
 ## Last: report problems with this plugin
 If this run hit problems in the plugin or the standard (not in the repo), follow "Report problems with this plugin" in the rules.

@@ -141,6 +141,6 @@ Run "Preview the package" from the rules on the latest release's contents. Then 
 There's no SVN commit access for themes. Every update is a new zip uploaded at https://wordpress.org/themes/upload/ with a higher `Version`. It's checked automatically (Theme Check) and usually goes live without a new manual review; if not, it waits in the update queue on Trac. Updates don't count against the one-theme queue limit.
 - The deploy workflow refuses `DEPLOY_METHOD=wporg` for a theme. Leave `DEPLOY_ENABLED` off for WordPress.org, or use `ftps`/`ssh` for the user's own sites.
 - After each release, tell the user which zip to upload (the release's `<slug>.zip`), and run the checks on it first.
-- Directory images: themes have no icon or banner. The directory shows `screenshot.png` from the zip, so a screenshot change needs a release.
+- Directory images: themes have no icon or banner. The directory shows `screenshot.png` from the zip, so a screenshot change needs a release; `/wp-repo-standard:assets` makes a new one.
 - The theme's page is `https://wordpress.org/themes/<slug>/`. Once it's live, add the WordPress.org badges to the README ("README badges" in the rules), through an issue labelled `maintenance` and `changelog:skip`.
 - Updates must still meet every required item, and adding `accessibility-ready` to a live theme needs a review request first (https://make.wordpress.org/accessibility/request-an-accessibility-ready-review/), never just the tag.
