@@ -59,7 +59,7 @@ Create one issue per change you'll actually make, each with one type label (thes
 - **Linked issue check on PRs:** the workflow, with the chosen on/off setting.
 - **Dependabot for GitHub Actions.**
 - **GitHub setup script:** `bin/setup-github.sh`.
-- **WordPress skills for Claude:** plugins only, when the standard has them (audit section 5).
+- **WordPress skills for Claude:** for a plugin, the standard's (audit section 5). For a theme, the matching theme starter's `.claude/skills/` (`wp-block-themes` and `wp-patterns` for a block theme, `wp-patterns` for a classic one), read from a second download with `STD_KIND=block-theme` or `classic-theme` ("Download the standard" in the rules).
 - **Tooling group:** if chosen (name PHPStan and Plugin Check in it, and any job kept report-only).
 - **Community files:** if chosen.
 - **Playground demo:** if chosen.
@@ -136,7 +136,7 @@ Create a branch from an up-to-date default branch, e.g. `git switch -c repo-stan
 ## 6. Code restructuring: propose only
 Compare the code with the boilerplate's current structure (its README's "What's in the box" and its `src/` folders). Write a short proposal: what you'd move or rename, why, and the risk.
 
-For a classic theme, compare with the classic theme starter's structure instead: the "Theme structure" section of its README (https://github.com/wpgenius/wordpress-classic-theme-boilerplate). Read it as it is now. At the time of writing, root files hold no code, `functions.php` only loads `includes/theme-init.php`, functionality lives in one class per file in `includes/`, the CSS lives in `assets/css/`, and templates call action hooks while classes add the default markup from `template-parts/`.
+For a theme, compare with the matching theme starter's structure instead: the "Theme structure" section of its README (https://github.com/wpgenius/wordpress-classic-theme-boilerplate for a classic theme, https://github.com/wpgenius/wordpress-block-theme-boilerplate for a block theme: `templates/`, `parts/`, `patterns/`, `styles/` and `theme.json`). For a classic theme: read it as it is now. At the time of writing, root files hold no code, `functions.php` only loads `includes/theme-init.php`, functionality lives in one class per file in `includes/`, the CSS lives in `assets/css/`, and templates call action hooks while classes add the default markup from `template-parts/`.
 
 For anything that changes behaviour, say what existing sites would notice: renamed hooks, options, classes or namespaces.
 

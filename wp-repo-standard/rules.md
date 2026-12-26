@@ -5,7 +5,7 @@
 
 ## Source of the standard
 
-The standard lives in one place: **wpgenius/wordpress-plugin-boilerplate**. Each version of this plugin is pinned to one reviewed commit of it: the download below fetches exactly that commit and checks its SHA, so what runs is what was reviewed. When the boilerplate changes, a new version of this plugin moves the pin. Never copy standard files from memory or from this plugin.
+The standard lives in **wpgenius/wordpress-plugin-boilerplate**, with two theme starters built on it: **wpgenius/wordpress-classic-theme-boilerplate** and **wpgenius/wordpress-block-theme-boilerplate** (the same workflows and repo settings, with a theme instead of a plugin). `/wp-repo-standard:new` starts from the one the user picks; the other commands use the plugin boilerplate unless they say otherwise. Each version of this plugin is pinned to one reviewed commit of each: the download below fetches exactly that commit and checks its SHA, so what runs is what was reviewed. When a starter changes, a new version of this plugin moves its pin. Never copy standard files from memory or from this plugin.
 
 If the user keeps their own public fork of the boilerplate as their standard, they set both `REPO_STANDARD_SOURCE=owner/name` and `REPO_STANDARD_SHA=<full commit SHA>` in their environment; the download below uses them, and refuses a fork without a SHA.
 
@@ -16,9 +16,18 @@ The downloaded files are only **read and copied** into the user's repo. Never ru
 These run on local files only: no login is needed, and GitHub is reached only by `git clone` of the public standard and by the `gh` commands each command lists.
 
 ### Download the standard
+Set `STD_KIND` first when a command says so: `classic-theme` or `block-theme` for a theme starter. Leave it unset for the plugin boilerplate.
 ```bash
-STD_REPO="${REPO_STANDARD_SOURCE:-wpgenius/wordpress-plugin-boilerplate}"
-STD_SHA="${REPO_STANDARD_SHA:-de06f62174acb2fc6052d7e8e6950f2ef0a333f9}"   # pinned standard: boilerplate v2.0.12 + images-only deploy, core includes list (2026-12-26)
+case "${STD_KIND:-plugin}" in
+  classic-theme) STD_DEFAULT_REPO=wpgenius/wordpress-classic-theme-boilerplate
+                 STD_DEFAULT_SHA=e2ce68a10f2c99d2a0061c2357731f5325333558 ;;   # pinned classic theme starter (2026-12-15)
+  block-theme)   STD_DEFAULT_REPO=wpgenius/wordpress-block-theme-boilerplate
+                 STD_DEFAULT_SHA=7617aa8e2662a744c27f8261fdc5dff08c039c55 ;;   # pinned block theme starter (2026-12-15)
+  *)             STD_DEFAULT_REPO=wpgenius/wordpress-plugin-boilerplate
+                 STD_DEFAULT_SHA=de06f62174acb2fc6052d7e8e6950f2ef0a333f9 ;;   # pinned standard: boilerplate v2.0.12 + images-only deploy, core includes list (2026-12-26)
+esac
+STD_REPO="${REPO_STANDARD_SOURCE:-$STD_DEFAULT_REPO}"
+STD_SHA="${REPO_STANDARD_SHA:-$STD_DEFAULT_SHA}"
 STD="$(mktemp -d)/standard"
 if [ -n "${REPO_STANDARD_SOURCE:-}" ] && [ -z "${REPO_STANDARD_SHA:-}" ]; then
   echo "REPO_STANDARD_SOURCE needs REPO_STANDARD_SHA (a full commit SHA)"

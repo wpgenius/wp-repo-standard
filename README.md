@@ -1,6 +1,6 @@
 # wp-repo-standard
 
-Source of the **WP Repo Standard** Claude Code plugin: `/wp-repo-standard:adopt` brings an existing WordPress plugin or theme repo up to the [wordpress-plugin-boilerplate](https://github.com/wpgenius/wordpress-plugin-boilerplate) standard, `/wp-repo-standard:new` starts a new plugin from it, `/wp-repo-standard:submit` gets a plugin through WordPress.org review, and `/wp-repo-standard:assets` makes its directory images.
+Source of the **WP Repo Standard** Claude Code plugin: `/wp-repo-standard:new` starts a new WordPress plugin, classic theme or block theme from the matching starter ([plugin](https://github.com/wpgenius/wordpress-plugin-boilerplate), [classic theme](https://github.com/wpgenius/wordpress-classic-theme-boilerplate), [block theme](https://github.com/wpgenius/wordpress-block-theme-boilerplate)), `/wp-repo-standard:adopt` brings an existing plugin or theme repo up to the standard, `/wp-repo-standard:submit` gets a plugin or theme through WordPress.org review, and `/wp-repo-standard:assets` makes a plugin's directory images.
 
 **What the plugin does, how to install it and what it needs: [wp-repo-standard/README.md](wp-repo-standard/README.md).**
 
@@ -28,7 +28,7 @@ Every change starts with an issue. Open a PR that closes it (`Closes #N`); CI an
 
 Merges that change anything in `wp-repo-standard/` are released automatically: the version in `wp-repo-standard/.claude-plugin/plugin.json` is bumped (patch, or minor/major with a `release:minor`/`release:major` label), `CHANGELOG.md` gets an entry, and a GitHub release is published. Other changes make no release. The plugin directory picks up new commits and reviews each new version before it goes live.
 
-The skills download one pinned commit of the boilerplate (`STD_SHA` in `wp-repo-standard/rules.md`) and check its SHA, as the plugin directory requires. The "Standard pin" workflow checks weekly whether the boilerplate's `main` has moved and opens an issue and a PR that moves the pin; close and reopen that PR to start CI. Merging it releases a new plugin version.
+The skills download one pinned commit of each starter (the `STD_DEFAULT_SHA` lines in `wp-repo-standard/rules.md`: plugin boilerplate, classic theme, block theme) and check its SHA, as the plugin directory requires. The "Standard pin" workflow checks weekly whether the plugin boilerplate's `main` has moved and opens an issue and a PR that moves its pin; the theme starters' pins move by hand, through an issue, when they change; close and reopen that PR to start CI. Merging it releases a new plugin version.
 
 Test locally without installing:
 

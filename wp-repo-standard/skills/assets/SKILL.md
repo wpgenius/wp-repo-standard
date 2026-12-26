@@ -1,6 +1,6 @@
 ---
 name: assets
-description: Make or refresh a WordPress plugin's directory images in .wordpress-org/ - the icon, the banner and the screenshots that match readme.txt's captions - from a local site and headless Chrome, then ship them through an issue and PR. Use when the user runs /wp-repo-standard:assets, or asks for WordPress.org icons, banners or screenshots, at launch or after a UI change.
+description: Make or refresh a WordPress plugin's directory images in .wordpress-org/ - the icon, the banner and the screenshots that match readme.txt's captions - from a local site and headless Chrome, then ship them through an issue and PR. Plugins only: a theme's one directory image is screenshot.png, which /wp-repo-standard:submit checks. Use when the user runs /wp-repo-standard:assets, or asks for WordPress.org icons, banners or screenshots, at launch or after a UI change.
 argument-hint: "[icon | banner | screenshots, default: all; path to repo]"
 ---
 

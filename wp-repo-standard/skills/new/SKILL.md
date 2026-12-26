@@ -1,20 +1,24 @@
 ---
 name: new
-description: Start a new WordPress plugin from wordpress-plugin-boilerplate. Renames everything, resets the version to 1.0.0, creates the GitHub repo, applies the protected-main settings, and pushes so the first release is v1.0.0. Use when the user runs /wp-repo-standard:new or asks to start or scaffold a new plugin from the boilerplate.
-argument-hint: "[plugin name]"
+description: Start a new WordPress plugin, classic theme or block theme from the matching wpgenius starter (wordpress-plugin-boilerplate, wordpress-classic-theme-boilerplate or wordpress-block-theme-boilerplate). Asks which first, renames everything, resets the version to 1.0.0, creates the GitHub repo, applies the protected-main settings, and pushes so the first release is v1.0.0. Use when the user runs /wp-repo-standard:new or asks to start or scaffold a new plugin or theme from the boilerplate.
+argument-hint: "[plugin or theme name]"
 ---
 
 # /wp-repo-standard:new
 
 Read `${CLAUDE_PLUGIN_ROOT}/rules.md` first and follow it throughout.
 
-The boilerplate is a plugin, so this command makes plugins. For a theme, build the theme first, then run `/wp-repo-standard:adopt` in its repo.
+## 0. Plugin, classic theme or block theme?
+Ask this first, unless `$ARGUMENTS` or the conversation already says:
+- **Plugin:** from wpgenius/wordpress-plugin-boilerplate. Steps 1–5 below as written.
+- **Block theme:** from wpgenius/wordpress-block-theme-boilerplate: templates, parts, patterns and style variations, styled from `theme.json`, edited in the Site Editor. The usual choice for a new theme.
+- **Classic theme:** from wpgenius/wordpress-classic-theme-boilerplate: PHP templates, the Customizer, widgets and menus, with block editor styles. For a site or client that needs a PHP-template theme.
 
-A classic theme can be built from the classic theme starter (https://github.com/wpgenius/wordpress-classic-theme-boilerplate): follow its README, section "Start a new theme", as it is now. Its `bin/rename.sh` also renames the class files in `includes/` and gives the classes the function prefix with capitals (`Acme_Journal_Setup` for the prefix `acme_journal`), because the coding standards' prefix and file name rules need both. Use the script; don't rename by hand.
+For a theme, follow the steps below with the changes under "Themes" at the end of this file.
 
 ## 1. Fetch and read
-Download the standard ("Download the standard" in the rules).
-Read `$STD/README.md`, section "Start a new plugin". It is the source of truth for the rename variables and commands, and it changes over time. Use what it says now, not what you remember.
+Download the standard ("Download the standard" in the rules), with `STD_KIND=block-theme` or `STD_KIND=classic-theme` for a theme.
+Read `$STD/README.md`, section "Start a new plugin" (a theme starter: "Start a new theme"). It is the source of truth for the rename variables and commands, and it changes over time. Use what it says now, not what you remember.
 
 ## 2. One round of questions
 `$ARGUMENTS` may already give the plugin name. Ask everything else at once:
@@ -89,6 +93,18 @@ gh run list --repo OWNER/SLUG --workflow release.yml --limit 1
 Give the release URL, or the error.
 
 Then remind the user that every further change goes issue → branch → PR.
+
+## Themes
+The same steps, with these differences. Where they don't say, follow the theme starter's README ("Start a new theme"), as it is now.
+- **Questions (step 2):** the theme name and a one-line description; what `$STD/bin/rename.sh --help` lists (prefix, author, author URI, theme URI, WordPress.org contributors, GitHub repo); the GitHub owner and visibility; the folder, named after the theme's slug (WordPress.org and Theme Check expect the folder, slug and text domain to match); the deploy target: none (recommended), ftps or ssh. Never `wporg`: WordPress.org themes are updated by uploading the release zip (see `/wp-repo-standard:submit`). There are no examples to choose.
+- **Name check:** if the theme will go to WordPress.org, check the name with "Name and slug" in `${CLAUDE_PLUGIN_ROOT}/skills/submit/theme.md` (no "WordPress", "Theme" or "Twenty"; a free slug) before renaming. `name-check.sh` covers plugins only.
+- **Rename (step 3.2):** `bin/rename.sh "Acme Studio" --description "…" --author "…" --author-uri "…" --theme-uri "…" --contributors wporg-user --github OWNER/SLUG --yes`. The theme URI must differ from the author URI. The classic starter's script also renames the class files in `includes/` and gives the classes the prefix with capitals (`Acme_Journal_Setup` for `acme_journal`); the block starter's renames the slug inside block markup, pattern slugs and `theme.json`. Use the script; never rename by hand.
+- **Hand edits (step 3.4):** `style.css` (description, tags that fit the theme) and `readme.txt` (description, FAQ, Copyright and Resources); a new `screenshot.png` (1200 × 900), from your own artwork with `bin/screenshot.sh` or a capture of the theme; `composer make-pot`.
+- **Version check (step 3.5):** the `style.css` `Version:` is `1.0.0`, and "Tested up to" in `style.css` and `readme.txt` is the latest WordPress.
+- **README (step 3.6):** keep the starter's "Theme structure" and "Local development" notes where they apply. Keep the starter's `.claude/skills/` (`wp-block-themes` and `wp-patterns` for a block theme, `wp-patterns` for a classic one).
+- **Check (step 3.7):** grep for the starter's names (`wordpress-block-theme-boilerplate` or `wordpress-classic-theme-boilerplate`, and their display names) instead of the plugin ones. Run the theme's own Theme Check with `bin/presubmit/run.sh` (the argument for Theme Check only is in its header comment: `check` in the block starter, `themecheck` in the classic one) and say what it needs first.
+- **Commit message (step 4.3):** "Start <Name> from wordpress-block-theme-boilerplate" (or `-classic-`). `bin/setup-github.sh OWNER/SLUG --linked-issue on|off` works the same.
+- **Report (step 5):** the first push publishes v1.0.0 with the theme zip; the version comes from `style.css`.
 
 ## Last: report problems with this plugin
 If this run hit problems in the plugin or the standard (not in the repo), follow "Report problems with this plugin" in the rules.

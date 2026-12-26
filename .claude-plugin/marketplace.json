@@ -9,7 +9,7 @@
 		{
 			"name": "wp-repo-standard",
 			"source": "./wp-repo-standard",
-			"description": "Start a WordPress plugin from wordpress-plugin-boilerplate, or bring an existing plugin or theme repo up to its standard: automatic releases, deploy switch, linked issues, protected main.",
+			"description": "Start a WordPress plugin, classic theme or block theme from the wpgenius starters, bring an existing plugin or theme repo up to the standard, or get it through WordPress.org review: automatic releases, deploy switch, linked issues, protected main.",
 			"category": "development",
 			"tags": [
 				"wordpress",

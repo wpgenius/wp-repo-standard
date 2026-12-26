@@ -1,25 +1,25 @@
 # WP Repo Standard
 
-A Claude Code plugin that sets up WordPress plugin and theme repositories the same way every time: automatic versioned releases, a deploy workflow with an on/off switch, a "linked issue" check, Dependabot and a protected `main`, where every change goes issue → branch → pull request → squash merge.
+A Claude Code plugin that starts and sets up WordPress plugin, classic theme and block theme repositories the same way every time: automatic versioned releases, a deploy workflow with an on/off switch, a "linked issue" check, Dependabot and a protected `main`, where every change goes issue → branch → pull request → squash merge.
 
-The standard itself lives in [wpgenius/wordpress-plugin-boilerplate](https://github.com/wpgenius/wordpress-plugin-boilerplate). Each version of this plugin is pinned to one reviewed commit of it, checked by SHA on download. Improvements to the boilerplate reach you with the next plugin update.
+The standard itself lives in [wpgenius/wordpress-plugin-boilerplate](https://github.com/wpgenius/wordpress-plugin-boilerplate), with two theme starters built on it: [wordpress-classic-theme-boilerplate](https://github.com/wpgenius/wordpress-classic-theme-boilerplate) and [wordpress-block-theme-boilerplate](https://github.com/wpgenius/wordpress-block-theme-boilerplate). Each version of this plugin is pinned to one reviewed commit of each, checked by SHA on download. Improvements to the starters reach you with the next plugin update.
 
 ## Commands
 
 | Command | What it does |
 |---|---|
 | `/wp-repo-standard:adopt [path]` | Brings an existing plugin or theme repo up to the standard. It audits the repo, asks one round of questions, opens one issue per change, adds the files on a branch and opens a single PR. Code restructuring is only proposed, never done without your yes. |
-| `/wp-repo-standard:new [name]` | Starts a new plugin from the boilerplate: renames everything, resets the version to 1.0.0, creates the GitHub repo, protects `main` and pushes, so the first release is v1.0.0. |
-| `/wp-repo-standard:submit [path]` | Gets a plugin ready for the WordPress.org directory and through review: audits the code, readme, licences and package against what reviewers flag, runs the repo's pre-submission checks, fixes findings through issues and one PR, says what to upload and drafts replies to review emails, then sets up WordPress.org deploys after approval. |
-| `/wp-repo-standard:assets [icon \| banner \| screenshots]` | Makes or refreshes the WordPress.org directory images in `.wordpress-org/`: icon and banner drafts, and screenshots matching `readme.txt`'s captions, taken from a local site with headless Chrome. Ships them through an issue and PR, and runs the deploy that uploads them. |
+| `/wp-repo-standard:new [name]` | Asks whether you're making a **plugin**, a **classic theme** or a **block theme**, then starts it from the matching starter: renames everything, resets the version to 1.0.0, creates the GitHub repo, protects `main` and pushes, so the first release is v1.0.0. |
+| `/wp-repo-standard:submit [path]` | Gets a plugin or theme ready for the WordPress.org plugin or theme directory and through review: audits the code, readme, licences and package against what reviewers flag (for themes, the Theme Review handbook's required items and the Theme Unit Test), runs the repo's pre-submission checks, fixes findings through issues and one PR, says what to upload and drafts replies to the review (emails for plugins, the Trac ticket for themes). After approval it sets up WordPress.org deploys for a plugin, or tells you which zip to upload for each theme update. |
+| `/wp-repo-standard:assets [icon \| banner \| screenshots]` | Plugins: makes or refreshes the WordPress.org directory images in `.wordpress-org/`: icon and banner drafts, and screenshots matching `readme.txt`'s captions, taken from a local site with headless Chrome. Ships them through an issue and PR, and runs the deploy that uploads them. Themes have no icon or banner: their one image is `screenshot.png`, which `submit` checks. |
 
-Both ask before anything outward-facing: creating a repo, changing GitHub settings, creating a deploy key, opening or merging a PR.
+Each asks before anything outward-facing: creating a repo, changing GitHub settings, creating a deploy key, opening or merging a PR.
 
 ## What a repo gets
 
 - `.gitignore`, and `.distignore`, which decides what ships.
 - **Automatic releases** (`release.yml`): each merge to `main` that changes the plugin zip bumps the version (patch, or minor/major by label), writes it into the plugin header (or `style.css`) and `readme.txt` with a changelog built from the closed issues, tags it and publishes a GitHub release with the zip.
-- **Deploys** (`deploy.yml`) to FTPS, SSH or WordPress.org, off until the repo variable `DEPLOY_ENABLED` is `true`.
+- **Deploys** (`deploy.yml`) to FTPS, SSH or WordPress.org (plugins; a theme on WordPress.org is updated by uploading its release zip), off until the repo variable `DEPLOY_ENABLED` is `true`.
 - **Linked issue check**: a PR must close an issue. You can switch it off per repo (`REQUIRE_LINKED_ISSUE=false`); the changelog then uses PR titles.
 - **Dependabot** for GitHub Actions.
 - **GitHub settings** (`bin/setup-github.sh`): squash-only merges, release labels, a release deploy key and a "Protect main" ruleset.
@@ -58,7 +58,7 @@ Deploys (FTPS, SSH, WordPress.org SVN) run later in your repo's GitHub Actions, 
 
 ## Use your own standard
 
-Fork the boilerplate (keep the fork public), change it, and set `REPO_STANDARD_SOURCE=your-org/your-boilerplate` and `REPO_STANDARD_SHA=<full commit SHA>` in your environment. The commands then use that commit of your fork as the standard.
+Fork the boilerplate or a theme starter (keep the fork public), change it, and set `REPO_STANDARD_SOURCE=your-org/your-boilerplate` and `REPO_STANDARD_SHA=<full commit SHA>` in your environment. The commands then use that commit of your fork as the standard, for whichever kind of project they run on, so set them for one kind at a time.
 
 ## Contributing
 
