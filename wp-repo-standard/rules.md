@@ -24,7 +24,7 @@ case "${STD_KIND:-plugin}" in
   block-theme)   STD_DEFAULT_REPO=wpgenius/wordpress-block-theme-boilerplate
                  STD_DEFAULT_SHA=7ef147f887616a9fecd7bff6944541465e5d9de7 ;;   # pinned block theme starter: deploy.yml, release.yml and setup script from boilerplate c705110, rename lockfile fix (2026-12-26)
   *)             STD_DEFAULT_REPO=wpgenius/wordpress-plugin-boilerplate
-                 STD_DEFAULT_SHA=177b9d2b3abc328df3d0da412564d959660eb00f ;;   # pinned standard: boilerplate v2.0.13 + WPORG_AUTO_DEPLOY, wporg commit messages (2026-12-26)
+                 STD_DEFAULT_SHA=eda5ad96f17a41feec7c0b52180da385652381d1 ;;   # pinned standard: boilerplate v2.0.13 + WPORG_AUTO_DEPLOY, wporg commit messages, name-check descriptive search (2026-12-26)
 esac
 STD_REPO="${REPO_STANDARD_SOURCE:-$STD_DEFAULT_REPO}"
 STD_SHA="${REPO_STANDARD_SHA:-$STD_DEFAULT_SHA}"
