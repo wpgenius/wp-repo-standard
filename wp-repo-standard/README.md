@@ -39,7 +39,7 @@ Updates: `/plugin marketplace update wpgenius`, or turn on auto-update for the m
 ## Requirements
 
 - `git` and `bash`.
-- The [GitHub CLI](https://cli.github.com) signed in (`gh auth login`) as an admin of the repo, for the GitHub settings. Without it (for example in a cloud session) the commands still do the file work and the PR, then give you the one command to run on your own computer: `bin/setup-github.sh OWNER/REPO`.
+- The [GitHub CLI](https://cli.github.com) signed in (`gh auth login`) as an admin of the repo, for the GitHub settings. Without it (for example in a cloud session) the commands still do the file work and the PR, then give you the one command to run on your own computer: `bin/setup-github.sh OWNER/REPO --linked-issue on` (or `off`, as you chose).
 - `php` for the syntax checks; Composer and npm only if you add the tooling.
 
 ## Data and network use
@@ -48,8 +48,8 @@ The plugin has no server of its own and collects or stores no personal data. Not
 
 | Service | What for | What is sent |
 |---|---|---|
-| **GitHub** (`github.com`, through `git` and the GitHub CLI) | Download the public boilerplate; read the repo's settings; create the repo, issues, PRs, labels, the ruleset and the release deploy key; push the branch | Your repo's code and the issue and PR text, to your own GitHub repo, signed in as you. Every outward step is confirmed with you first. |
-| **WordPress.org** (`api.wordpress.org`) | Look up the latest WordPress version, to check `readme.txt` "Tested up to" | Nothing about you or your repo (a plain public request) |
+| **GitHub** (`github.com`, through `git` and the GitHub CLI) | Download the public starter (plugin boilerplate, classic or block theme); read the repo's settings; create the repo, issues, PRs, labels, the ruleset and the release deploy key; push the branch | Your repo's code and the issue and PR text, to your own GitHub repo, signed in as you. Every outward step is confirmed with you first. |
+| **WordPress.org** (`api.wordpress.org`, `wordpress.org`) | Look up the latest WordPress version, to check "Tested up to"; the name check (whether a plugin or theme slug is taken, and similar names in the directory); whether the plugin is listed, for the README badges | The plugin or theme name and slug for those lookups; nothing else about you or your repo (plain public requests) |
 | **Packagist and npm** | Only if you add the optional tooling group: `composer install` and `npm install` download the dev tools | The package names in `composer.json` and `package.json` |
 
 **Problem reports:** when a command hits a problem in this plugin or the standard, it ends by showing you a short report (plugin version, pinned standard, shell and OS, what failed and the fix that worked) with nothing that identifies your project. Only with your yes does it open an issue on [wpgenius/wp-repo-standard](https://github.com/wpgenius/wp-repo-standard/issues), as you. Maintainers can set `WP_REPO_STANDARD_MAINTAINER_SESSION` to the name of their maintenance Claude session to get reports there instead.

@@ -20,7 +20,7 @@ Listed in the [Claude plugin directory](https://claude.ai/customize/plugins/id/7
 | `.github/` | CI, the release workflow and its scripts. Not part of the plugin. |
 | `CHANGELOG.md` | Written by the release workflow. |
 
-The plugin folder holds only Markdown, JSON and images: the plugin directory accepts scripts only from Verified organizations, and CI enforces that. Commands the skills need are written as steps in the skills, not as script files.
+The plugin folder holds only Markdown, text, JSON and YAML files, PNG/JPEG/GIF/WebP images and LICENSE: the plugin directory holds scripts and other binaries for a reviewer, and CI enforces the list. Never name the icon's path in a skill or command (the directory flags a bundled image that code refers to); `plugin.json`'s `icon` field is the one place. Commands the skills need are written as steps in the skills, not as script files.
 
 ## Changing it
 
