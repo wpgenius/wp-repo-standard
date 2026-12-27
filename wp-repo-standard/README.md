@@ -22,7 +22,7 @@ Each asks before anything outward-facing: creating a repo, changing GitHub setti
 - **Deploys** (`deploy.yml`) to FTPS, SSH or WordPress.org (plugins; a theme on WordPress.org is updated by uploading its release zip), off until the repo variable `DEPLOY_ENABLED` is `true`. WordPress.org gets a release when you run Deploy for it, or every release with `WPORG_AUTO_DEPLOY=true`.
 - **Linked issue check**: a PR must close an issue. You can switch it off per repo (`REQUIRE_LINKED_ISSUE=false`); the changelog then uses PR titles.
 - **Dependabot** for GitHub Actions.
-- **GitHub settings** (`bin/setup-github.sh`): squash-only merges, release labels, a release deploy key and a "Protect main" ruleset.
+- **GitHub settings** (`bin/setup-github.sh`): squash-only merges, release labels, a release deploy key and a "Protect main" ruleset (on a private repo it needs a paid GitHub plan, see [Requirements](#requirements)).
 - Optional: CI with PHPCS, PHPStan, unit tests and Plugin Check, community files, a WordPress Playground demo.
 
 ## Install
@@ -40,6 +40,7 @@ Updates: `/plugin marketplace update wpgenius`, or turn on auto-update for the m
 
 - `git` and `bash`.
 - The [GitHub CLI](https://cli.github.com) signed in (`gh auth login`) as an admin of the repo, for the GitHub settings. Without it (for example in a cloud session) the commands still do the file work and the PR, then give you the one command to run on your own computer: `bin/setup-github.sh OWNER/REPO --linked-issue on` (or `off`, as you chose).
+- For a **private** repo, a paid GitHub plan (Pro, Team or Enterprise) to protect `main`: GitHub Free has rulesets only on public repos. On Free, make the repo public, or `main` stays unprotected.
 - `php` for the syntax checks; Composer and npm only if you add the tooling.
 
 ## Data and network use
