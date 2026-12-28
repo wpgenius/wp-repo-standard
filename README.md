@@ -1,8 +1,10 @@
 # wp-repo-standard
 
-Source of the **WP Repo Standard** Claude Code plugin: `/wp-repo-standard:adopt` brings an existing WordPress plugin or theme repo up to the [wordpress-plugin-boilerplate](https://github.com/wpgenius/wordpress-plugin-boilerplate) standard, `/wp-repo-standard:new` starts a new plugin from it, `/wp-repo-standard:submit` gets a plugin through WordPress.org review, and `/wp-repo-standard:assets` makes its directory images.
+Source of the **WP Repo Standard** Claude Code plugin: `/wp-repo-standard:new` starts a new WordPress plugin, classic theme or block theme from the matching starter ([plugin](https://github.com/wpgenius/wordpress-plugin-boilerplate), [classic theme](https://github.com/wpgenius/wordpress-classic-theme-boilerplate), [block theme](https://github.com/wpgenius/wordpress-block-theme-boilerplate)), `/wp-repo-standard:adopt` brings an existing plugin or theme repo up to the standard, `/wp-repo-standard:submit` gets a plugin or theme through WordPress.org review, and `/wp-repo-standard:assets` makes the directory images (a plugin's icon, banner and screenshots, a theme's `screenshot.png`).
 
 **What the plugin does, how to install it and what it needs: [wp-repo-standard/README.md](wp-repo-standard/README.md).**
+
+Listed in the [Claude plugin directory](https://claude.ai/customize/plugins/id/79b782a9-6c8c-41f9-bef5-64db744f573e%40anthropic-plugin-directory) (Verified). To install from this repo instead:
 
 ```
 /plugin marketplace add wpgenius/wp-repo-standard
@@ -13,12 +15,12 @@ Source of the **WP Repo Standard** Claude Code plugin: `/wp-repo-standard:adopt`
 
 | Path | What |
 |---|---|
-| `wp-repo-standard/` | The plugin: `.claude-plugin/plugin.json`, `skills/`, `rules.md`, `AGENTS.md` (how other coding agents run the commands), its README and LICENSE. No images: the directory refuses unread images from organisations that aren't Verified, so the icon lives at the repo root (`.claude-plugin/icon.png`) until then (#59). This folder is what the Claude plugin directory reviews and what Claude Code installs. |
+| `wp-repo-standard/` | The plugin: `.claude-plugin/plugin.json`, `skills/`, `rules.md`, `AGENTS.md` (how other coding agents run the commands), its README and LICENSE. Its icon (`.claude-plugin/icon.png`) is a copy of the root one; CI checks they match. This folder is what the Claude plugin directory reviews and what Claude Code installs. |
 | `.claude-plugin/marketplace.json` | Lets people install straight from this repo (`source: ./wp-repo-standard`). |
 | `.github/` | CI, the release workflow and its scripts. Not part of the plugin. |
 | `CHANGELOG.md` | Written by the release workflow. |
 
-The plugin folder holds only Markdown, JSON and images: the plugin directory accepts scripts only from Verified organizations, and CI enforces that. Commands the skills need are written as steps in the skills, not as script files.
+The plugin folder holds only Markdown, text, JSON and YAML files, PNG/JPEG/GIF/WebP images and LICENSE: the plugin directory holds scripts and other binaries for a reviewer, and CI enforces the list. Never name the icon's path in a skill or command (the directory flags a bundled image that code refers to); `plugin.json`'s `icon` field is the one place. Commands the skills need are written as steps in the skills, not as script files.
 
 ## Changing it
 
@@ -26,7 +28,7 @@ Every change starts with an issue. Open a PR that closes it (`Closes #N`); CI an
 
 Merges that change anything in `wp-repo-standard/` are released automatically: the version in `wp-repo-standard/.claude-plugin/plugin.json` is bumped (patch, or minor/major with a `release:minor`/`release:major` label), `CHANGELOG.md` gets an entry, and a GitHub release is published. Other changes make no release. The plugin directory picks up new commits and reviews each new version before it goes live.
 
-The skills download one pinned commit of the boilerplate (`STD_SHA` in `wp-repo-standard/rules.md`) and check its SHA, as the plugin directory requires. The "Standard pin" workflow checks weekly whether the boilerplate's `main` has moved and opens an issue and a PR that moves the pin; close and reopen that PR to start CI. Merging it releases a new plugin version.
+The skills download one pinned commit of each starter (the `STD_DEFAULT_SHA` lines in `wp-repo-standard/rules.md`: plugin boilerplate, classic theme, block theme) and check its SHA, as the plugin directory requires. The "Standard pin" workflow checks weekly whether the plugin boilerplate's `main` has moved and opens an issue and a PR that moves its pin; the theme starters' pins move by hand, through an issue, when they change; close and reopen that PR to start CI. Merging it releases a new plugin version.
 
 Test locally without installing:
 

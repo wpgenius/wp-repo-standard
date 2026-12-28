@@ -2,6 +2,59 @@
 
 Written by the release workflow: one entry per release, one line per issue it closed.
 
+## 1.1.35 (2026-12-28)
+
+* README: say that protecting main on a private repo needs a paid GitHub plan (#126)
+* Pin the classic theme starter to v1.1.1 (#127)
+
+## 1.1.34 (2026-12-26)
+
+* Restore the plugin icon after organisation verification (#59)
+* adopt: old WordPress.org sync workflow and header "Tested up to" not handled (#75)
+* new: rename.sh leaves the old package name in package-lock.json (#86)
+* new: --minimal with an underscore prefix leaves JS lint errors (#87)
+* Docs and PR template still describe the plugin before the subfolder move and the submit/assets commands (#94)
+* Support classic and block themes in new, adopt, submit and assets (#102)
+* README: install from the Claude plugin directory (#120)
+* new: ask plugin, classic theme or block theme, and start from the matching starter (#122)
+* Docs: say the plugin supports classic and block themes everywhere (#123)
+* WordPress.org deploys: WPORG_AUTO_DEPLOY opt-in and guideline 14 (boilerplate #137, #139) (#124)
+* Name check: an invented leading word hides descriptive matches (#125)
+
+## 1.1.33 (2026-12-26)
+
+* submit: check that the readme's claims agree with each other and with the code (#117)
+* submit: catch unneeded core file includes (wp-admin/includes/*) (#118)
+
+## 1.1.32 (2026-12-17)
+
+* assets/submit: directory images merged after a release never reach WordPress.org (#115)
+
+## 1.1.31 (2026-12-17)
+
+* Themes: fit the classic theme starter's own checks and class structure into submit, adopt and new (#113)
+
+## 1.1.30 (2026-12-15)
+
+* submit: add what a real block theme review audit found to the theme path (#111)
+
+## 1.1.29 (2026-12-15)
+
+* submit: prepare and see through a WordPress.org theme submission (#109)
+
+## 1.1.28 (2026-12-15)
+
+* Pin the standard to boilerplate main after PR #149 (#107)
+
+## 1.1.27 (2026-12-15)
+
+* Check the plugin name against WordPress.org naming rules before submission (#100)
+* Use the boilerplate that ships readable block sources (#106)
+
+## 1.1.26 (2026-12-15)
+
+* submit: standard .distignore drops block sources; WordPress.org rejects minified block build (guideline 4) (#103)
+
 ## 1.1.25 (2026-12-06)
 
 * submit: strict pre-submission checks can't accept a known Plugin Check warning; no rename-before-approval steps (#90)

@@ -1,6 +1,6 @@
 ---
 name: adopt
-description: Bring an existing WordPress plugin or theme repo up to the wordpress-plugin-boilerplate standard. It adds ignore files, automatic versioned releases, a deploy workflow with an on/off switch, a linked-issue check, Dependabot and a protected main. Code restructuring is only proposed. Use when the user runs /wp-repo-standard:adopt or asks to standardize or adopt the standard in an existing repo.
+description: Bring an existing WordPress plugin, classic theme or block theme repo up to the standard (wordpress-plugin-boilerplate, or the matching theme starter for a theme). It adds ignore files, automatic versioned releases, a deploy workflow with an on/off switch, a linked-issue check, Dependabot and a protected main. Code restructuring is only proposed. Use when the user runs /wp-repo-standard:adopt or asks to standardize or adopt the standard in an existing repo.
 argument-hint: "[path to repo, default: current folder]"
 ---
 
@@ -12,9 +12,11 @@ The goal is to add the standard files and settings automatically. Code changes a
 
 ## 1. Audit
 1. Download the standard ("Download the standard" in the rules).
-2. Work through `skills/adopt/audit.md` in the plugin folder, every section, and give the user the report.
+2. Work through `skills/adopt/audit.md` in the plugin folder, every section, and give the user the report. For a theme, its section 1 switches `$STD` to the matching theme starter; also follow "Themes" at the end of this file.
 
-Then read the boilerplate's `README.md` in `$STD` ("How changes ship", "Deploys"), so you can explain the flow.
+For a plugin not yet on WordPress.org that the user plans to submit (no `"slug"` from the plugin_information check in "README badges" in the rules), add "Name check" from the rules to the report, report-only, run with the standard's copy on the plugin's name (`"$STD/bin/presubmit/name-check.sh" "<Plugin Name>"`), since the repo may not have the script yet. Skip it for a listed plugin (`slug_status=listed`): its slug can't change.
+
+Then read `$STD/README.md` ("How changes ship", "Deploys"), so you can explain the flow.
 
 Stop and explain if any of these is true:
 - **Not WordPress:** the audit found no WordPress plugin or theme. The standard doesn't cover it; offer to adapt it by hand.
@@ -46,6 +48,8 @@ Ask everything in one round, with the recommended answer first. A question tool 
 - **Playground demo:** only for a public plugin. Add the blueprint and a "Try it in your browser" link? It works once the repo has a release.
 - **Version mismatch:** only if the audit warned that the header version is ahead of the latest tag. How should they be lined up? For example, a `release:minor` or `release:major` label on this PR, or correcting the header.
 - **Old workflows:** only if the audit found workflows that aren't in the standard. Replace or keep each one. An old release or deploy workflow must go, or every change would be released twice.
+  - **One that already deploys or syncs to WordPress.org** (an SVN deploy, or an asset/readme sync such as 10up's `action-wordpress-plugin-asset-update`): removing it while `DEPLOY_ENABLED` stays `false` leaves no path to WordPress.org. Offer: *remove it and switch the wporg deploy on right after the merge* (recommended: a Deploy run with "deploy" unticked to check the settings, then `DEPLOY_ENABLED=true`, then Deploy run by hand for the release the adopt merge publishes; images go with it, or later with `assets_only`; if the old workflow shipped every release, ask whether to set `WPORG_AUTO_DEPLOY=true` to keep that, since the standard deploys to WordPress.org only when Deploy is run by hand), or *keep it until the wporg deploy is on*, then remove it in its own PR. Set `DEPLOY_METHOD=wporg` either way. Say the chosen steps in the PR's "What happens on merge".
+  - **A readme sync kept for "Tested up to" bumps:** under the standard `readme.txt` ships in the zip, so a "Tested up to" bump makes a patch release (which reaches WordPress.org when Deploy is run for it, or on its own with `WPORG_AUTO_DEPLOY=true`). `changelog:skip` on its issue keeps it out of the changelog. Say so in the question.
 - **Classic branch protection:** only if present. Replace it with the ruleset?
 - **readme.txt details:** only if the repo has no `readme.txt`. The WordPress.org username(s) for `Contributors` (optional; leave a placeholder if none), and confirm `Requires at least`, `Requires PHP` and `Tested up to` (offer values from the README or code, and the latest WordPress from the audit).
 
@@ -57,11 +61,12 @@ Create one issue per change you'll actually make, each with one type label (thes
 - **Linked issue check on PRs:** the workflow, with the chosen on/off setting.
 - **Dependabot for GitHub Actions.**
 - **GitHub setup script:** `bin/setup-github.sh`.
-- **WordPress skills for coding agents:** plugins only, when the standard has them (audit section 5).
+- **WordPress skills for coding agents:** for a plugin, the standard's (audit section 5). For a theme, the matching theme starter's `.claude/skills/` (`wp-block-themes` and `wp-patterns` for a block theme, `wp-patterns` for a classic one); audit section 5 lists them, since `$STD` is the theme starter.
 - **Tooling group:** if chosen (name PHPStan and Plugin Check in it, and any job kept report-only).
 - **Community files:** if chosen.
 - **Playground demo:** if chosen.
 - **Tested up to:** if the audit says it's behind, as its own issue (bump it after testing on the latest WordPress).
+- **"Tested up to" out of the plugin header:** if audit section 4 found it in the main file, its own issue (Plugin Check rejects it there; `readme.txt` keeps it). Plugins only.
 - **Remove old workflows:** if chosen.
 
 ## 4. Branch and files
@@ -70,8 +75,8 @@ Create a branch from an up-to-date default branch, e.g. `git switch -c repo-stan
   - `.github/workflows/release.yml`, `deploy.yml` and `linked-issue.yml`;
   - `.github/scripts/*`;
   - `bin/setup-github.sh` (keep it executable);
-  - for a plugin, the WordPress skills from `$STD/.claude/skills/` as whole folders: `wp-plugin-development` always, and `wp-plugin-directory-guidelines` for a public plugin or a WordPress.org deploy. They replace any older copy of the same folder; other skills in `.claude/skills/` stay. `.distignore` already keeps `/.claude` out of the zip.
-  - **Other coding agents:** Claude Code reads `.claude/skills/`; other agents may not. If this run isn't in Claude Code, or the repo has an `AGENTS.md` (or the user says the team uses another agent), add the pointer from "WordPress skills in other coding agents" in the rules to the repo's `AGENTS.md`.
+  - for a plugin, the WordPress skills from `$STD/.claude/skills/` as whole folders: `wp-plugin-development` always, and `wp-plugin-directory-guidelines` for a public plugin or a WordPress.org deploy. Copy `$STD/.claude/skills/LICENSE` and `README.md` with them (the skills' upstream licence and source). They replace any older copy of the same folder; other skills in `.claude/skills/` stay. A theme gets its starter's skill folders the same way ("Themes" below). `.distignore` already keeps `/.claude` out of the zip.
+- **Other coding agents:** Claude Code reads `.claude/skills/`; other agents may not. If this run isn't in Claude Code, or the repo has an `AGENTS.md` (or the user says the team uses another agent), add the pointer from "WordPress skills in other coding agents" in the rules to the repo's `AGENTS.md`.
 - **Merge** each of `.gitignore` and `.distignore`:
   as "Merge an ignore file" in the rules describes, including reading the "Project-specific" block afterwards.
 - **Merge `.github/dependabot.yml`:** take the standard's file, then add back the repo's own `updates` entries, groups and ignore rules that the standard doesn't have (for example a group for a bundled library, with the exclude-pattern it needs on the catch-all group). Say in the PR what was kept.
@@ -135,6 +140,8 @@ Create a branch from an up-to-date default branch, e.g. `git switch -c repo-stan
 ## 6. Code restructuring: propose only
 Compare the code with the boilerplate's current structure (its README's "What's in the box" and its `src/` folders). Write a short proposal: what you'd move or rename, why, and the risk.
 
+For a theme, compare with the matching theme starter's structure instead: the "Theme structure" section of its README (https://github.com/wpgenius/wordpress-classic-theme-boilerplate for a classic theme, https://github.com/wpgenius/wordpress-block-theme-boilerplate for a block theme: `templates/`, `parts/`, `patterns/`, `styles/` and `theme.json`). For a classic theme: read it as it is now. At the time of writing, root files hold no code, `functions.php` only loads `includes/theme-init.php`, functionality lives in one class per file in `includes/`, the CSS lives in `assets/css/`, and templates call action hooks while classes add the default markup from `template-parts/`.
+
 For anything that changes behaviour, say what existing sites would notice: renamed hooks, options, classes or namespaces.
 
 Do nothing until the user says yes. Then do it in its own issues and its own PR, after the standard PR.
@@ -160,17 +167,29 @@ Commit and push the branch. Open one PR that closes every issue. In the body:
 - **What happens on merge:**
   - With no tags yet, this merge publishes `v<header version>`: with the changelog entry `readme.txt` already has for that version, or "Initial release" if it has none.
   - With tags, it releases only if the zip changed compared with the last release (for example a `readme.txt` or header fix). Adding only workflows, scripts and ignore rules makes no release.
-  - Deploys stay off until `DEPLOY_ENABLED=true`.
+  - Deploys stay off until `DEPLOY_ENABLED=true`. With `wporg`, a release then reaches WordPress.org only when Deploy is run for it, unless `WPORG_AUTO_DEPLOY=true`.
 
 Check CI once and report. Merge only when asked. After the merge, check the Release run once, and report the release URL or the error.
 
 ## Already on the standard?
 Run this again to update. Update the plugin first: its version decides which standard is pinned.
+- **WordPress.org auto-deploy:** if the audit's variables show `DEPLOY_ENABLED=true` and `DEPLOY_METHOD=wporg` without `WPORG_AUTO_DEPLOY`, and the repo's `release.yml` doesn't mention `WPORG_AUTO_DEPLOY`, every release deploys to WordPress.org today; with the standard's `release.yml` it would stop, and each release would wait for a manual Deploy run. Ask: *keep deploying every release* (`gh variable set WPORG_AUTO_DEPLOY --body true`, with the user's yes, before the merge) or *deploy by hand from now on*. Say the choice in the PR's "What happens on merge".
 - **New labels:** the standard's labels change over time (type labels, `changelog:skip`, `release:skip`). Run `bin/setup-github.sh` again in an update run (step 7, with the user's yes): it creates the missing ones and keeps the rest.
 - **With `.github/standard-version`:** the audit's "Recorded standard" check lists every file the standard changed since, tooling files included. Replace the copied files, carry the change into fitted files, merge the merged ones again, and update `.github/standard-version` in the same PR.
 - **Without it** (adopted before plugin 1.1.17): use section 6's comparison with the names swapped to find real standard changes, then write the record in the same PR.
 
 Update through issues and one PR, as on the first run.
+
+## Themes
+The same steps, with `$STD` the matching theme starter (audit section 1) and these differences. Where they don't say, follow the starter's README as it is now.
+- **Deploy target:** none, ftps or ssh. Never `wporg`: a WordPress.org theme is updated by uploading its release zip (`/wp-repo-standard:submit`).
+- **`style.css`:** `Version:` must be `X.Y.Z` (the release writes it there), and `Tested up to`, `Requires at least` and `Requires PHP` stay in the header. `readme.txt` needs `== Changelog ==` only.
+- **Skills:** the starter's `.claude/skills/` folders (`wp-block-themes` and `wp-patterns`, or `wp-patterns`), copied whole; no plugin skills. The `AGENTS.md` pointer for other coding agents (step 5) names these instead.
+- **Tooling group:** the starter's files. In `ci.yml` remove the `rename` job and its name from `needs:`; keep "Theme Check", "Pre-submission checks" and, for a block theme, "theme.json schema". Fit `phpcs.xml.dist` (`text_domain` = the theme's slug, `prefixes` = its real prefix, `minimum_wp_version`, `testVersion`). Drop the JS/CSS lint job and `package.json` when the theme has no JS or CSS to lint. Plugin-only parts (`plugin.php`, `bin/asset-guard.js`, PHPStan's plugin bootstrap, the block build, unit and integration tests) don't apply.
+- **Pre-submission checks:** copy the starter's `bin/presubmit/` as it is; the scripts are generic for every theme of that kind. Copy `accepted-warnings.txt` once and never overwrite it. Run `bin/presubmit/run.sh` with its Theme Check argument (`check` in the block starter, `themecheck` in the classic one) and give the user the counts, so blocking or report-only is an informed choice. A repo that already has the other kind's scripts (a classic theme with block-theme scripts, or plugin scripts) gets the right ones, through its own issue.
+- **Theme name and slug:** report-only, check the name with "Name and slug" in the plugin folder's `skills/submit/theme.md` for a theme headed to WordPress.org that isn't listed yet (`https://wordpress.org/themes/<slug>/` is a 404). `name-check.sh` covers plugins only.
+- **Screenshot:** report whether `screenshot.png` is 1200 × 900; a starter's placeholder screenshot left in place is a finding.
+- **Code restructuring (step 6):** compare with the starter's "Theme structure", as step 6 says.
 
 ## Last: report problems with this plugin
 If this run hit problems in the plugin or the standard (not in the repo), follow "Report problems with this plugin" in the rules.

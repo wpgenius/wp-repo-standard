@@ -6,10 +6,10 @@ This folder is a Claude Code plugin, but its commands are plain Markdown instruc
 
 | The user asks for | Read and follow |
 |---|---|
-| **adopt**: bring an existing WordPress plugin or theme repo up to the standard | `skills/adopt/SKILL.md` (it also uses `skills/adopt/audit.md`) |
-| **new**: start a new plugin from the boilerplate | `skills/new/SKILL.md` |
-| **submit**: get a plugin through WordPress.org review | `skills/submit/SKILL.md` |
-| **assets**: make the WordPress.org directory images | `skills/assets/SKILL.md` |
+| **adopt**: bring an existing WordPress plugin, classic theme or block theme repo up to the standard | `skills/adopt/SKILL.md` (it also uses `skills/adopt/audit.md`) |
+| **new**: start a new plugin, classic theme or block theme from the matching starter | `skills/new/SKILL.md` |
+| **submit**: get a plugin or theme through WordPress.org review | `skills/submit/SKILL.md` (for a theme, it also uses `skills/submit/theme.md`) |
+| **assets**: make a plugin's WordPress.org directory images, or a theme's `screenshot.png` | `skills/assets/SKILL.md` |
 
 Paths are relative to this folder. Each command starts by reading `rules.md` here; its "Other coding agents" section says how to read the parts written for Claude Code (`${CLAUDE_PLUGIN_ROOT}`, `$ARGUMENTS`, the question and message tools).
 

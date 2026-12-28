@@ -13,6 +13,11 @@ head -n 30 style.css 2>/dev/null | grep -qiE '^[[:space:]/*#@]*Theme Name:' && e
   grep -rliE --include='*.php' --include=style.css --exclude-dir={.git,.claude,vendor,node_modules} '^[[:space:]/*#@]*(Plugin|Theme) Name:' . | head -n 5
   ```
   A hit means **not root layout**: the release scripts need the plugin or theme at the repo root. No hit at all means it isn't a WordPress plugin or theme.
+- **A theme: block or classic?**
+  ```bash
+  { [ -f templates/index.html ] || [ -f block-templates/index.html ]; } && echo "block theme" || echo "classic theme"
+  ```
+  A block theme has `templates/index.html` (older ones `block-templates/`); a classic theme has PHP templates, even with a `theme.json` (a hybrid counts as classic). **For a theme, download the standard again now** with `STD_KIND=block-theme` or `STD_KIND=classic-theme` ("Download the standard" in the rules) and use that `$STD` for the rest of the audit and for adopt: the matching theme starter has the same workflows and repo settings as the plugin boilerplate, plus the theme's own CI, pre-submission checks and skills. Say which starter you compared with.
 
 ## 2. Slug (the zip folder name)
 ```bash
@@ -42,6 +47,7 @@ curl -fsS --max-time 10 https://api.wordpress.org/core/version-check/1.7/ | grep
 - **Plugin:** needs `Stable tag:` and `== Changelog ==`. **Theme:** needs `== Changelog ==` only.
 - **Plugin headed to WordPress.org:** the main file's `Plugin URI:` must differ from `Author URI:`; the WordPress.org upload form refuses a plugin where they are the same. If they match, suggest the repo or product page as the Plugin URI.
 - `Tested up to:` older than the latest WordPress (the `curl` result) makes Plugin Check in the tooling group fail until it's bumped after testing. Missing entirely also fails it, for plugins.
+- **Plugin header:** `grep -m1 -iE '^[[:space:]/*#@]*Tested up to:' MAIN_FILE`. Plugin Check rejects "Tested up to" in a plugin's main file (`plugin_header_tested_up_to_not_allowed`): it belongs in `readme.txt` only. A hit becomes an adopt change: remove the line from the header. Themes are the other way round: "Tested up to" goes in `style.css` (and `readme.txt`), so leave it there.
 
 ## 5. Standard files
 **Recorded standard** (repos adopted with plugin 1.1.17 or later have `.github/standard-version`):
@@ -67,17 +73,17 @@ The workflows, scripts and setup script are copied as-is; `dependabot.yml` and t
 
 WordPress skills for coding agents (copied as whole folders):
 ```bash
-for s in wp-plugin-development wp-plugin-directory-guidelines; do d=".claude/skills/$s"
-  if [ ! -d "$STD/$d" ]; then echo "not in standard  $d"; elif [ ! -d "$d" ]; then echo "missing          $d"
+for d in $(cd "$STD" && find .claude/skills -mindepth 1 -maxdepth 1 -type d | sort); do
+  if [ ! -d "$d" ]; then echo "missing          $d"
   elif diff -rq "$STD/$d" "$d" >/dev/null; then echo "same             $d"; else echo "differs          $d"; fi
 done
 ```
-`wp-plugin-development` goes in every plugin repo. `wp-plugin-directory-guidelines` goes in public plugins and plugins deployed to WordPress.org. Skip both for a theme. `not in standard` means the boilerplate doesn't ship them yet: skip them and say so.
+`wp-plugin-development` goes in every plugin repo. `wp-plugin-directory-guidelines` goes in public plugins and plugins deployed to WordPress.org. A theme gets its starter's skills instead (`wp-block-themes` and `wp-patterns` for a block theme, `wp-patterns` for a classic one), which this loop lists when `$STD` is the theme starter.
 
 ## 6. Optional groups
 ```bash
 for f in .github/workflows/ci.yml composer.json phpcs.xml.dist phpstan.neon.dist tests/phpstan/bootstrap.php phpunit.xml.dist \
-  bin/presubmit/run.sh bin/presubmit/activate.php bin/presubmit/plugin-check.php bin/presubmit/runtime.php bin/asset-guard.js \
+  $(cd "$STD" && ls bin/presubmit/*.sh bin/presubmit/*.php 2>/dev/null | grep -vE '/(plugin)\.php$') bin/asset-guard.js \
   package.json .nvmrc .editorconfig .env.example docker-compose.yml \
   CONTRIBUTING.md SECURITY.md .github/pull_request_template.md .github/ISSUE_TEMPLATE/bug_report.yml \
   .github/ISSUE_TEMPLATE/feature_request.yml .github/ISSUE_TEMPLATE/config.yml .wordpress-org/blueprints/blueprint.json; do
@@ -88,15 +94,17 @@ for f in bin/presubmit/plugin.php bin/presubmit/accepted-warnings.txt; do
   [ -d bin/presubmit ] && { [ -f "$f" ] && echo "present  $f" || echo "missing  $f"; }
 done
 ```
-- **Copied unchanged** (`bin/presubmit/run.sh`, `activate.php`, `plugin-check.php`, `runtime.php`, `bin/asset-guard.js`): `differs` means take the standard's file. `bin/presubmit/plugin.php` and `bin/presubmit/accepted-warnings.txt` are per plugin: only report them missing.
+- **Copied unchanged** (every `bin/presubmit/*.sh` and `*.php` the standard has except `plugin.php`, and `bin/asset-guard.js`): `differs` means take the standard's file. For a theme these come from its starter (the block starter's `theme-*.php`, the classic starter's `activate.php`, `content.php` and `theme-check.php`), so a theme never gets the plugin scripts. `bin/presubmit/plugin.php` (plugins only) and `bin/presubmit/accepted-warnings.txt` are per project: only report them missing.
 - **Fitted files differ by design**, because they carry the plugin's names and its own steps. When section 5 has a recorded standard, its list says which changed upstream. Without one, compare with the boilerplate's names swapped for the plugin's, so only real standard changes are left (set `SLUG` to the Text Domain and `PREFIX` to the plugin's prefix):
   ```bash
   SLUG=acme-events PREFIX=acme_events
   UPPER=$(printf %s "$PREFIX" | tr '[:lower:]' '[:upper:]')
-  swap() { sed -e "s/wordpress-plugin-boilerplate/$SLUG/g" -e "s/MYPLUGIN/$UPPER/g" -e "s/myplugin/$PREFIX/g" "$1"; }
+  case "${STD_KIND:-plugin}" in block-theme) OLD=wordpress-block-theme-boilerplate ;; classic-theme) OLD=wordpress-classic-theme-boilerplate ;; *) OLD=wordpress-plugin-boilerplate ;; esac
+  OLD_=$(printf %s "$OLD" | tr - _); OLDU=$(printf %s "$OLD_" | tr '[:lower:]' '[:upper:]')
+  swap() { sed -e "s/$OLD/$SLUG/g" -e "s/$OLDU/$UPPER/g" -e "s/$OLD_/$PREFIX/g" -e "s/MYPLUGIN/$UPPER/g" -e "s/myplugin/$PREFIX/g" -e "s/MYTHEME/$UPPER/g" -e "s/mytheme/$PREFIX/g" "$1"; }
   diff <(swap "$STD/$f") "$f"   # for each fitted file f that differs
   ```
-  Lines that still differ only by namespace (`WPGenius\MyPlugin` against the plugin's) or by the plugin's own CI steps and paths are adaptations, not changes to carry over.
+  Lines that still differ only by namespace or class prefix (`WPGenius\MyPlugin`, or the classic starter's `MyTheme_`, against the project's), by the display name or description, or by the plugin's own CI steps and paths are adaptations, not changes to carry over.
 Group them for the user: **tooling** (CI, coding standards, static analysis, tests, local Docker), **community files**, and the **Playground demo** (public plugins with a release only).
 
 ## 7. Code shape
@@ -142,6 +150,7 @@ gh variable list --repo OWNER/REPO
 gh secret list --repo OWNER/REPO
 gh release list --repo OWNER/REPO --limit 20
 ```
+- `DEPLOY_ENABLED`, `DEPLOY_METHOD` and `WPORG_AUTO_DEPLOY` in the variables: report them. `DEPLOY_ENABLED=true` with `DEPLOY_METHOD=wporg` and no `WPORG_AUTO_DEPLOY=true` is a finding when the repo's `release.yml` doesn't mention `WPORG_AUTO_DEPLOY` (adopt, "Already on the standard?").
 - `REQUIRE_LINKED_ISSUE` in the variables: report it. Not set means the linked-issue rule is on; `false` means off (the check always passes and the changelog uses PR titles); anything else means on.
 - Secret values are never readable; the list shows names only.
 - Note draft releases: one named like a future version would clash with it.
