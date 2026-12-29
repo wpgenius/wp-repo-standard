@@ -23,15 +23,15 @@ A history from the first commit (13 December 2022) to 29 December 2026.
 - Changes made in the boilerplate are added with the next pull request here.
 - The same rules apply: give the reason, mark what can't be confirmed, and leave out client names, passwords and keys.
 
-**The numbers on 28 December 2026**
+**The numbers on 29 December 2026** (before this file was merged)
 
 | | Boilerplate | Plugin |
 |---|---|---|
 | Repo created on GitHub | 14 Dec 2022 | 14 Nov 2026 |
-| Commits on `main` | 74 | 81 |
-| Issues | 120, all closed | 84, of which 6 open |
-| Pull requests | 42, all merged | 44: 41 merged, 1 closed unmerged, 2 open |
-| Releases | 20 (v1.0.0 to v2.0.13) | 39 (v1.0.0 to v1.1.35) |
+| Commits on `main` | 77 | 85 |
+| Issues | 124, all closed | 86, of which 3 open |
+| Pull requests | 44, all merged | 47: 43 merged, 1 closed unmerged, 3 open |
+| Releases | 21 (v1.0.0 to v2.0.14) | 41 (v1.0.0 to v1.3.0) |
 
 ## 1. The short version
 
@@ -40,6 +40,7 @@ A history from the first commit (13 December 2022) to 29 December 2026.
 3. **15 to 30 November:** real runs on my own plugins found most of the bugs. The directory's rules removed the scripts, the unpinned download and the icon from the plugin.
 4. **December:** WordPress.org review feedback, theme support with two more starter repos, and the first pull requests from outside contributors.
 5. **By 26 December:** the plugin was public in the Claude plugin directory.
+6. **29 December:** the ideas put aside in November were built: security checks and a security review (v1.2.0), then requirements and agent files in every repo (v1.3.0).
 
 ## 2. Stage by stage
 
@@ -246,7 +247,27 @@ This is the first stage with transcripts.
 - **Decision and why:** leave the code alone. The warnings look like false alarms, because nothing in the plugin runs the file they mention. This is a judgement, not something the directory confirmed.
 - **What changed:** the README note and the classic starter's new version, **v1.1.35** ([S#128](https://github.com/wpgenius/wp-repo-standard/issues/128)).
 - **Open pull requests:** I had [S#97](https://github.com/wpgenius/wp-repo-standard/issues/97) and [S#99](https://github.com/wpgenius/wp-repo-standard/issues/99) reviewed, brought up to date with `main`, and a list of improvements posted on each. I decided to wait for their authors, so neither is merged.
-- **This history** was written on 28 December and added to the repo ([S#129](https://github.com/wpgenius/wp-repo-standard/issues/129)).
+- **This history** was written on 28 December to be kept in the repo ([S#129](https://github.com/wpgenius/wp-repo-standard/issues/129)).
+
+### Stage 20. The backlog: security and requirements (29 December 2026)
+
+- **Problem:** three of Anand's November ideas were one-line notes: security during development ([S#42](https://github.com/wpgenius/wp-repo-standard/issues/42)), a requirements file and `CLAUDE.md` ([S#43](https://github.com/wpgenius/wp-repo-standard/issues/43)), and a security review agent ([S#45](https://github.com/wpgenius/wp-repo-standard/issues/45)).
+- **Decisions and why:**
+  - I stopped the first attempt to build straight from those lines and had the plan discussed first.
+  - The review is a command, not an agent, because I didn't want it to depend on what a Claude plan offers. `submit` runs the same checklist. A subagent is only offered, for large code bases.
+  - CI blocks security errors only on the lines a pull request changes. I wanted nobody to get stuck or confused while adopting the standard, and older plugins have older findings.
+  - In a public repo, serious findings go to the user and to GitHub's private advisories, never into issues.
+  - `AGENTS.md` holds the instructions and `CLAUDE.md` imports it, so one text serves Claude Code and other agents. [S#43](https://github.com/wpgenius/wp-repo-standard/issues/43) was therefore built together with [S#96](https://github.com/wpgenius/wp-repo-standard/issues/96), on Lokesh's work in [S#97](https://github.com/wpgenius/wp-repo-standard/issues/97).
+  - Existing plugins get a draft from their code, and questions only where it needs correcting. New ones get the questions first.
+- **What changed:**
+  - All three starters: a Security job, `REQUIREMENTS.md`, `AGENTS.md` and `CLAUDE.md` ([B#165](https://github.com/wpgenius/wordpress-plugin-boilerplate/issues/165) and the same change in both theme starters).
+  - Boilerplate **v2.0.14**: two small hardening fixes that the new review found in its own code ([B#168](https://github.com/wpgenius/wordpress-plugin-boilerplate/issues/168)).
+  - Plugin **v1.2.0**: `/wp-repo-standard:security`, and security steps in `adopt`, `new` and `submit` ([S#131](https://github.com/wpgenius/wp-repo-standard/issues/131)).
+  - Plugin **v1.3.0**: requirements and agent files, and an `AGENTS.md` that lets other coding agents run the commands ([S#132](https://github.com/wpgenius/wp-repo-standard/issues/132)).
+- **What went wrong:**
+  - The first version of the CI script passed while a new hole was in the change, in two cases, although its own tests and CI were green. The first fix then blocked very large clean changes. Both were found by testing it separately, before the merge.
+  - The co-author line for Lokesh in [S#132](https://github.com/wpgenius/wp-repo-standard/issues/132) didn't work: GitHub wrapped the long line in the squash commit, so it isn't recognised.
+- **Not tested:** no command has been run in another coding agent yet. The README says so.
 
 ## 3. Every feature
 
@@ -254,7 +275,7 @@ This is the first stage with transcripts.
 
 - Namespaced classes, one per file, with a small autoloader that needs no Composer.
 - `Api` base class: settings, request checks (nonce and a required capability), templates a theme can override, emails with placeholders, asset helpers.
-- Settings page built from one array, with 12 field types cleaned by type and stored in one option.
+- Settings page built from one array, with 12 field types cleaned by type and stored in one option. A saved password is never printed.
 - Admin area: scripts and styles only on the plugin's own screens, a Settings link, and a "View details" popup filled from `readme.txt`.
 - Front end: assets loaded only when used, a shortcode with "Load more", and overridable templates.
 - REST endpoint with validated arguments and a response schema.
@@ -271,6 +292,7 @@ This is the first stage with transcripts.
 
 - `bin/rename.sh`: asks for the name and details, renames files and strings, resets the version to 1.0.0 and clears the changelog. `--minimal` leaves out the larger examples, and `--full` keeps them.
 - `bin/setup-github.sh`: squash-only merges, labels, variables, the production environment, private vulnerability reporting and the "Protect main" ruleset.
+- `REQUIREMENTS.md` to fill in, and `AGENTS.md` and `CLAUDE.md` for coding agents. They don't ship.
 - Docker setup with configurable ports, and wp-env.
 - A Playground demo that opens in the browser.
 - A walkthrough: your first feature in 10 minutes.
@@ -298,17 +320,19 @@ This is the first stage with transcripts.
 - A test of the rename script, full and minimal.
 - Pre-submission checks: activation, notices, inline code, leftovers after uninstall, core includes, accepted warnings, and a strict mode for CI.
 - A plugin name check against WordPress.org naming rules and existing plugins.
+- Security checks (escaping, input, nonces, SQL) that block only on the lines a change touches; `composer security` lists every finding.
 - One required "CI" result, and a linked-issue check that can be switched off.
 - Dependabot for actions, npm and Composer.
 - Contributing guide, security policy, and issue and pull request templates.
 
-### Plugin: the four commands
+### Plugin: the five commands
 
 | Command | What it does |
 |---|---|
 | `new` | Asks plugin, classic theme or block theme, checks a plugin's name, renames the matching starter, creates and protects the repo, and pushes so the first release is v1.0.0. |
 | `adopt` | Audits an existing repo, asks one round of questions, opens issues and one pull request with the standard files, and applies the GitHub settings. It only proposes code restructuring. A later run updates the repo to the current standard. |
 | `submit` | Audits a plugin or theme against what WordPress.org reviewers flag, runs the checks, fixes the findings, drafts replies to reviewers, and covers renaming and going live. |
+| `security` | Reviews a plugin or theme, or only the current branch, for security holes, and looks up known problems in bundled libraries. It fixes nothing without a yes. |
 | `assets` | Makes the icon, banner and screenshots for a plugin, or the one screenshot for a theme, and ships them through a pull request. |
 
 ### Plugin: how it works
@@ -317,6 +341,8 @@ This is the first stage with transcripts.
 - Only text files and an icon: no scripts, and CI blocks other file types.
 - Ignore files are merged with the repo's own rules, not replaced.
 - A preview of exactly what the zip will contain.
+- `REQUIREMENTS.md`, `AGENTS.md` and `CLAUDE.md` in every repo. Existing files are extended, never replaced.
+- An `AGENTS.md` in the plugin, so other coding agents can follow the commands.
 - README badges after `new` and `adopt`.
 - Problem reports shown first and sent only after a yes, with project details left out.
 - A README section on which outside services are contacted.
@@ -327,10 +353,10 @@ This is the first stage with transcripts.
 |---|---|
 | **Makarand Mane** (owner) | The idea, the decisions, and nearly all commits, issues and pull requests in both repos. |
 | **Satyam Vishwakarma** (`askhellosatya`) | Two merged boilerplate changes: [B#137](https://github.com/wpgenius/wordpress-plugin-boilerplate/issues/137) and [B#139](https://github.com/wpgenius/wordpress-plugin-boilerplate/issues/139). Issues [B#136](https://github.com/wpgenius/wordpress-plugin-boilerplate/issues/136) and [B#138](https://github.com/wpgenius/wordpress-plugin-boilerplate/issues/138), and [S#75](https://github.com/wpgenius/wp-repo-standard/issues/75), [S#82](https://github.com/wpgenius/wp-repo-standard/issues/82), [S#86](https://github.com/wpgenius/wp-repo-standard/issues/86), [S#87](https://github.com/wpgenius/wp-repo-standard/issues/87) and [S#98](https://github.com/wpgenius/wp-repo-standard/issues/98). Open pull request [S#99](https://github.com/wpgenius/wp-repo-standard/issues/99). |
-| **Lokesh Budhrani** (`ledgerbylokesh`) | Issues [S#94](https://github.com/wpgenius/wp-repo-standard/issues/94) and [S#96](https://github.com/wpgenius/wp-repo-standard/issues/96). [S#95](https://github.com/wpgenius/wp-repo-standard/issues/95) was closed and its fixes included in [S#121](https://github.com/wpgenius/wp-repo-standard/issues/121). Open pull request [S#97](https://github.com/wpgenius/wp-repo-standard/issues/97). |
-| **Anand Upadhye** | Four ideas ([S#42](https://github.com/wpgenius/wp-repo-standard/issues/42) to [S#45](https://github.com/wpgenius/wp-repo-standard/issues/45)). Problem reporting ([S#44](https://github.com/wpgenius/wp-repo-standard/issues/44)) was built. |
+| **Lokesh Budhrani** (`ledgerbylokesh`) | Issues [S#94](https://github.com/wpgenius/wp-repo-standard/issues/94) and [S#96](https://github.com/wpgenius/wp-repo-standard/issues/96). [S#95](https://github.com/wpgenius/wp-repo-standard/issues/95) was closed and its fixes included in [S#121](https://github.com/wpgenius/wp-repo-standard/issues/121). The commands for other coding agents ([S#97](https://github.com/wpgenius/wp-repo-standard/issues/97), still open), which [S#132](https://github.com/wpgenius/wp-repo-standard/issues/132) is built on. |
+| **Anand Upadhye** | Four ideas ([S#42](https://github.com/wpgenius/wp-repo-standard/issues/42) to [S#45](https://github.com/wpgenius/wp-repo-standard/issues/45)). All four are built. |
 | **WordPress/agent-skills** | The two WordPress skills bundled with the boilerplate (GPL-2.0-or-later). |
-| **Bots** | The release bot (14 commits in the boilerplate, 39 in the plugin) and Dependabot (3 merged pull requests). |
+| **Bots** | The release bot (15 commits in the boilerplate, 41 in the plugin) and Dependabot (3 merged pull requests). |
 
 **AI assistance**
 - Claude Code did much of the building in the recorded sessions from 14 November 2026: code, issues, pull requests and testing, on my instructions. ChatGPT gave one outside review.
@@ -344,37 +370,37 @@ This is the first stage with transcripts.
 2. **A clean result can mean nothing was checked.** PHPCS passed with zero files scanned, and a name check passed because its searches were empty. Check the count as well.
 3. **Automatic checks aren't a review.** WordPress.org reviewers rejected or held plugins that had passed Plugin Check, and a theme that passed Theme Check still needed fixes.
 4. **Test the renamed copy.** Several bugs appeared only after the boilerplate got a new name.
+5. **Test someone else's tested script yourself.** The CI security script had passed all of its own tests and still missed new holes.
 
 **Releases**
 
-5. **Every merge is a release, so decide what to merge together.** This caused repeated deploys and led to the newest-only wait, `release:skip` and manual WordPress.org deploys.
-6. **Compare the package, not the changed files**, to decide whether to release.
-7. **Pull request text can have side effects.** One phrase in a description stopped a release.
-8. **Start with risky things switched off.** Deploys are off until someone turns them on.
+6. **Every merge is a release, so decide what to merge together.** This caused repeated deploys and led to the newest-only wait, `release:skip` and manual WordPress.org deploys.
+7. **Compare the package, not the changed files**, to decide whether to release.
+8. **Pull request text can have side effects.** One phrase in a description stopped a release.
+9. **Start with risky things switched off.** Deploys are off until someone turns them on.
 
 **Working with directories and reviewers**
 
-9. **Read a directory's rules before designing for it.** Scripts, an unpinned download and an icon each cost a refusal or a new version.
-10. **Pin what you download.** It is safer for users, but it means a release for each update.
-11. **Ship readable sources** next to anything compiled.
+10. **Read a directory's rules before designing for it.** Scripts, an unpinned download and an icon each cost a refusal or a new version.
+11. **Pin what you download.** It is safer for users, but it means a release for each update.
+12. **Ship readable sources** next to anything compiled.
 
 **Working with AI and people**
 
-12. **Put permanent rules in global settings.** Rules saved in one project aren't known in another.
-13. **Don't rewrite a branch without asking.** I objected when branches were rebased and force-pushed. The rule now is to merge `main` in.
-14. **Propose big changes, don't make them.** `adopt` never restructures code unasked.
-15. **Check outside advice before acting.** About a third of the outside review wasn't worth doing.
-16. **Review contributions for side effects too.** A small, useful change broke the message of another deploy mode.
-17. **Shared files need a sync plan.** Three starters share the same workflows, so a fix in one has to reach the others.
+13. **Put permanent rules in global settings.** Rules saved in one project aren't known in another.
+14. **Don't rewrite a branch without asking.** I objected when branches were rebased and force-pushed. The rule now is to merge `main` in.
+15. **Propose big changes, don't make them.** `adopt` never restructures code unasked.
+16. **Check outside advice before acting.** About a third of the outside review wasn't worth doing.
+17. **Review contributions for side effects too.** A small, useful change broke the message of another deploy mode.
+18. **Shared files need a sync plan.** Three starters share the same workflows, so a fix in one has to reach the others.
+19. **Discuss a one-line idea before building it.** The November notes needed decisions that weren't in them.
 
 ## 6. Still open
 
 | Item | Subject |
 |---|---|
-| [S#42](https://github.com/wpgenius/wp-repo-standard/issues/42) | Security during development |
-| [S#43](https://github.com/wpgenius/wp-repo-standard/issues/43) | A requirements file and `CLAUDE.md` in every repo |
-| [S#45](https://github.com/wpgenius/wp-repo-standard/issues/45) | Security review agent |
-| [S#96](https://github.com/wpgenius/wp-repo-standard/issues/96), [S#97](https://github.com/wpgenius/wp-repo-standard/issues/97) | Using the commands from other coding agents |
+| [S#97](https://github.com/wpgenius/wp-repo-standard/issues/97) | Lokesh's pull request. Its work is in v1.3.0; still open |
+| [S#132](https://github.com/wpgenius/wp-repo-standard/issues/132) | Trying a command in another coding agent |
 | [S#98](https://github.com/wpgenius/wp-repo-standard/issues/98), [S#99](https://github.com/wpgenius/wp-repo-standard/issues/99) | The plugin deploys to WordPress.org only on an explicit request |
 | [S#101](https://github.com/wpgenius/wp-repo-standard/issues/101) | How to batch WordPress.org deploys |
 
@@ -394,7 +420,7 @@ This is the first stage with transcripts.
 
 Dates are in India time.
 
-**Boilerplate (20)**
+**Boilerplate (21)**
 
 | Date | Releases |
 |---|---|
@@ -404,8 +430,9 @@ Dates are in India time.
 | 26 Nov 2026 | v2.0.9, v2.0.10 |
 | 15 Dec 2026 | v2.0.11, v2.0.12 |
 | 26 Dec 2026 | v2.0.13 |
+| 29 Dec 2026 | v2.0.14 |
 
-**Plugin (39)**
+**Plugin (41)**
 
 | Date | Releases |
 |---|---|
@@ -422,6 +449,7 @@ Dates are in India time.
 | 17 Dec 2026 | v1.1.31, v1.1.32 |
 | 26 Dec 2026 | v1.1.33, v1.1.34 |
 | 28 Dec 2026 | v1.1.35 |
+| 29 Dec 2026 | v1.2.0, v1.3.0 |
 
 ## Appendix B. Every pull request
 
@@ -471,6 +499,8 @@ Dates are in India time.
 | [B#158](https://github.com/wpgenius/wordpress-plugin-boilerplate/issues/158) | 26 Dec 2026 | Makarand | Rename: update package-lock.json and keep JS lint clean with an underscore prefix |
 | [B#160](https://github.com/wpgenius/wordpress-plugin-boilerplate/issues/160) | 26 Dec 2026 | Makarand | Deploy: images-only WordPress.org runs keep their own commit message |
 | [B#162](https://github.com/wpgenius/wordpress-plugin-boilerplate/issues/162) | 26 Dec 2026 | Makarand | Name check: search the descriptive part, and review when nothing is found |
+| [B#165](https://github.com/wpgenius/wordpress-plugin-boilerplate/issues/165) | 29 Dec 2026 | Makarand | Security check on changed lines; REQUIREMENTS.md, AGENTS.md and CLAUDE.md |
+| [B#168](https://github.com/wpgenius/wordpress-plugin-boilerplate/issues/168) | 29 Dec 2026 | Makarand | Security hardening: filter Load more items; password fields keep the saved value out of the page |
 
 **Plugin**
 
@@ -521,3 +551,5 @@ Dates are in India time.
 | [S#121](https://github.com/wpgenius/wp-repo-standard/issues/121) | 26 Dec 2026 | Makarand | Theme support across new, adopt and assets; directory link, icon and doc fixes |
 | [S#128](https://github.com/wpgenius/wp-repo-standard/issues/128) | 28 Dec 2026 | Makarand | README: protecting main on a private repo needs a paid GitHub plan; pin classic starter v1.1.1 |
 | [S#130](https://github.com/wpgenius/wp-repo-standard/issues/130) | 29 Dec 2026 | Makarand | Add HISTORY.md: how the boilerplate and this plugin were built |
+| [S#131](https://github.com/wpgenius/wp-repo-standard/issues/131) | 29 Dec 2026 | Makarand | Security review command, and security checks in adopt, new and submit |
+| [S#132](https://github.com/wpgenius/wp-repo-standard/issues/132) | 29 Dec 2026 | Makarand | Requirements and agent files in every repo; commands usable from other coding agents |
