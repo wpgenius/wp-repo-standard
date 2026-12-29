@@ -2,6 +2,11 @@
 
 Written by the release workflow: one entry per release, one line per issue it closed.
 
+## 1.4.3 (2026-12-29)
+
+* adopt: ask again, naming the version, before the first WordPress.org deploy (#148)
+* CI: fail pull requests that credit an AI tool (#149)
+
 ## 1.4.2 (2026-12-29)
 
 * Deploy to WordPress.org only when the developer explicitly asks (#98)

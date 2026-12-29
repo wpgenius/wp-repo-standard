@@ -31,7 +31,7 @@ A history from the first commit (13 December 2022) to 29 December 2026.
 | Commits on `main` | 77 | 85 |
 | Issues | 124, all closed | 86, of which 3 open |
 | Pull requests | 44, all merged | 47: 43 merged, 1 closed unmerged, 3 open |
-| Releases | 21 (v1.0.0 to v2.0.14) | 44 (v1.0.0 to v1.4.2) |
+| Releases | 21 (v1.0.0 to v2.0.14) | 45 (v1.0.0 to v1.4.3) |
 
 ## 1. The short version
 
@@ -502,7 +502,7 @@ Dates are in India time.
 | 26 Dec 2026 | v1.1.33, v1.1.34 |
 | 28 Dec 2026 | v1.1.35 |
 | 29 Dec 2026 | v1.2.0, v1.3.0 |
-| 30 Dec 2026 | v1.4.0, v1.4.1, v1.4.2 |
+| 30 Dec 2026 | v1.4.0, v1.4.1, v1.4.2, v1.4.3 |
 
 ## Appendix B. Every pull request
 
