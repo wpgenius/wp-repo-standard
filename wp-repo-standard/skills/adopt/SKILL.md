@@ -51,7 +51,7 @@ Ask everything in one round, with the recommended answer first. A question tool 
 - **Playground demo:** only for a public plugin. Add the blueprint and a "Try it in your browser" link? It works once the repo has a release.
 - **Version mismatch:** only if the audit warned that the header version is ahead of the latest tag. How should they be lined up? For example, a `release:minor` or `release:major` label on this PR, or correcting the header.
 - **Old workflows:** only if the audit found workflows that aren't in the standard. Replace or keep each one. An old release or deploy workflow must go, or every change would be released twice.
-  - **One that already deploys or syncs to WordPress.org** (an SVN deploy, or an asset/readme sync such as 10up's `action-wordpress-plugin-asset-update`): removing it while `DEPLOY_ENABLED` stays `false` leaves no path to WordPress.org. Offer: *remove it and switch the wporg deploy on right after the merge* (recommended: a Deploy run with "deploy" unticked to check the settings, then `DEPLOY_ENABLED=true`, then Deploy run by hand for the release the adopt merge publishes; images go with it, or later with `assets_only`; if the old workflow shipped every release, ask whether to set `WPORG_AUTO_DEPLOY=true` to keep that, since the standard deploys to WordPress.org only when Deploy is run by hand), or *keep it until the wporg deploy is on*, then remove it in its own PR. Set `DEPLOY_METHOD=wporg` either way. Say the chosen steps in the PR's "What happens on merge".
+  - **One that already deploys or syncs to WordPress.org** (an SVN deploy, or an asset/readme sync such as 10up's `action-wordpress-plugin-asset-update`): removing it while `DEPLOY_ENABLED` stays `false` leaves no path to WordPress.org. Offer: *remove it, and set up the wporg deploy after the merge* (recommended; step 8 then asks before anything is switched on or uploaded), or *keep it until the wporg deploy is on*, then remove it in its own PR. Set `DEPLOY_METHOD=wporg` either way. Say the chosen steps in the PR's "What happens on merge".
   - **A readme sync kept for "Tested up to" bumps:** under the standard `readme.txt` ships in the zip, so a "Tested up to" bump makes a patch release (which reaches WordPress.org when Deploy is run for it, or on its own with `WPORG_AUTO_DEPLOY=true`). `changelog:skip` on its issue keeps it out of the changelog. Say so in the question.
 - **Classic branch protection:** only if present. Replace it with the ruleset?
 - **readme.txt details:** only if the repo has no `readme.txt`. The WordPress.org username(s) for `Contributors` (optional; leave a placeholder if none), and confirm `Requires at least`, `Requires PHP` and `Tested up to` (offer values from the README or code, and the latest WordPress from the audit).
@@ -178,6 +178,13 @@ Commit and push the branch. Open one PR that closes every issue. In the body:
   - Deploys stay off until `DEPLOY_ENABLED=true`. With `wporg`, a release then reaches WordPress.org only when Deploy is run for it, unless `WPORG_AUTO_DEPLOY=true`.
 
 Check CI once and report. Merge only when asked. After the merge, check the Release run once, and report the release URL or the error.
+
+**Setting up the wporg deploy after the merge** (only if chosen in step 2). The answers so far, and the yes to the merge, don't cover any of this ("Deploys only on request" in the rules). Once the secrets are set:
+1. Run Deploy with "deploy" unticked for the latest release, and show the result. It uploads nothing.
+2. Ask whether to switch deploys on: `DEPLOY_ENABLED=true`. If the old workflow shipped every release, ask in the same message, as its own question, whether to keep that with `WPORG_AUTO_DEPLOY=true`; without it, each release waits for a Deploy run by hand.
+3. Ask, naming the tag: "Deploy vX.Y.Z to WordPress.org now?" Say whether that version is already live there. If this merge made no release, there's nothing new to deploy: say so instead of asking.
+
+Do only what got a clear yes. Without one, stop there and give the user the commands for later.
 
 If the user chose the security review in step 2, do it now (or when they said): `/wp-repo-standard:security`, steps 1–4, in its own issues and PR. If they didn't, mention the command in one line.
 
