@@ -3,23 +3,61 @@
 Used by `/wp-repo-standard:security`, and by submit and adopt. Coding-standard tools find missing escaping and nonces. They can't tell whether the *right* person is allowed to do something, so read the code; don't rely on a clean PHPCS run.
 
 ## 1. List the entry points
-Every place where data comes in from a request, a user, a file or another server. Run these from the repo root, leaving out `vendor/`, `node_modules/`, `tests/` and `build/`:
+Every place where data comes in from a request, a user, a file or another server. Search the PHP files that ship for each pattern below (extended regular expressions), leaving out `vendor/`, `node_modules/`, `tests/`, `build/`, `release/` and `.claude/`. Use your own search tool if you have one. Otherwise run one plain `grep` per pattern from the repo root, for example:
 ```bash
-look() { grep -rnE --include='*.php' --exclude-dir=vendor --exclude-dir=node_modules --exclude-dir=tests --exclude-dir=build --exclude-dir=.git --exclude-dir=.claude --exclude-dir=release "$1" . || echo "(none)"; }
-echo "== PHP files"; find . -name '*.php' -not -path './vendor/*' -not -path './node_modules/*' -not -path './tests/*' -not -path './build/*' -not -path './.claude/*' -not -path './release/*' | wc -l
-echo "== Request data";    look '\$_(GET|POST|REQUEST|COOKIE|FILES|SERVER)|php://input|filter_input'
-echo "== AJAX";            look 'wp_ajax_'
-echo "== REST";            look 'register_rest_(route|field)|register_block_type|permission_callback'
-echo "== Forms, actions";  look 'admin_post_|load-|admin_init|template_redirect|parse_request|add_rewrite_'
-echo "== Shortcodes";      look 'add_shortcode|render_callback'
-echo "== Settings, meta";  look 'register_setting|register_(post_|term_)?meta|update_(option|post_meta|user_meta|term_meta|site_option)'
-echo "== Database";        look '\$wpdb->|posts_(where|join|orderby|clauses)'
-echo "== Files, uploads";  look 'wp_handle_upload|media_handle|move_uploaded_file|file_(get|put)_contents|fopen|unlink|WP_Filesystem|unzip_file|(include|require)(_once)?[ (]+[^;]*\$'
-echo "== Other servers";   look 'wp_(safe_)?remote_|curl_|download_url'
-echo "== Dangerous";       look '(^|[^a-z_>])(eval|assert|create_function|extract|(maybe_)?unserialize|call_user_func(_array)?|exec|shell_exec|system|passthru|popen|proc_open)[ ]*\('
-echo "== Users, access";   look 'current_user_can|wp_verify_nonce|check_(ajax|admin)_referer|wp_set_(auth_cookie|current_user|password)|wp_(insert|update|create)_user|add_(role|cap)'
-echo "== Cron, CLI";       look 'wp_schedule_|WP_CLI'
+grep -rnE --include='*.php' --exclude-dir=vendor --exclude-dir=node_modules --exclude-dir=tests --exclude-dir=build --exclude-dir=release --exclude-dir=.claude 'wp_ajax_' .
 ```
+Count the PHP files that ship too, for the report.
+
+- **Request data:**
+  ```
+  \$_(GET|POST|REQUEST|COOKIE|FILES|SERVER)|php://input|filter_input
+  ```
+- **AJAX:**
+  ```
+  wp_ajax_
+  ```
+- **REST:**
+  ```
+  register_rest_(route|field)|register_block_type|permission_callback
+  ```
+- **Forms, actions:**
+  ```
+  admin_post_|load-|admin_init|template_redirect|parse_request|add_rewrite_
+  ```
+- **Shortcodes:**
+  ```
+  add_shortcode|render_callback
+  ```
+- **Settings, meta:**
+  ```
+  register_setting|register_(post_|term_)?meta|update_(option|post_meta|user_meta|term_meta|site_option)
+  ```
+- **Database:**
+  ```
+  \$wpdb->|posts_(where|join|orderby|clauses)
+  ```
+- **Files, uploads:**
+  ```
+  wp_handle_upload|media_handle|move_uploaded_file|file_(get|put)_contents|fopen|unlink|WP_Filesystem|unzip_file|(include|require)(_once)?[ (]+[^;]*\$
+  ```
+- **Other servers:**
+  ```
+  wp_(safe_)?remote_|curl_|download_url
+  ```
+- **Dangerous:**
+  ```
+  (^|[^a-z_>])(eval|assert|create_function|extract|(maybe_)?unserialize|call_user_func(_array)?|exec|shell_exec|system|passthru|popen|proc_open)[ ]*\(
+  ```
+- **Users, access:**
+  ```
+  current_user_can|wp_verify_nonce|check_(ajax|admin)_referer|wp_set_(auth_cookie|current_user|password)|wp_(insert|update|create)_user|add_(role|cap)
+  ```
+- **Cron, CLI:**
+  ```
+  wp_schedule_|WP_CLI
+  ```
+
 A class may register these through a wrapper (`$this->ajax( … )`, an array of hooks): search for the wrapper's name too. Write down the count per kind; the report needs it.
 
 ## 2. Follow each one
