@@ -2,6 +2,11 @@
 
 Written by the release workflow: one entry per release, one line per issue it closed.
 
+## 1.2.0 (2026-12-29)
+
+* Security checks while a plugin or theme is being developed, in CI and in adopt, new and submit (#42)
+* New /wp-repo-standard:security command reviews a plugin or theme for security holes (#45)
+
 ## 1.1.35 (2026-12-28)
 
 * README: say that protecting main on a private repo needs a paid GitHub plan (#126)
