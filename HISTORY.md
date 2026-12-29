@@ -20,7 +20,7 @@ A history from the first commit (13 December 2022) to 29 December 2026.
 
 **Keeping it up to date**
 - A pull request that adds a feature, changes a decision or teaches a lesson updates this file too: the stage, the feature list, the open items and the appendices.
-- Changes made in the boilerplate are added with the next pull request here.
+- This belongs to every merge and isn't a separate task. A change merged in one of the starters gets its entry here straight away, as part of the same work.
 - The same rules apply: give the reason, mark what can't be confirmed, and leave out client names, passwords and keys.
 
 **The numbers on 29 December 2026** (before this file was merged)
@@ -264,8 +264,10 @@ This is the first stage with transcripts.
   - Boilerplate **v2.0.14**: two small hardening fixes that the new review found in its own code ([B#168](https://github.com/wpgenius/wordpress-plugin-boilerplate/issues/168)).
   - Plugin **v1.2.0**: `/wp-repo-standard:security`, and security steps in `adopt`, `new` and `submit` ([S#131](https://github.com/wpgenius/wp-repo-standard/issues/131)).
   - Plugin **v1.3.0**: requirements and agent files, and an `AGENTS.md` that lets other coding agents run the commands ([S#132](https://github.com/wpgenius/wp-repo-standard/issues/132)).
+  - All three starters: the linked-issue check no longer accepts an issue number that doesn't exist ([B#170](https://github.com/wpgenius/wordpress-plugin-boilerplate/issues/170), [classic theme #26](https://github.com/wpgenius/wordpress-classic-theme-boilerplate/pull/26), [block theme #18](https://github.com/wpgenius/wordpress-block-theme-boilerplate/pull/18)). CI only, so no release.
 - **What went wrong:**
   - The first version of the CI script passed while a new hole was in the change, in two cases, although its own tests and CI were green. The first fix then blocked very large clean changes. Both were found by testing it separately, before the merge.
+  - The linked-issue check passed for a pull request that only named a missing issue. `gh api` prints the "not found" error where the script expected an issue title, so the error counted as an issue. It was found while turning the check into a shared action ([S#137](https://github.com/wpgenius/wp-repo-standard/issues/137)).
   - The co-author line for Lokesh in [S#132](https://github.com/wpgenius/wp-repo-standard/issues/132) didn't work: GitHub wrapped the long line in the squash commit, so it isn't recognised. The credit was added with the next change to this file.
 - **Not tested:** no command has been run in another coding agent yet. The README says so.
 
@@ -500,6 +502,7 @@ Dates are in India time.
 | [B#162](https://github.com/wpgenius/wordpress-plugin-boilerplate/issues/162) | 26 Dec 2026 | Makarand | Name check: search the descriptive part, and review when nothing is found |
 | [B#165](https://github.com/wpgenius/wordpress-plugin-boilerplate/issues/165) | 29 Dec 2026 | Makarand | Security check on changed lines; REQUIREMENTS.md, AGENTS.md and CLAUDE.md |
 | [B#168](https://github.com/wpgenius/wordpress-plugin-boilerplate/issues/168) | 29 Dec 2026 | Makarand | Security hardening: filter Load more items; password fields keep the saved value out of the page |
+| [B#170](https://github.com/wpgenius/wordpress-plugin-boilerplate/issues/170) | 29 Dec 2026 | Makarand | Linked issue check: fail when the referenced issue doesn't exist |
 
 **Plugin**
 
