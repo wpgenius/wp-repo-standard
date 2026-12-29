@@ -17,7 +17,7 @@ Ask this first, unless `$ARGUMENTS` or the conversation already says:
 For a theme, follow the steps below with the changes under "Themes" at the end of this file.
 
 ## 1. Fetch and read
-Download the standard ("Download the standard" in the rules), with `STD_KIND=block-theme` or `STD_KIND=classic-theme` for a theme.
+"Check the plugin version" in the rules, then download the standard ("Download the standard" in the rules), with `STD_KIND=block-theme` or `STD_KIND=classic-theme` for a theme.
 Read `$STD/README.md`, section "Start a new plugin" (a theme starter: "Start a new theme"). It is the source of truth for the rename variables and commands, and it changes over time. Use what it says now, not what you remember.
 
 ## 2. One round of questions
@@ -58,7 +58,7 @@ Before creating anything, confirm the plan in one message:
    It renames every file and string, fills in the plugin header, resets the version to 1.0.0, and empties the changelog. If the README describes a different rename step, follow the README.
    Use `--minimal` instead of `--full` if chosen, and leave out `--contributors` if the user has no WordPress.org username.
 3. **Record the standard** (after the rename, which would rewrite names in it): if the user chose update notices, first switch to the shared check ("Link to WP Repo Standard" in the rules). Then write `.github/standard-version` with "Record the standard" in the rules. Later runs of `/wp-repo-standard:adopt` use it to see what changed upstream.
-4. **Hand edits.** Anything the script reports as left over, `readme.txt` (description, FAQ, and Contributors if it's still the placeholder: for a private plugin, delete the line). Regenerate the `.pot` file (`composer install && composer make-pot`): after `--minimal` it still has the removed examples' text. If Composer can't run here, give the user that command, and say so in the report.
+4. **Hand edits.** Anything the script reports as left over, `readme.txt` (description, FAQ, and Contributors if it's still the placeholder: delete the line for a private plugin, or for a public one that isn't going to WordPress.org; for one that is, ask for the username, because the directory needs it). Regenerate the `.pot` file (`composer install && composer make-pot`): after `--minimal` it still has the removed examples' text. If Composer can't run here, give the user that command, and say so in the report.
 5. **Version check.** Confirm the header `Version:`, the `*_VERSION` constant and `Stable tag:` all say `1.0.0`, and that `readme.txt` "Tested up to" is the latest WordPress (Plugin Check in CI fails otherwise).
 6. **Write a README.** Replace `README.md` with a short one for this plugin: name, the badges from "README badges" in the rules, description, a "Development" pointer and "How changes ship". Keep the boilerplate's developer notes where they still apply.
    - **Public repo:** keep a "Try it in your browser" link to `https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/OWNER/SLUG/main/.wordpress-org/blueprints/blueprint.json`. It works from the first release on.
@@ -69,8 +69,9 @@ Before creating anything, confirm the plan in one message:
 7. **Check:**
    - No leftover boilerplate names (anything unintended is a miss):
      ```bash
-     grep -rIn -e wordpress-plugin-boilerplate -e 'Plugin boilerplate for WordPress' -ie myplugin --exclude-dir={.git,vendor,node_modules} .
+     grep -rIn -e wordpress-plugin-boilerplate -e 'Plugin boilerplate for WordPress' -ie myplugin --exclude-dir={.git,vendor,node_modules} --exclude=rename.sh .
      ```
+     `bin/rename.sh` is left out because it holds the starter's names on purpose.
    - `php -l` passes on all PHP files.
    - The package looks right:
      run "Preview the package" from the rules (after `git add -A`, so the new files count).
@@ -113,7 +114,7 @@ The same steps, with these differences. Where they don't say, follow the theme s
 - **Version check (step 3.5):** the `style.css` `Version:` is `1.0.0`, and "Tested up to" in `style.css` and `readme.txt` is the latest WordPress.
 - **README (step 3.6):** keep the starter's "Theme structure" and "Local development" notes where they apply. Keep the starter's `.claude/skills/` (`wp-block-themes` and `wp-patterns` for a block theme, `wp-patterns` for a classic one); `AGENTS.md` lists them.
 - **Requirements (step 2):** ask what kind of site it's for, which templates, patterns and style variations the first version needs, and what belongs in a plugin instead.
-- **Check (step 3.7):** grep for the starter's names (`wordpress-block-theme-boilerplate` or `wordpress-classic-theme-boilerplate`, and their display names) instead of the plugin ones. Run the theme's own Theme Check with `bin/presubmit/run.sh` (the argument for Theme Check only is in its header comment: `check` in the block starter, `themecheck` in the classic one) and say what it needs first.
+- **Check (step 3.7):** grep for the starter's names (`wordpress-block-theme-boilerplate` or `wordpress-classic-theme-boilerplate`, and their display names) instead of the plugin ones, also with `--exclude=rename.sh`. Run the theme's own Theme Check with `bin/presubmit/run.sh` (the argument for Theme Check only is in its header comment: `check` in the block starter, `themecheck` in the classic one) and say what it needs first.
 - **Commit message (step 4.3):** "Start <Name> from wordpress-block-theme-boilerplate" (or `-classic-`). `bin/setup-github.sh OWNER/SLUG --linked-issue on|off` works the same.
 - **Report (step 5):** the first push publishes v1.0.0 with the theme zip; the version comes from `style.css`.
 

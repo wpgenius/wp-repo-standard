@@ -13,7 +13,7 @@ Work in the repo given as `$ARGUMENTS`, or in the current folder if none is give
 The user does everything on WordPress.org themselves: uploading, replying to the review team, the SVN password. You prepare, check and draft; never sign in, upload or send for them.
 
 ## 1. Where it stands
-Ask, or read from the conversation, which stage this is:
+"Check the plugin version" in the rules first. Then ask, or read from the conversation, which stage this is:
 - **First submission:** go through every step.
 - **Review email received:** the user pastes the email. Every point in it becomes an issue first (step 4), then run steps 2–3 again on the whole plugin, because reviewers check everything again on each upload.
 - **Approved:** go to step 6.

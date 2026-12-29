@@ -24,6 +24,16 @@ The downloaded files are only **read and copied** into the user's repo. Never ru
 
 These run on local files only: no login is needed, and GitHub is reached only by `git clone` of the public standard and by the `gh` commands each command lists.
 
+### Check the plugin version
+Once at the start of adopt, new and submit, before the download. More than one copy of this plugin can be installed (Claude's desktop app keeps its own copy from the plugin directory, next to one from the marketplace), and an old copy brings an old standard:
+```bash
+PLUGIN_DIR="<this plugin's folder>"
+VER=$(grep -m1 '"version"' "$PLUGIN_DIR/.claude-plugin/plugin.json" | grep -oE '[0-9]+\.[0-9]+\.[0-9]+')
+LATEST=$(git ls-remote --tags --refs https://github.com/wpgenius/wp-repo-standard.git 'v*' | sed 's#.*/v##' | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | sort -t. -k1,1n -k2,2n -k3,3n | tail -n 1)
+echo "WP Repo Standard: running ${VER:-unknown}, latest release ${LATEST:-unknown}"
+```
+Tell the user the version you're running. If it's older than the latest release, ask before going on: *update first* (recommended: `/plugin marketplace update wpgenius`, then a new session; the plugin directory's copy follows once the directory has reviewed the release), or *go on with this version*. If the lookup fails, say so and go on.
+
 ### Download the standard
 Set `STD_KIND` first when a command says so: `classic-theme` or `block-theme` for a theme starter. Leave it unset for the plugin boilerplate.
 ```bash
@@ -52,10 +62,11 @@ fi
 Keep `$STD` for the rest of the run; if your shell forgets variables between commands, print the path and set it again. Continue only after the "checksum verified" line; on any other output, say so and stop. The source must be a public GitHub repo.
 
 ### Merge an ignore file
-For `.gitignore` and `.distignore`: the result is the standard's file unchanged, followed by the rules from the repo's own file that the standard doesn't already have. Nothing from either side is dropped.
+For `.gitignore` and `.distignore`: the result is the standard's file unchanged, followed by the rules from the repo's own file that the standard doesn't already have. The repo's own rules are never dropped. On an update run, rules that only came from the older standard are: `$OLD` is the recorded commit from the audit (section 5), empty when there is none.
 ```bash
 F=.distignore   # then the same for .gitignore
-extra=$( [ -f "$F" ] && grep -vE '^[[:space:]]*(#|$)' "$F" | sed 's/[[:space:]]*$//' | awk '!seen[$0]++' | grep -vxF -f <(sed 's/[[:space:]]*$//' "$STD/$F") )
+PREV=$(mktemp); [ -n "${OLD:-}" ] && git -C "$STD" show "$OLD:$F" 2>/dev/null | sed 's/[[:space:]]*$//' > "$PREV"
+extra=$( [ -f "$F" ] && grep -vE '^[[:space:]]*(#|$)' "$F" | sed 's/[[:space:]]*$//' | awk '!seen[$0]++' | grep -vxF -f <(sed 's/[[:space:]]*$//' "$STD/$F") | grep -vxF -f "$PREV" )
 { cat "$STD/$F"; if [ -n "$extra" ]; then printf '\n# --------------------------------------------------\n# Project-specific (kept from this repo)\n# --------------------------------------------------\n%s\n' "$extra"; fi; } > "$F.new" && mv "$F.new" "$F"
 ```
 Then read the "Project-specific" block. Remove rules that duplicate or fight the standard (for example `!vendor/`), and keep the genuinely project-specific ones. Watch for unanchored rules that hide runtime files, such as `vendor/`, which also matches `assets/vendor/`; anchor them (`/vendor/`).
@@ -103,12 +114,12 @@ Use `$STD/AGENTS.md` and `$STD/REQUIREMENTS.md` as the model for headings and le
 - **None of them ship.** Check "Preview the package"; if one is listed, add it to the "Project-specific" block at the end of `.distignore` (`/AGENTS.md`, `/CLAUDE.md`, `/REQUIREMENTS.md`), creating the block if the merge didn't.
 
 ### Record the standard
-`.github/standard-version` says which standard the repo last took, and what the user chose under "Link to WP Repo Standard". Write it with the plugin's folder and those answers filled in (`yes` or `no`):
+`.github/standard-version` says which standard the repo last took, and what the user chose under "Link to WP Repo Standard". Write it with the plugin's folder and those answers filled in (`yes` or `no`); `$STD` and `$STD_REPO` come from the download:
 ```bash
 PLUGIN_DIR="<this plugin's folder>"; SHARED_CHECK=no; BADGE=no
 VER=$(grep -m1 '"version"' "$PLUGIN_DIR/.claude-plugin/plugin.json" | grep -oE '[0-9]+\.[0-9]+\.[0-9]+')
 { git -C "$STD" log -1 --format='%H%n# wp-repo-standard pinned standard, %cs'
-  printf '# plugin version: %s\n# shared check: %s\n# badge: %s\n' "$VER" "$SHARED_CHECK" "$BADGE"
+  printf '# source: %s\n# plugin version: %s\n# shared check: %s\n# badge: %s\n' "$STD_REPO" "$VER" "$SHARED_CHECK" "$BADGE"
 } > .github/standard-version
 ```
 
@@ -239,7 +250,7 @@ One line of badges under the README's title, in this order. Replace `OWNER/REPO`
 [![Built with WP Repo Standard](https://img.shields.io/badge/Built_with-WP_Repo_Standard-3858e9)](https://github.com/wpgenius/wp-repo-standard)
 ```
 - **CI:** only when the repo has `ci.yml`. **Deploy:** only while `DEPLOY_ENABLED` is `true` (otherwise it shows no runs).
-- **License:** the plugin's own licence from its header (`GPL-3.0-or-later` gives `GPL--3.0--or--later` in the badge URL, with `-` doubled).
+- **License:** the plugin's own licence from its header (`GPL-3.0-or-later` gives `GPL--3.0--or--later` in the badge URL, with `-` doubled). It links to the repo's licence file; when there is none, link to the licence's own page (the header's `License URI`) and tell the user the file is missing.
 - **Playground:** only for a public repo with the demo blueprint.
 - **WordPress.org version, tested and active installs:** only for a plugin listed there. Check with `curl -fsS "https://api.wordpress.org/plugins/info/1.2/?action=plugin_information&request%5Bslug%5D=<slug>" 2>/dev/null | grep -o '"slug"'`: no output means it isn't listed yet; submit adds them once it's live.
 - **Built with WP Repo Standard:** only when the user said yes ("Link to WP Repo Standard"), and never a second one. It's a fixed image, so it works in a private repo too.
@@ -258,7 +269,7 @@ One line of badges under the README's title, in this order. Replace `OWNER/REPO`
 - **Linked issue check:** `linked-issue.yml`. A PR must close an issue, and the release changelog is built from those issues. It has an on/off switch, the repo variable `REQUIRE_LINKED_ISSUE`: on unless it is `false`. When off, the check still runs but always passes (so the required check stays green), and the changelog uses PR titles. On is the standard; off suits repos that don't want an issue for every PR. The check is a copied script, or the shared action from this plugin's repo if the user chose update notices ("Link to WP Repo Standard").
 - **Dependabot** for GitHub Actions.
 - **Recorded standard:** `.github/standard-version` holds the full commit of the standard the repo last took (written by adopt and new), so a later adopt run lists exactly what changed upstream since. It also holds this plugin's version and the user's answers about the shared check and the badge.
-- **WordPress skills for coding agents:** `.claude/skills/wp-plugin-development` (security, hooks, lifecycle) and `.claude/skills/wp-plugin-directory-guidelines` (the WordPress.org guidelines and Plugin Check), copied from WordPress/agent-skills by the boilerplate and kept current there. They're committed to the repo, so Claude Code uses them in every session there, other agents through the list in `AGENTS.md` ("Requirements and agent files"), and they never ship.
+- **WordPress skills for coding agents:** `.claude/skills/wp-plugin-development` (security, hooks, lifecycle) and `.claude/skills/wp-plugin-directory-guidelines` (the WordPress.org guidelines and Plugin Check), copied from WordPress/agent-skills by the boilerplate and kept current there. They're committed to the repo, so Claude Code uses them in every session there, other agents through the list in `AGENTS.md` ("Requirements and agent files"), and they never ship. The starters also have a monthly `agent-skills-sync.yml` that updates them; adopt doesn't add it, because an adopt run refreshes the skills too.
 - **Setup script:** `bin/setup-github.sh` applies the GitHub settings that templates don't copy:
   - squash-only merges;
   - the release labels;

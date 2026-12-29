@@ -287,8 +287,18 @@ This is the first stage with transcripts.
 - **What went wrong:**
   - The first wording of the update notice in `AGENTS.md` didn't work: in a test, an agent given another task never mentioned the waiting update. It is now a check to run in every session. In five test sessions it spoke up in the three with an update and stayed quiet in the two without.
   - Turning the check into an action showed that it accepted issue numbers that don't exist (stage 20).
-  - The plugin directory refused v1.3.0 on all three pushes with only "Review didn't finish", so v1.2.0 stayed the published version. v1.3.0 had added an `AGENTS.md` to the plugin folder, a file name the directory lists as one it doesn't normally accept. It was renamed. Whether that was the cause is **unconfirmed**.
+  - The plugin directory refused v1.3.0 on all three pushes with only "Review didn't finish", so v1.2.0 stayed the published version. v1.3.0 had added an `AGENTS.md` to the plugin folder, a file name the directory lists as one it doesn't normally accept. It was renamed. v1.4.0 then passed at the first try. Whether the rename was the reason is **unconfirmed**: the directory's note about files outside its allowed list is still there.
   - An earlier version of this section said v1.3.0 had passed on a second try. That was wrong: the version that went live was v1.2.0.
+
+### Stage 22. Learning from the first real theme run (30 December 2026)
+
+- **Problem:** the test runs of v1.4.0 and the first real `adopt` update of a block theme found two dozen small gaps ([S#146](https://github.com/wpgenius/wp-repo-standard/issues/146)). Adopt was written for plugins first, and it showed.
+- **Decisions and why:**
+  - The commands say which plugin version is running. The desktop app had loaded v1.2.0 from its own copy although v1.4.0 was installed too, and nothing noticed.
+  - `.github/standard-version` also records which starter the commit came from. Older themes recorded a boilerplate commit, so the list of changes couldn't be made.
+  - `adopt` doesn't add the monthly skills workflow. It needs a GitHub permission that many repos keep off, and each `adopt` run refreshes the skills anyway.
+  - For a theme under review, `adopt` says whether the zip changes and offers to skip the release, so the latest release stays the one under review.
+- **What changed:** plugin **v1.4.1**: fixes in `adopt`, `new`, `submit` and the rules. All three starters: a cleaner translation header after a rename, a script comment that a rename no longer changes, and a note about that GitHub permission.
 
 ## 3. Every feature
 
@@ -434,7 +444,8 @@ This is the first stage with transcripts.
 - **Original commits of 14 November.** `main` was rewritten that night, so the first versions of those commits are no longer in its history.
 - **When the plugin became public.** I asked for v1.1.11 to be published on 26 November and noted that it was public on 26 December. The day in between isn't recorded.
 - **When the organisation was verified.** I had applied by 25 November, and the badge was visible on 26 December.
-- **Why the directory's review of v1.3.0 didn't finish.** Its page gives no reason.
+- **Why the directory's review of v1.3.0 didn't finish, five times.** Its page gives no reason. v1.4.0 passed.
+- **Which file causes the directory's "outside the allowed list" note.** It doesn't say. It accepts the file because the organisation is verified.
 - **Why the scanner still warns about `audit.md`.** The directory hasn't explained it.
 - **Whether every feature has run for real.** The records I read don't show a real run of newest-only deploys, images-only deploys or `new` for a theme from start to finish.
 - **Use by others.** I found no install or usage figures for either project.

@@ -55,10 +55,18 @@ curl -fsS --max-time 10 https://api.wordpress.org/core/version-check/1.7/ | grep
 OLD=$(grep -oE '^[0-9a-f]{40}' .github/standard-version 2>/dev/null | head -n 1)
 if [ -z "$OLD" ]; then echo "no recorded standard"
 elif [ "$OLD" = "$STD_SHA" ]; then echo "recorded standard is the pinned one: nothing new upstream"
-else git -C "$STD" fetch --quiet --depth 1 "https://github.com/$STD_REPO.git" "$OLD" \
-  && git -C "$STD" diff --name-status "$OLD" "$STD_SHA" || echo "could not fetch the recorded standard $OLD"
+else
+  FROM=$(sed -nE 's/^# source: ([A-Za-z0-9._-]+\/[A-Za-z0-9._-]+)$/\1/p' .github/standard-version | head -n 1); FOUND=
+  for r in "${FROM:-$STD_REPO}" "$STD_REPO" wpgenius/wordpress-plugin-boilerplate; do
+    git -C "$STD" fetch --quiet --depth 1 "https://github.com/$r.git" "$OLD" 2>/dev/null && { FOUND=$r; break; }
+  done
+  if [ -z "$FOUND" ]; then echo "could not fetch the recorded standard $OLD"; OLD=
+  elif [ "$FOUND" != "$STD_REPO" ]; then echo "recorded against another starter: $FOUND"
+  else git -C "$STD" diff --name-status "$OLD" "$STD_SHA"; fi
 fi
 ```
+**Recorded against another starter** (a theme adopted before the theme starters existed): a list of changes between two different starters would mislead. Compare the files directly instead, with section 6's name swap. `$OLD` still helps the ignore-file merge tell the old standard's rules from the repo's own.
+
 The list is every file the standard changed since this repo last took it, tooling files included. For each one the repo has: a file copied as-is is replaced; a fitted file (`ci.yml`, `composer.json`, `phpcs.xml.dist`, `phpstan.neon.dist`, `package.json`, community files and the like) gets that change carried over by hand, shown by `git -C "$STD" diff "$OLD" "$STD_SHA" -- <file>`; a merged file is merged again. With no record, use the comparison in section 6.
 
 ```bash
@@ -101,7 +109,7 @@ These belong to the project: never compare them with the standard's or replace t
 ## 6. Optional groups
 ```bash
 for f in .github/workflows/ci.yml composer.json phpcs.xml.dist phpcs-security.xml.dist phpstan.neon.dist tests/phpstan/bootstrap.php phpunit.xml.dist \
-  $(cd "$STD" && ls bin/presubmit/*.sh bin/presubmit/*.php 2>/dev/null | grep -vE '/(plugin)\.php$') bin/asset-guard.js \
+  $(cd "$STD" && ls bin/presubmit/*.sh bin/presubmit/*.php 2>/dev/null | grep -vE '/(plugin)\.php$') bin/asset-guard.js bin/validate-theme-json.mjs \
   package.json .nvmrc .editorconfig .env.example docker-compose.yml \
   CONTRIBUTING.md SECURITY.md .github/pull_request_template.md .github/ISSUE_TEMPLATE/bug_report.yml \
   .github/ISSUE_TEMPLATE/feature_request.yml .github/ISSUE_TEMPLATE/config.yml .wordpress-org/blueprints/blueprint.json; do
@@ -111,7 +119,12 @@ done
 for f in bin/presubmit/plugin.php bin/presubmit/accepted-warnings.txt; do
   [ -d bin/presubmit ] && { [ -f "$f" ] && echo "present  $f" || echo "missing  $f"; }
 done
+git ls-files '*.json' | grep -E '(blueprint|playground)[^/]*\.json$' | sed 's/^/blueprint found  /'
+[ -f .github/workflows/agent-skills-sync.yml ] && echo "present  agent-skills-sync.yml: $(grep -m1 'SKILLS:' .github/workflows/agent-skills-sync.yml)"
 ```
+- **A blueprint somewhere else** than `.wordpress-org/blueprints/` is this repo's demo: keep it where it is and don't add a second one.
+- **`agent-skills-sync.yml`** is reported only when the repo has it. Then compare it with the standard's: take changes, but keep the `SKILLS` list equal to the skills in this repo's `.claude/skills/`. It needs "Allow GitHub Actions to create and approve pull requests" (Settings → Actions → General); tell the user.
+- **Tooling the standard doesn't have** (for example PHPStan or a CSS lint in a block theme) is the repo's own: keep it and its CI jobs.
 - **Copied unchanged** (every `bin/presubmit/*.sh` and `*.php` the standard has except `plugin.php`, and `bin/asset-guard.js`): `differs` means take the standard's file. For a theme these come from its starter (the block starter's `theme-*.php`, the classic starter's `activate.php`, `content.php` and `theme-check.php`), so a theme never gets the plugin scripts. `bin/presubmit/plugin.php` (plugins only) and `bin/presubmit/accepted-warnings.txt` are per project: only report them missing.
 - **Fitted files differ by design**, because they carry the plugin's names and its own steps. When section 5 has a recorded standard, its list says which changed upstream. Without one, compare with the boilerplate's names swapped for the plugin's, so only real standard changes are left (set `SLUG` to the Text Domain and `PREFIX` to the plugin's prefix):
   ```bash
@@ -141,7 +154,7 @@ Report each:
 - **Integration tests:** none means the tooling's integration job and the `env`/`test:integration` scripts and `@wordpress/env` don't apply.
 - **Integrations:** code that extends Elementor, WooCommerce or ACF classes makes PHPStan report "class not found" for them until stubs are added (step 4).
 - **Asset guard:** `find build -name '*.asset.php' -exec grep -L ABSPATH {} + 2>/dev/null` lists generated asset files without the `ABSPATH` guard (repos built before the standard had `bin/asset-guard.js`). Any hit: add the asset guard and its `postbuild` step (step 4), rebuild, and commit `build/`.
-- **Node:** compare `node -v` with the standard's `engines` (in `$STD/package.json`). An older Node makes `npm run lint` crash (for example ERR_REQUIRE_ESM on Node 22.10).
+- **Node:** compare `node -v` with the standard's `engines` (in `$STD/package.json`) and with the repo's own; the stricter one counts (`@wordpress/scripts` needs 20.19+ or 22.12+). An older Node makes `npm run lint` crash (for example ERR_REQUIRE_ESM on Node 22.10).
 
 ## 8. Ignored files the plugin may need
 The package preview only sees what git would commit, so a file wrongly ignored by an old rule (for example an unanchored `vendor/` that also hides `assets/vendor/`) is missing from every release and nothing else catches it. Run this now and again after merging `.gitignore` in step 4:
