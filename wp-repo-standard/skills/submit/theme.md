@@ -55,7 +55,7 @@ Read every file that ships the way a reviewer would: `style.css`, `readme.txt`, 
 
 **Code**
 - No PHP or JS errors, warnings, notices, or deprecated functions.
-- Input sanitized and validated, output escaped.
+- Input sanitized and validated, output escaped. Do the full review in `/wp-repo-standard:security`, steps 1–3, and handle its findings as its step 4 says.
 - Everything in the public namespace is prefixed with the theme's slug or a unique prefix of at least four letters: functions, classes, constants, globals, options, post meta, script and style handles, image sizes, block style names, pattern category slugs. Third-party handles, menu locations and sidebar IDs are exempt.
 - In a block theme, strings in PHP and in `patterns/*.php` use the theme's text domain. Text in `templates/*.html` and `parts/*.html` can't be translated, so put translatable text in patterns and reference them from templates.
 - At most two text domains (the theme's and one framework's).

@@ -11,6 +11,7 @@ The standard itself lives in [wpgenius/wordpress-plugin-boilerplate](https://git
 | `/wp-repo-standard:adopt [path]` | Brings an existing plugin, classic theme or block theme repo up to the standard (a theme is compared with the matching theme starter). It audits the repo, asks one round of questions, opens one issue per change, adds the files on a branch and opens a single PR. Code restructuring is only proposed, never done without your yes. |
 | `/wp-repo-standard:new [name]` | Asks whether you're making a **plugin**, a **classic theme** or a **block theme**, then starts it from the matching starter: renames everything, resets the version to 1.0.0, creates the GitHub repo, protects `main` and pushes, so the first release is v1.0.0. |
 | `/wp-repo-standard:submit [path]` | Gets a plugin or theme ready for the WordPress.org plugin or theme directory and through review: audits the code, readme, licences and package against what reviewers flag (for themes, the Theme Review handbook's required items and the Theme Unit Test), runs the repo's pre-submission checks, fixes findings through issues and one PR, says what to upload and drafts replies to the review (emails for plugins, the Trac ticket for themes). After approval it sets up WordPress.org deploys for a plugin, or tells you which zip to upload for each theme update. |
+| `/wp-repo-standard:security [changes]` | Reviews a plugin or theme for security holes while you develop it, on WordPress.org or private: who may run each form, AJAX, REST and shortcode action, input, output, SQL, files, secrets, and known problems in bundled libraries. `changes` checks only the current branch. Reports each hole with file, line, severity and fix, changes nothing without your yes, and keeps serious findings out of public issues. `submit` runs it too. |
 | `/wp-repo-standard:assets [icon \| banner \| screenshots]` | Plugins: makes or refreshes the WordPress.org directory images in `.wordpress-org/`: icon and banner drafts, and screenshots matching `readme.txt`'s captions, taken from a local site with headless Chrome. Ships them through an issue and PR, and runs the deploy that uploads them. Themes: makes `screenshot.png`, their one directory image. |
 
 Each asks before anything outward-facing: creating a repo, changing GitHub settings, creating a deploy key, opening or merging a PR.
@@ -23,7 +24,7 @@ Each asks before anything outward-facing: creating a repo, changing GitHub setti
 - **Linked issue check**: a PR must close an issue. You can switch it off per repo (`REQUIRE_LINKED_ISSUE=false`); the changelog then uses PR titles.
 - **Dependabot** for GitHub Actions.
 - **GitHub settings** (`bin/setup-github.sh`): squash-only merges, release labels, a release deploy key and a "Protect main" ruleset (on a private repo it needs a paid GitHub plan, see [Requirements](#requirements)).
-- Optional: CI with PHPCS, PHPStan, unit tests and Plugin Check, community files, a WordPress Playground demo.
+- Optional: CI with security checks on the lines each PR changes, PHPCS, PHPStan, unit tests and Plugin Check, community files, a WordPress Playground demo.
 
 ## Install
 
@@ -49,9 +50,9 @@ The plugin has no server of its own and collects or stores no personal data. Not
 
 | Service | What for | What is sent |
 |---|---|---|
-| **GitHub** (`github.com`, through `git` and the GitHub CLI) | Download the public starter (plugin boilerplate, classic or block theme); read the repo's settings; create the repo, issues, PRs, labels, the ruleset and the release deploy key; push the branch | Your repo's code and the issue and PR text, to your own GitHub repo, signed in as you. Every outward step is confirmed with you first. |
+| **GitHub** (`github.com`, through `git` and the GitHub CLI) | Download the public starter (plugin boilerplate, classic or block theme); read the repo's settings; create the repo, issues, PRs, labels, the ruleset and the release deploy key; push the branch | Your repo's code and the issue and PR text, to your own GitHub repo, signed in as you. Every outward step is confirmed with you first. The security review also looks up copied-in libraries in GitHub's public advisories: only the library's name and version. |
 | **WordPress.org** (`api.wordpress.org`, `wordpress.org`) | Look up the latest WordPress version, to check "Tested up to"; the name check (whether a plugin or theme slug is taken, and similar names in the directory); whether the plugin is listed, for the README badges | The plugin or theme name and slug for those lookups; nothing else about you or your repo (plain public requests) |
-| **Packagist and npm** | Only if you add the optional tooling group: `composer install` and `npm install` download the dev tools | The package names in `composer.json` and `package.json` |
+| **Packagist and npm** | Only if you add the optional tooling group: `composer install` and `npm install` download the dev tools. The security review asks both for known problems (`composer audit`, `npm audit`) | The package names and versions in `composer.json` and `package.json` and their lock files |
 
 **Problem reports:** when a command hits a problem in this plugin or the standard, it ends by showing you a short report (plugin version, pinned standard, shell and OS, what failed and the fix that worked) with nothing that identifies your project. Only with your yes does it open an issue on [wpgenius/wp-repo-standard](https://github.com/wpgenius/wp-repo-standard/issues), as you. Maintainers can set `WP_REPO_STANDARD_MAINTAINER_SESSION` to the name of their maintenance Claude session to get reports there instead.
 

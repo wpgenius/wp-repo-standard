@@ -27,8 +27,7 @@ Read every PHP file, the JS sources, `block.json` files, the plugin header and `
 
 **Code**
 - **Escaping at the point of output:** every `echo`/`printf`/`print` is escaped where it prints, including HTML built a few lines earlier. A `phpcs:ignore …OutputNotEscaped` comment is a finding unless core escapes the value (`get_block_wrapper_attributes()`, `wp_interactivity_data_wp_context()`). For renderer HTML, use a filterable allowed-HTML list (with `data-*`, ARIA attributes, `hidden`, `tabindex`, `style`) and `wp_kses()` at the echo.
-- **Input:** sanitized on save; forms and actions check a nonce and a capability; settings have a sanitize callback.
-- **SQL:** every query uses `$wpdb->prepare()` or the safe `$wpdb` helpers.
+- **Security:** do the full review in `/wp-repo-standard:security`, steps 1–3, on the whole plugin (permissions, nonces, input, SQL, files, REST and AJAX, bundled libraries), and put its findings in this report. Handle them as its step 4 says: in a public repo, no details in a public issue.
 - **Assets:** no `<style>` or `<script>` printed into the page (`admin_head`, `wp_head`, templates). Use `wp_enqueue_*` with `wp_add_inline_style()` / `wp_add_inline_script()`, loaded only on the screens that need them.
 - **Admin notices:** shown only on the Plugins screen, the Dashboard and the plugin's own pages.
 - **Direct access:** every PHP file starts with `defined( 'ABSPATH' ) || exit;`, including generated `*.asset.php` (`uninstall.php` checks `WP_UNINSTALL_PLUGIN`).

@@ -92,7 +92,7 @@ gh run list --repo OWNER/SLUG --workflow release.yml --limit 1
 ```
 Give the release URL, or the error.
 
-Then remind the user that every further change goes issue → branch → PR.
+Then remind the user that every further change goes issue → branch → PR, and that `/wp-repo-standard:security changes` reviews a branch for security holes before its PR.
 
 ## Themes
 The same steps, with these differences. Where they don't say, follow the theme starter's README ("Start a new theme"), as it is now.

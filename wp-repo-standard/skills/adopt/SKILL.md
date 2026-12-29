@@ -41,9 +41,11 @@ Ask everything in one round, with the recommended answer first. A question tool 
   `DEPLOY_ENABLED` stays `false` whatever they choose.
 - **Tooling group:** add CI, coding standards, PHPStan, local Docker and the pre-submission checks from the boilerplate? Warn that existing code may fail the jobs: With `ci.yml` in the repo, the ruleset requires the "CI" check, so a failing job blocks every merge until it's fixed or made report-only.
   - PHPCS and PHPStan usually report many issues in older code. Offer to keep either job report-only (`continue-on-error: true`) or to drop it.
+  - **Security checks always block, but only on lines a PR adds or changes**, so nobody gets stuck on older code. They don't depend on the PHPCS choice: say this in the question, don't ask about it.
   - Plugin Check fails if `readme.txt` "Tested up to" is behind the latest WordPress (the audit says) and on anything WordPress.org would reject. Offer to drop the job for private client plugins.
   - JS/CSS lint usually reports many issues too (mostly formatting, which `npm run format` fixes). Same choice: blocking, report-only or dropped.
   - Say which boilerplate-only parts will be left out, from the audit's "Code shape": the block build, integration tests, the rename job.
+- **Security review:** read the existing code for security holes too? *After the standard PR* (recommended), *now*, or *not now*. It never holds up adopting the standard, and its findings are shown only to the user, never in the audit report's issues or the PR.
 - **Community files:** add `CONTRIBUTING.md`, `SECURITY.md`, the issue forms and the PR template? Recommended for public repos; optional for private ones.
 - **Playground demo:** only for a public plugin. Add the blueprint and a "Try it in your browser" link? It works once the repo has a release.
 - **Version mismatch:** only if the audit warned that the header version is ahead of the latest tag. How should they be lined up? For example, a `release:minor` or `release:major` label on this PR, or correcting the header.
@@ -100,6 +102,7 @@ Create a branch from an up-to-date default branch, e.g. `git switch -c repo-stan
     - `prefixes`: the plugin's real function/option/hook prefix; keep a namespace element only if the plugin uses a PHP namespace (its own, never `WPGenius\MyPlugin`).
     - `minimum_wp_version` = `Requires at least`, and `testVersion` = `Requires PHP` followed by `-` (e.g. `7.4-`), from the plugin header or `readme.txt`.
     - The `src/` and `tests/` rules (FileName exclusions, test-only comment rules, the test bootstraps) are for the boilerplate's autoloaded layout: drop them, or point them at this plugin's folders, for a classic `includes/class-*.php` plugin.
+  - **Security checks:** copy `phpcs-security.xml.dist` as it is, and keep the `security` job in `ci.yml` and in `needs:`. Never make it report-only: it looks only at lines a PR changes. Run `bash .github/scripts/security-check.sh --all` once, tell the user how many older findings it lists, and say that they block nothing; the security review sorts the real ones from the harmless ones. In a public repo, don't put that list in an issue.
   - **Fit `ci.yml` to this plugin.** The boilerplate's file tests the boilerplate's own layout. Remove what doesn't apply, and remove the same job names from the `needs:` list of the final `ci` job (otherwise it waits on jobs that don't exist):
     - `rename`: always remove; it tests the boilerplate's `bin/rename.sh`.
     - `presubmit`: keep it when the pre-submission checks are copied (it runs `bin/presubmit/run.sh --strict`), but remove its step "Boilerplate only - rename before checking". Without the checks, remove the job.
@@ -169,6 +172,8 @@ Commit and push the branch. Open one PR that closes every issue. In the body:
   - Deploys stay off until `DEPLOY_ENABLED=true`. With `wporg`, a release then reaches WordPress.org only when Deploy is run for it, unless `WPORG_AUTO_DEPLOY=true`.
 
 Check CI once and report. Merge only when asked. After the merge, check the Release run once, and report the release URL or the error.
+
+If the user chose the security review in step 2, do it now (or when they said): `/wp-repo-standard:security`, steps 1–4, in its own issues and PR. If they didn't, mention the command in one line.
 
 ## Already on the standard?
 Run this again to update. Update the plugin first: its version decides which standard is pinned.

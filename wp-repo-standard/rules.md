@@ -1,6 +1,6 @@
 # Repo standard: shared rules
 
-`/wp-repo-standard:new`, `/wp-repo-standard:adopt`, `/wp-repo-standard:submit` and `/wp-repo-standard:assets` follow these rules, and each ends with "Report problems with this plugin".
+`/wp-repo-standard:new`, `/wp-repo-standard:adopt`, `/wp-repo-standard:submit`, `/wp-repo-standard:security` and `/wp-repo-standard:assets` follow these rules, and each ends with "Report problems with this plugin".
 **The user's own instructions win:** if their CLAUDE.md or messages say otherwise, follow them.
 
 ## Source of the standard
@@ -114,6 +114,7 @@ If `gh` is missing, not signed in, or not an admin (common in cloud sessions), d
   - A risky change unrelated to the rest (e.g. code restructuring) gets its own PR, so it can be reverted alone.
   - Issue titles become changelog lines, so write them for users, as plain sentences without a type word in front (the release adds it).
   - **One type label on every issue**, which the release turns into the line's prefix: `enhancement` (Enhancement:), `fix` or `bug` (Fix:), `maintenance` (Maintenance:), `security` (Security:). Lines are grouped in that order under a dated heading, `= X.Y.Z - YYYY-MM-DD =`.
+  - **Security problems in a public repo** never go into a public issue, PR or commit message with their details: follow step 4 of `/wp-repo-standard:security`.
   - **Dev-only issues** (CI, tooling, directory images, docs) also get `changelog:skip`, so they stay out of the changelog. It hides the line, not the release: a change to anything in the zip, `readme.txt` included, still makes a release and, with deploys on, an update for every user.
   - **`release:skip`** on a PR holds a zip change back: no release, and it ships with the next real one. Use it for readme-only edits and other changes users needn't get on their own.
   - These labels need a repo whose release script supports them (`grep -n release:skip .github/scripts/release-plan.sh`); older repos get it on their next adopt run. `setup-github.sh` creates the labels.
@@ -185,6 +186,7 @@ One line of badges under the README's title, in this order. Replace `OWNER/REPO`
   - a "Protect main" ruleset: no deletion, no force-push, PRs required, the "Linked issue" check required, plus the "CI" check when the repo has `ci.yml`. Repo admins and deploy keys may bypass it. On a private repo, rulesets need a paid GitHub plan (Pro, Team or Enterprise); the script says so and stops if GitHub refuses;
   - private vulnerability reporting (the "Report a vulnerability" button `SECURITY.md` points to; GitHub allows it on public repos).
 - **Tooling** (optional when adopting): CI (`ci.yml`: PHP syntax and unit tests, PHPCS, PHPStan, JS/CSS lint, block build, WordPress Plugin Check), coding standards, static analysis (`phpstan.neon.dist`, `tests/phpstan/bootstrap.php`), a local Docker environment.
+  - **Security job:** its own job in `ci.yml`, with `phpcs-security.xml.dist` and `.github/scripts/security-check.sh`. It blocks a PR only for security errors on the lines that PR adds or changes, so older code never blocks work, and it stays blocking when the PHPCS job is report-only. It can't see a missing permission check or a deleted nonce check: `/wp-repo-standard:security` does.
   - Plugin Check fails while `readme.txt` "Tested up to" is behind the latest WordPress, and on code WordPress.org would reject.
 - **Community files** (optional): `CONTRIBUTING.md`, `SECURITY.md`, issue forms (`.github/ISSUE_TEMPLATE/`) and a PR template with `Closes #`.
 - **Playground demo** (optional): `.wordpress-org/blueprints/blueprint.json` plus a "Try it in your browser" link. It installs `releases/latest/download/<slug>.zip`, so it only works for a public repo that has a release.

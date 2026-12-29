@@ -1,7 +1,7 @@
 {
 	"name": "wp-repo-standard",
 	"displayName": "WP Repo Standard",
-	"description": "Start a WordPress plugin, classic theme or block theme from the wpgenius starters (/wp-repo-standard:new), bring an existing plugin or theme repo up to the standard (/wp-repo-standard:adopt), or get a plugin or theme through WordPress.org review (/wp-repo-standard:submit): automatic versioned releases, a deploy switch, linked issues, a protected main and WordPress skills for Claude.",
+	"description": "Start a WordPress plugin, classic theme or block theme from the wpgenius starters (/wp-repo-standard:new), bring an existing plugin or theme repo up to the standard (/wp-repo-standard:adopt), review its security (/wp-repo-standard:security), or get it through WordPress.org review (/wp-repo-standard:submit): automatic versioned releases, a deploy switch, linked issues, a protected main and WordPress skills for Claude.",
 	"icon": "./.claude-plugin/icon.png",
 	"version": "1.1.35",
 	"author": {
@@ -17,6 +17,7 @@
 		"wordpress-theme",
 		"github-actions",
 		"release",
+		"security",
 		"repo-setup"
 	]
 }

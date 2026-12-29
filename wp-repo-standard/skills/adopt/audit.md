@@ -82,7 +82,7 @@ done
 
 ## 6. Optional groups
 ```bash
-for f in .github/workflows/ci.yml composer.json phpcs.xml.dist phpstan.neon.dist tests/phpstan/bootstrap.php phpunit.xml.dist \
+for f in .github/workflows/ci.yml composer.json phpcs.xml.dist phpcs-security.xml.dist phpstan.neon.dist tests/phpstan/bootstrap.php phpunit.xml.dist \
   $(cd "$STD" && ls bin/presubmit/*.sh bin/presubmit/*.php 2>/dev/null | grep -vE '/(plugin)\.php$') bin/asset-guard.js \
   package.json .nvmrc .editorconfig .env.example docker-compose.yml \
   CONTRIBUTING.md SECURITY.md .github/pull_request_template.md .github/ISSUE_TEMPLATE/bug_report.yml \
