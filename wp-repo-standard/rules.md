@@ -99,7 +99,7 @@ Use `$STD/AGENTS.md` and `$STD/REQUIREMENTS.md` as the model for headings and le
   ```
   A theme lists its starter's skills instead: `wp-block-themes` (`theme.json`, templates and style variations; block themes only) and `wp-patterns` (block patterns).
 - **Private things stay out**, above all in a public repo: no client names, site addresses, credentials, or plans the user hasn't published. If the draft needs one, ask. Existing code or docs that already hold such things: tell the user, in the chat only.
-- **Never guess what's out of scope.** Code can't tell, and a guess can give away a plan. Write only what the user or the repo's public docs say; otherwise the line is "(to confirm)" and nothing else.
+- **Never guess what's out of scope.** Code can't tell, and a guess can give away a plan. Write only what the user or the repo's public docs say; otherwise the line is "(to confirm)", or "To decide" in a new project, and nothing else.
 - **None of them ship.** Check "Preview the package"; if one is listed, add it to the "Project-specific" block at the end of `.distignore` (`/AGENTS.md`, `/CLAUDE.md`, `/REQUIREMENTS.md`), creating the block if the merge didn't.
 
 ### Name check

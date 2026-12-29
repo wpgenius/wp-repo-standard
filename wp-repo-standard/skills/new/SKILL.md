@@ -63,8 +63,8 @@ Before creating anything, confirm the plan in one message:
    - **Public repo:** keep a "Try it in your browser" link to `https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/OWNER/SLUG/main/.wordpress-org/blueprints/blueprint.json`. It works from the first release on.
    - **Private repo:** leave the Playground link out (Playground can't download a private release). The blueprint file can stay; it isn't shipped.
    - Remove the boilerplate's `.wordpress-org/screenshot-*` files, or replace them with this plugin's.
-   - **WordPress skills:** keep `.claude/skills/wp-plugin-development`. Keep `.claude/skills/wp-plugin-directory-guidelines` for a public plugin or a `wporg` deploy target, and remove it otherwise.
-   - **Requirements and agent files:** as "Requirements and agent files" in the rules. Fill `REQUIREMENTS.md` with the answers from step 2, with no prompt in brackets left. Read `AGENTS.md` once after the rename: remove the skills you removed and, with `--minimal`, anything that's gone. Both exist after `bin/rename.sh`; if the pinned starter doesn't have them, write them.
+   - **WordPress skills:** keep `.claude/skills/wp-plugin-development`. Keep `.claude/skills/wp-plugin-directory-guidelines` for a public plugin or a `wporg` deploy target. Otherwise remove it everywhere: the folder (Claude Code asks before deleting under `.claude/`; if that's refused, give the user the command), its name in `SKILLS` in `.github/workflows/agent-skills-sync.yml` (or the monthly sync brings it back), its row in `.claude/skills/README.md` and its line in `AGENTS.md`.
+   - **Requirements and agent files:** as "Requirements and agent files" in the rules. Fill `REQUIREMENTS.md` with the answers from step 2, with no prompt in brackets left. Read `AGENTS.md` once after the rename, and remove anything this plugin doesn't have. Both exist after `bin/rename.sh`; if the pinned starter doesn't have them, write them.
 7. **Check:**
    - No leftover boilerplate names (anything unintended is a miss):
      ```bash
