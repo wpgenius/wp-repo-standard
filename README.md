@@ -18,6 +18,7 @@ Listed in the [Claude plugin directory](https://claude.ai/customize/plugins/id/7
 | `wp-repo-standard/` | The plugin: `.claude-plugin/plugin.json`, `skills/`, `rules.md`, `AGENTS.md` (how other coding agents run the commands), its README and LICENSE. Its icon (`.claude-plugin/icon.png`) is a copy of the root one; CI checks they match. This folder is what the Claude plugin directory reviews and what Claude Code installs. |
 | `.claude-plugin/marketplace.json` | Lets people install straight from this repo (`source: ./wp-repo-standard`). |
 | `.github/` | CI, the release workflow and its scripts. Not part of the plugin. |
+| `linked-issue/` | The linked-issue check as a shared GitHub Action, for repos set up with the plugin. Not part of the plugin; changing it alone makes no release. |
 | `CHANGELOG.md` | Written by the release workflow. |
 | `HISTORY.md` | How the boilerplate and this plugin were built: stages, decisions, features, contributors and lessons. Update it in the pull request that changes any of these. |
 
