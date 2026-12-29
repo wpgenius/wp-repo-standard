@@ -39,11 +39,11 @@ Set `STD_KIND` first when a command says so: `classic-theme` or `block-theme` fo
 ```bash
 case "${STD_KIND:-plugin}" in
   classic-theme) STD_DEFAULT_REPO=wpgenius/wordpress-classic-theme-boilerplate
-                 STD_DEFAULT_SHA=116b1f694368060e250bea6e1dde96cff918289a ;;   # pinned classic theme starter: v1.1.1 + security check on changed lines, agent files, linked-issue fix (2026-12-29)
+                 STD_DEFAULT_SHA=4ac8b24e7b1f9544f07b74dbc167205100027d1c ;;   # pinned classic theme starter: v1.1.1 + security check on changed lines, agent files, linked-issue and rename fixes (2026-12-30)
   block-theme)   STD_DEFAULT_REPO=wpgenius/wordpress-block-theme-boilerplate
-                 STD_DEFAULT_SHA=85990deb7c127d0d79b4aa514ddb07572761e64f ;;   # pinned block theme starter: v1.0.0 + security check on changed lines, agent files, linked-issue fix (2026-12-29)
+                 STD_DEFAULT_SHA=f6dee1d314d24c448c2077663242bd4d458b1d5d ;;   # pinned block theme starter: v1.0.0 + security check on changed lines, agent files, linked-issue and rename fixes (2026-12-30)
   *)             STD_DEFAULT_REPO=wpgenius/wordpress-plugin-boilerplate
-                 STD_DEFAULT_SHA=09f0585433995b8bdaf13e95962e2c104a775a0c ;;   # pinned standard: boilerplate v2.0.14 + linked-issue fix (2026-12-29)
+                 STD_DEFAULT_SHA=6a394b571a33a9bb02c00948953520944e102cd5 ;;   # pinned standard: boilerplate v2.0.14 + linked-issue and rename fixes (2026-12-30)
 esac
 STD_REPO="${REPO_STANDARD_SOURCE:-$STD_DEFAULT_REPO}"
 STD_SHA="${REPO_STANDARD_SHA:-$STD_DEFAULT_SHA}"
