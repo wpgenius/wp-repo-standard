@@ -313,6 +313,12 @@ This is the first stage with transcripts.
 - **Decision and why:** I replaced the last two commits on `main` and moved the v1.4.2 tag to them. This is an exception to the rule against force-pushing. The files are identical, and no repo used that version yet.
 - **What changed:** `adopt` asks again after the merge, naming the tag. The required check in this repo now fails a pull request that credits an AI tool ([S#149](https://github.com/wpgenius/wp-repo-standard/issues/149)).
 
+### Stage 25. Props Bot (30 December 2026)
+
+- **Problem:** outside contributors were credited by hand, and it was easy to miss someone who reviewed or reported the issue.
+- **Decision and why:** I had raised WordPress's [Props Bot](https://github.com/WordPress/props-bot-action) on 29 December, and it was put off because there were few contributors and its only release is from February 2024. I decided to add it after all, in this repo only. It is pinned to a reviewed commit, because that release doesn't leave out AI tools.
+- **What changed:** a workflow comments on each pull request with the people to credit. The lines are still pasted by hand ([S#151](https://github.com/wpgenius/wp-repo-standard/issues/151)).
+
 ## 3. Every feature
 
 ### Boilerplate: the plugin code
