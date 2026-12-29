@@ -26,7 +26,7 @@ Don't add an `AGENTS.md` or `CLAUDE.md` to the plugin folder: the plugin directo
 
 ## Changing it
 
-Every change starts with an issue. Open a PR that closes it (`Closes #N`); CI and the linked-issue check must pass, then squash-merge.
+Every change starts with an issue. Open a PR that closes it (`Closes #N`); CI and the linked-issue check must pass, then squash-merge. Props Bot comments with the people to credit: paste the `Co-authored-by` lines that fit into the PR description before merging, never one for an AI tool.
 
 Merges that change anything in `wp-repo-standard/` are released automatically: the version in `wp-repo-standard/.claude-plugin/plugin.json` is bumped (patch, or minor/major with a `release:minor`/`release:major` label), `CHANGELOG.md` gets an entry, and a GitHub release is published. Other changes make no release. The plugin directory picks up new commits and reviews each new version before it goes live.
 

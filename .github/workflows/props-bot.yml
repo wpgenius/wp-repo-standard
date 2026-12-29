@@ -1,0 +1,38 @@
+name: Props Bot
+
+# Comments on each pull request with the people to credit: authors, reviewers,
+# commenters and reporters of the linked issues. Bots and AI tools are left
+# out. Paste the "Co-authored-by" lines that fit into the description before
+# the squash-merge; nothing is added by itself.
+#
+# pull_request_target lets it comment on pull requests from forks. That is safe
+# only while this workflow never checks out or runs code from the pull request.
+
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize, ready_for_review]
+  issue_comment:
+    types: [created]
+
+permissions: {}
+
+jobs:
+  props-bot:
+    name: List the contributors
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pull-requests: write # to post the comment
+    concurrency:
+      group: props-bot-${{ github.event.pull_request.number || github.event.issue.number }}
+      cancel-in-progress: true
+    if: >-
+      (github.event_name == 'pull_request_target' && !github.event.pull_request.draft
+      && github.event.pull_request.user.login != 'dependabot[bot]')
+      || (github.event_name == 'issue_comment' && github.event.issue.pull_request
+      && github.event.issue.state == 'open' && !github.event.issue.draft
+      && github.event.comment.user.type != 'Bot')
+    steps:
+      # The last release (v1.0.0, February 2024) doesn't leave out AI tools, so
+      # this is a reviewed commit from trunk.
+      - uses: WordPress/props-bot-action@08533cbdc485c4b16b9403a8b7d2f7b8b8726521 # trunk, 2026-12-14

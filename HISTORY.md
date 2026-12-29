@@ -31,7 +31,7 @@ A history from the first commit (13 December 2022) to 29 December 2026.
 | Commits on `main` | 77 | 85 |
 | Issues | 124, all closed | 86, of which 3 open |
 | Pull requests | 44, all merged | 47: 43 merged, 1 closed unmerged, 3 open |
-| Releases | 21 (v1.0.0 to v2.0.14) | 44 (v1.0.0 to v1.4.2) |
+| Releases | 21 (v1.0.0 to v2.0.14) | 45 (v1.0.0 to v1.4.3) |
 
 ## 1. The short version
 
@@ -313,6 +313,12 @@ This is the first stage with transcripts.
 - **Decision and why:** I replaced the last two commits on `main` and moved the v1.4.2 tag to them. This is an exception to the rule against force-pushing. The files are identical, and no repo used that version yet.
 - **What changed:** `adopt` asks again after the merge, naming the tag. The required check in this repo now fails a pull request that credits an AI tool ([S#149](https://github.com/wpgenius/wp-repo-standard/issues/149)).
 
+### Stage 25. Props Bot (30 December 2026)
+
+- **Problem:** outside contributors were credited by hand, and it was easy to miss someone who reviewed or reported the issue.
+- **Decision and why:** I had raised WordPress's [Props Bot](https://github.com/WordPress/props-bot-action) on 29 December, and it was put off because there were few contributors and its only release is from February 2024. I decided to add it after all, in this repo only. It is pinned to a reviewed commit, because that release doesn't leave out AI tools.
+- **What changed:** a workflow comments on each pull request with the people to credit. The lines are still pasted by hand ([S#151](https://github.com/wpgenius/wp-repo-standard/issues/151)).
+
 ## 3. Every feature
 
 ### Boilerplate: the plugin code
@@ -496,7 +502,7 @@ Dates are in India time.
 | 26 Dec 2026 | v1.1.33, v1.1.34 |
 | 28 Dec 2026 | v1.1.35 |
 | 29 Dec 2026 | v1.2.0, v1.3.0 |
-| 30 Dec 2026 | v1.4.0, v1.4.1, v1.4.2 |
+| 30 Dec 2026 | v1.4.0, v1.4.1, v1.4.2, v1.4.3 |
 
 ## Appendix B. Every pull request
 
@@ -608,3 +614,4 @@ Dates are in India time.
 | [S#145](https://github.com/wpgenius/wp-repo-standard/issues/145) | 30 Dec 2026 | Makarand | Update notices and badge for repos on the standard; fix the plugin directory refusal |
 | [S#147](https://github.com/wpgenius/wp-repo-standard/issues/147) | 30 Dec 2026 | Makarand | Small fixes for adopt, new and submit, and better support for block themes |
 | [S#150](https://github.com/wpgenius/wp-repo-standard/issues/150) | 30 Dec 2026 | Makarand | Ask before the first WordPress.org deploy, and block credits to AI tools |
+| [S#152](https://github.com/wpgenius/wp-repo-standard/issues/152) | 30 Dec 2026 | Makarand | List everyone to credit on each pull request with Props Bot |
