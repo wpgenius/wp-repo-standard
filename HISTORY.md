@@ -280,7 +280,7 @@ This is the first stage with transcripts.
   - Users are asked first, because a public repo's name can appear in the public list. A README badge is a separate, optional idea ([S#138](https://github.com/wpgenius/wp-repo-standard/issues/138)).
 - **What changed:** the action in `linked-issue/`. A draft pull request in another public repo of mine used it: the check failed without a linked issue and passed with one. `new` and `adopt` don't use it yet.
 - **What went wrong:**
-  - The existing check accepted `Closes #<number>` for an issue that doesn't exist, because the error text of the failed lookup counted as an issue. Fixed in the action and in all three starters ([B#170](https://github.com/wpgenius/wordpress-plugin-boilerplate/issues/170) and the same change in both theme starters).
+  - Turning the check into an action showed that it accepted issue numbers that don't exist (stage 20).
   - The plugin directory's first review of v1.3.0 stopped with "Review didn't finish". The version passed on a second try, with no change to the plugin.
 
 ## 3. Every feature
@@ -570,3 +570,4 @@ Dates are in India time.
 | [S#131](https://github.com/wpgenius/wp-repo-standard/issues/131) | 29 Dec 2026 | Makarand | Security review command, and security checks in adopt, new and submit |
 | [S#132](https://github.com/wpgenius/wp-repo-standard/issues/132) | 29 Dec 2026 | Makarand | Requirements and agent files in every repo; commands usable from other coding agents |
 | [S#135](https://github.com/wpgenius/wp-repo-standard/issues/135) | 29 Dec 2026 | Makarand, Lokesh | HISTORY.md: close Lokesh's pull request and add the missed credit |
+| [S#140](https://github.com/wpgenius/wp-repo-standard/issues/140) | 30 Dec 2026 | Makarand | HISTORY.md: add the linked-issue check fix, and update the file with every merge |
