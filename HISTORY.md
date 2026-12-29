@@ -298,7 +298,7 @@ This is the first stage with transcripts.
   - `.github/standard-version` also records which starter the commit came from. Older themes recorded a boilerplate commit, so the list of changes couldn't be made.
   - `adopt` doesn't add the monthly skills workflow. It needs a GitHub permission that many repos keep off, and each `adopt` run refreshes the skills anyway.
   - For a theme under review, `adopt` says whether the zip changes and offers to skip the release, so the latest release stays the one under review.
-- **What changed:** plugin **v1.4.1**: fixes in `adopt`, `new`, `submit` and the rules. All three starters: a cleaner translation header after a rename, a script comment that a rename no longer changes, and a note about that GitHub permission.
+- **What changed:** plugin **v1.4.1**: fixes in `adopt`, `new`, `submit` and the rules. All three starters: a cleaner translation header after a rename, a script comment that a rename no longer changes, and a note about that GitHub permission ([B#174](https://github.com/wpgenius/wordpress-plugin-boilerplate/issues/174), [classic theme #30](https://github.com/wpgenius/wordpress-classic-theme-boilerplate/pull/30), [block theme #22](https://github.com/wpgenius/wordpress-block-theme-boilerplate/pull/22)).
 
 ## 3. Every feature
 
@@ -536,6 +536,7 @@ Dates are in India time.
 | [B#165](https://github.com/wpgenius/wordpress-plugin-boilerplate/issues/165) | 29 Dec 2026 | Makarand | Security check on changed lines; REQUIREMENTS.md, AGENTS.md and CLAUDE.md |
 | [B#168](https://github.com/wpgenius/wordpress-plugin-boilerplate/issues/168) | 29 Dec 2026 | Makarand | Security hardening: filter Load more items; password fields keep the saved value out of the page |
 | [B#170](https://github.com/wpgenius/wordpress-plugin-boilerplate/issues/170) | 29 Dec 2026 | Makarand | Linked issue check: fail when the referenced issue doesn't exist |
+| [B#174](https://github.com/wpgenius/wordpress-plugin-boilerplate/issues/174) | 30 Dec 2026 | Makarand | Starter sync fixes: neutral stamp-version.sh example, Actions PR note, renamed .pot header |
 
 **Plugin**
 
@@ -592,3 +593,4 @@ Dates are in India time.
 | [S#140](https://github.com/wpgenius/wp-repo-standard/issues/140) | 30 Dec 2026 | Makarand | HISTORY.md: add the linked-issue check fix, and update the file with every merge |
 | [S#142](https://github.com/wpgenius/wp-repo-standard/issues/142) | 30 Dec 2026 | Makarand | Offer the linked-issue check as a shared GitHub Action |
 | [S#145](https://github.com/wpgenius/wp-repo-standard/issues/145) | 30 Dec 2026 | Makarand | Update notices and badge for repos on the standard; fix the plugin directory refusal |
+| [S#147](https://github.com/wpgenius/wp-repo-standard/issues/147) | 30 Dec 2026 | Makarand | Small fixes for adopt, new and submit, and better support for block themes |
