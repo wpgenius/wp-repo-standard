@@ -8,7 +8,9 @@
 # Rules:
 # - Only strict vMAJOR.MINOR.PATCH tags count as previous releases.
 # - A release happens only when a file in the plugin folder (wp-repo-standard/,
-#   what the directory and Claude Code install) changed since the last release.
+#   what the directory and Claude Code install) or the shared action
+#   (linked-issue/, which other repos follow by release tag) changed since the
+#   last release.
 #   Root README, CI and other repo files make no release.
 # - Bump: patch, or minor/major when a released PR has the label
 #   release:minor / release:major (the highest wins).
@@ -24,8 +26,8 @@ set -euo pipefail
 CHANGELOG_FILE=${CHANGELOG_FILE:-changelog.txt}
 out() { echo "$1"; if [ -n "${GITHUB_OUTPUT:-}" ]; then echo "$1" >> "$GITHUB_OUTPUT"; fi; }
 
-# Files that are part of the installed plugin. Reads paths on stdin, prints the shipped ones.
-shipped_paths() { grep -E '^wp-repo-standard/' || true; }
+# Files that users get: the installed plugin and the shared action. Reads paths on stdin, prints the shipped ones.
+shipped_paths() { grep -E '^(wp-repo-standard|linked-issue)/' || true; }
 
 semver='^v[0-9]+\.[0-9]+\.[0-9]+$'
 last=$(git tag --list 'v*' --merged HEAD --sort=-v:refname | grep -E "$semver" | head -n 1 || true)

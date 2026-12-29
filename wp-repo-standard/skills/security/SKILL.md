@@ -6,7 +6,7 @@ argument-hint: "[changes | path to repo, default: the whole current repo]"
 
 # /wp-repo-standard:security
 
-First read `rules.md` in this plugin's folder, and follow it throughout. The plugin folder is `${CLAUDE_PLUGIN_ROOT}` in Claude Code; in another coding agent it's the folder that holds `rules.md` and `AGENTS.md`, two levels above this file.
+First read `rules.md` in this plugin's folder, and follow it throughout. The plugin folder is `${CLAUDE_PLUGIN_ROOT}` in Claude Code; in another coding agent it's the folder that holds `rules.md` and `other-agents.md`, two levels above this file.
 
 Work in the current folder, or in the repo given as `$ARGUMENTS`. It works on any WordPress plugin or theme the user owns or maintains, on the standard or not, private or public. This review only reads code: never attack, probe or send test requests to a live site.
 

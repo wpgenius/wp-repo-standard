@@ -271,17 +271,24 @@ This is the first stage with transcripts.
   - The co-author line for Lokesh in [S#132](https://github.com/wpgenius/wp-repo-standard/issues/132) didn't work: GitHub wrapped the long line in the squash commit, so it isn't recognised. The credit was added with the next change to this file.
 - **Not tested:** no command has been run in another coding agent yet. The README says so.
 
-### Stage 21. A link back to the standard (29 December 2026)
+### Stage 21. A link back to the standard (29–30 December 2026)
 
 - **Problem:** repos set up with `new` or `adopt` keep no link to this one, so nobody there hears when the standard changes. I also wanted GitHub's "Used by" list to show who uses it.
 - **Decisions and why:**
   - The dependency must do real work, not only raise a count. The linked-issue check becomes a shared action in this repo, and Dependabot then announces new versions ([S#137](https://github.com/wpgenius/wp-repo-standard/issues/137)).
   - The copied files don't update by themselves. The repo's agent offers `adopt` again, and the changes arrive as a normal pull request. Nothing is merged automatically.
-  - Users are asked first, because a public repo's name can appear in the public list. A README badge is a separate, optional idea ([S#138](https://github.com/wpgenius/wp-repo-standard/issues/138)).
-- **What changed:** the action in `linked-issue/`. A draft pull request in another public repo of mine used it: the check failed without a linked issue and passed with one. `new` and `adopt` don't use it yet.
+  - Each repo pins the action from the release of the plugin version that set it up, because that is the version that was reviewed. If the release can't be found, the repo keeps the copied check.
+  - A change to the action alone now makes a release too, because Dependabot follows release tags.
+  - The answers are stored in `.github/standard-version`, so nobody is asked twice and a removed badge stays removed.
+  - Users are asked first, because a public repo's name can appear in the public list. A README badge is a second, separate choice ([S#138](https://github.com/wpgenius/wp-repo-standard/issues/138)).
+- **What changed:**
+  - The shared action in `linked-issue/` ([S#142](https://github.com/wpgenius/wp-repo-standard/issues/142)). A draft pull request in another public repo of mine used it: the check failed without a linked issue and passed with one.
+  - Plugin **v1.4.0**: `new` and `adopt` offer the update notices and the badge; the pins move to the starters with the linked-issue fix; the plugin's `AGENTS.md` is now `other-agents.md`.
 - **What went wrong:**
+  - The first wording of the update notice in `AGENTS.md` didn't work: in a test, an agent given another task never mentioned the waiting update. It is now a check to run in every session. In five test sessions it spoke up in the three with an update and stayed quiet in the two without.
   - Turning the check into an action showed that it accepted issue numbers that don't exist (stage 20).
-  - The plugin directory's first review of v1.3.0 stopped with "Review didn't finish". The version passed on a second try, with no change to the plugin.
+  - The plugin directory refused v1.3.0 on all three pushes with only "Review didn't finish", so v1.2.0 stayed the published version. v1.3.0 had added an `AGENTS.md` to the plugin folder, a file name the directory lists as one it doesn't normally accept. It was renamed. Whether that was the cause is **unconfirmed**.
+  - An earlier version of this section said v1.3.0 had passed on a second try. That was wrong: the version that went live was v1.2.0.
 
 ## 3. Every feature
 
@@ -356,8 +363,9 @@ This is the first stage with transcripts.
 - Ignore files are merged with the repo's own rules, not replaced.
 - A preview of exactly what the zip will contain.
 - `REQUIREMENTS.md`, `AGENTS.md` and `CLAUDE.md` in every repo. Existing files are extended, never replaced.
-- An `AGENTS.md` in the plugin, so other coding agents can follow the commands.
-- README badges after `new` and `adopt`.
+- An `other-agents.md` in the plugin, so other coding agents can follow the commands.
+- README badges after `new` and `adopt`, with an optional "Built with WP Repo Standard" one.
+- Optional update notices: the linked-issue check as a shared action that Dependabot keeps current.
 - Problem reports shown first and sent only after a yes, with project details left out.
 - A README section on which outside services are contacted.
 
@@ -416,8 +424,7 @@ This is the first stage with transcripts.
 | [S#132](https://github.com/wpgenius/wp-repo-standard/issues/132) | Trying a command in another coding agent |
 | [S#98](https://github.com/wpgenius/wp-repo-standard/issues/98), [S#99](https://github.com/wpgenius/wp-repo-standard/issues/99) | The plugin deploys to WordPress.org only on an explicit request |
 | [S#101](https://github.com/wpgenius/wp-repo-standard/issues/101) | How to batch WordPress.org deploys |
-| [S#137](https://github.com/wpgenius/wp-repo-standard/issues/137) | `new` and `adopt` add the shared action; whether GitHub counts it under "Used by"; how Dependabot hears of a change to the action alone |
-| [S#138](https://github.com/wpgenius/wp-repo-standard/issues/138) | Optional "Built with WP Repo Standard" badge |
+| [S#137](https://github.com/wpgenius/wp-repo-standard/issues/137) | Whether GitHub counts repos that use the shared action under "Used by", and whether Dependabot announces the next release |
 
 ## 7. What I couldn't confirm
 
@@ -427,6 +434,7 @@ This is the first stage with transcripts.
 - **Original commits of 14 November.** `main` was rewritten that night, so the first versions of those commits are no longer in its history.
 - **When the plugin became public.** I asked for v1.1.11 to be published on 26 November and noted that it was public on 26 December. The day in between isn't recorded.
 - **When the organisation was verified.** I had applied by 25 November, and the badge was visible on 26 December.
+- **Why the directory's review of v1.3.0 didn't finish.** Its page gives no reason.
 - **Why the scanner still warns about `audit.md`.** The directory hasn't explained it.
 - **Whether every feature has run for real.** The records I read don't show a real run of newest-only deploys, images-only deploys or `new` for a theme from start to finish.
 - **Use by others.** I found no install or usage figures for either project.

@@ -6,7 +6,7 @@ argument-hint: "[plugin or theme name]"
 
 # /wp-repo-standard:new
 
-Read `rules.md` in this plugin's folder first and follow it throughout. The plugin folder is `${CLAUDE_PLUGIN_ROOT}` in Claude Code; in another coding agent it's the folder that holds `rules.md` and `AGENTS.md`, two levels above this file.
+Read `rules.md` in this plugin's folder first and follow it throughout. The plugin folder is `${CLAUDE_PLUGIN_ROOT}` in Claude Code; in another coding agent it's the folder that holds `rules.md` and `other-agents.md`, two levels above this file.
 
 ## 0. Plugin, classic theme or block theme?
 Ask this first, unless `$ARGUMENTS` or the conversation already says:
@@ -32,6 +32,7 @@ Read `$STD/README.md`, section "Start a new plugin" (a theme starter: "Start a n
 - **Folder:** where to create it. Default: next to the current folder.
 - **Deploy target:** none (recommended), ftps, ssh or wporg.
 - **Linked-issue rule:** on (recommended: every PR closes an issue and the changelog lists them) or off (no issue needed; the changelog uses PR titles).
+- **Link to WP Repo Standard** (one multi-select, both optional): *update notices* (recommended) and *a "Built with" badge*, worded as in "Link to WP Repo Standard" in the rules.
 - **Requirements**, for `REQUIREMENTS.md`. Ask these in their own second call or message, so the setup answers above don't get lost:
   - what problem does it solve, and who uses it (visitors, editors, administrators, developers)?
   - which features must the first version have?
@@ -56,7 +57,7 @@ Before creating anything, confirm the plan in one message:
    ```
    It renames every file and string, fills in the plugin header, resets the version to 1.0.0, and empties the changelog. If the README describes a different rename step, follow the README.
    Use `--minimal` instead of `--full` if chosen, and leave out `--contributors` if the user has no WordPress.org username.
-3. **Record the standard** (after the rename, which would rewrite names in it): `git -C "$STD" log -1 --format='%H%n# wp-repo-standard pinned standard, %cs' > .github/standard-version`. Later runs of `/wp-repo-standard:adopt` use it to see what changed upstream.
+3. **Record the standard** (after the rename, which would rewrite names in it): if the user chose update notices, first switch to the shared check ("Link to WP Repo Standard" in the rules). Then write `.github/standard-version` with "Record the standard" in the rules. Later runs of `/wp-repo-standard:adopt` use it to see what changed upstream.
 4. **Hand edits.** Anything the script reports as left over, `readme.txt` (description, FAQ, and Contributors if it's still the placeholder: for a private plugin, delete the line). Regenerate the `.pot` file (`composer install && composer make-pot`): after `--minimal` it still has the removed examples' text. If Composer can't run here, give the user that command, and say so in the report.
 5. **Version check.** Confirm the header `Version:`, the `*_VERSION` constant and `Stable tag:` all say `1.0.0`, and that `readme.txt` "Tested up to" is the latest WordPress (Plugin Check in CI fails otherwise).
 6. **Write a README.** Replace `README.md` with a short one for this plugin: name, the badges from "README badges" in the rules, description, a "Development" pointer and "How changes ship". Keep the boilerplate's developer notes where they still apply.
@@ -64,7 +65,7 @@ Before creating anything, confirm the plan in one message:
    - **Private repo:** leave the Playground link out (Playground can't download a private release). The blueprint file can stay; it isn't shipped.
    - Remove the boilerplate's `.wordpress-org/screenshot-*` files, or replace them with this plugin's. Without screenshots, remove the `== Screenshots ==` section from `readme.txt` too.
    - **WordPress skills:** keep `.claude/skills/wp-plugin-development`. Keep `.claude/skills/wp-plugin-directory-guidelines` for a public plugin or a `wporg` deploy target. Otherwise remove it everywhere: the folder (Claude Code asks before deleting under `.claude/`; if that's refused, give the user the command), its name in `SKILLS` in `.github/workflows/agent-skills-sync.yml` (or the monthly sync brings it back), its row in `.claude/skills/README.md` and its line in `AGENTS.md`.
-   - **Requirements and agent files:** as "Requirements and agent files" in the rules. Fill `REQUIREMENTS.md` with the answers from step 2, with no prompt in brackets left. Read `AGENTS.md` once after the rename, and remove anything this plugin doesn't have. Both exist after `bin/rename.sh`; if the pinned starter doesn't have them, write them.
+   - **Requirements and agent files:** as "Requirements and agent files" in the rules. Fill `REQUIREMENTS.md` with the answers from step 2, with no prompt in brackets left. Read `AGENTS.md` once after the rename, and remove anything this plugin doesn't have. Both exist after `bin/rename.sh`; if the pinned starter doesn't have them, write them. With the shared check, `AGENTS.md` also gets its "Repo standard" section.
 7. **Check:**
    - No leftover boilerplate names (anything unintended is a miss):
      ```bash

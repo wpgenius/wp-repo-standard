@@ -6,7 +6,7 @@ argument-hint: "[path to repo, default: current folder]"
 
 # /wp-repo-standard:submit
 
-First read `rules.md` in this plugin's folder, and follow it throughout. The plugin folder is `${CLAUDE_PLUGIN_ROOT}` in Claude Code; in another coding agent it's the folder that holds `rules.md` and `AGENTS.md`, two levels above this file.
+First read `rules.md` in this plugin's folder, and follow it throughout. The plugin folder is `${CLAUDE_PLUGIN_ROOT}` in Claude Code; in another coding agent it's the folder that holds `rules.md` and `other-agents.md`, two levels above this file.
 
 Work in the repo given as `$ARGUMENTS`, or in the current folder if none is given. This is for plugins and themes going to WordPress.org. **A theme** (`style.css` has `Theme Name:`): read `skills/submit/theme.md` in the plugin folder and follow it instead of steps 2, 3, 5 and 6 below. The rest of this file still applies, with Trac ticket comments in place of review emails and the Theme Review handbook in place of the plugin skills. The repo should already be on the standard; if it isn't (no `release.yml`), run `/wp-repo-standard:adopt` first, because the zip you upload comes from the release workflow.
 

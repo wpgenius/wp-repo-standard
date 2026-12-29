@@ -6,7 +6,7 @@ argument-hint: "[path to repo, default: current folder]"
 
 # /wp-repo-standard:adopt
 
-First read `rules.md` in this plugin's folder, and follow it throughout. The plugin folder is `${CLAUDE_PLUGIN_ROOT}` in Claude Code; in another coding agent it's the folder that holds `rules.md` and `AGENTS.md`, two levels above this file.
+First read `rules.md` in this plugin's folder, and follow it throughout. The plugin folder is `${CLAUDE_PLUGIN_ROOT}` in Claude Code; in another coding agent it's the folder that holds `rules.md` and `other-agents.md`, two levels above this file.
 
 The goal is to add the standard files and settings automatically. Code changes are only **proposed**. Work in the repo given as `$ARGUMENTS`, or in the current folder if none is given.
 
@@ -32,6 +32,7 @@ Ask everything in one round, with the recommended answer first. A question tool 
   - *off*: PRs need no issue; the check always passes and the changelog uses PR titles.
 
   If the audit found `REQUIRE_LINKED_ISSUE` already set, don't ask: keep that value and tell the user, unless they ask to change it.
+- **Link to WP Repo Standard** (one multi-select, both optional): *update notices* (recommended) and *a "Built with" badge*, worded as in "Link to WP Repo Standard" in the rules. Skip a part that `.github/standard-version` already answers.
 - **Deploy target:**
   - *none for now* (recommended);
   - *ftps*;
@@ -60,7 +61,7 @@ Create one issue per change you'll actually make, each with one type label (thes
 - **Standard ignore files:** `.gitignore`, and `.distignore` deciding what ships.
 - **Automatic releases:** `release.yml` and `.github/scripts/`, including the `readme.txt` Stable tag and changelog.
 - **Deploy workflow:** off by default, naming the chosen target.
-- **Linked issue check on PRs:** the workflow, with the chosen on/off setting.
+- **Linked issue check on PRs:** the workflow, with the chosen on/off setting, and the shared check if chosen.
 - **Dependabot for GitHub Actions.**
 - **GitHub setup script:** `bin/setup-github.sh`.
 - **WordPress skills for coding agents:** for a plugin, the standard's (audit section 5). For a theme, the matching theme starter's `.claude/skills/` (`wp-block-themes` and `wp-patterns` for a block theme, `wp-patterns` for a classic one); audit section 5 lists them, since `$STD` is the theme starter.
@@ -79,6 +80,7 @@ Create a branch from an up-to-date default branch, e.g. `git switch -c repo-stan
   - `.github/scripts/*`;
   - `bin/setup-github.sh` (keep it executable);
   - for a plugin, the WordPress skills from `$STD/.claude/skills/` as whole folders: `wp-plugin-development` always, and `wp-plugin-directory-guidelines` for a public plugin or a WordPress.org deploy. Copy `$STD/.claude/skills/LICENSE` and `README.md` with them (the skills' upstream licence and source). They replace any older copy of the same folder; other skills in `.claude/skills/` stay. Claude Code asks before writing under `.claude/`; if that's refused, give the user the `cp -R` command to run. A theme gets its starter's skill folders the same way ("Themes" below). `.distignore` already keeps `/.claude` out of the zip.
+- **Shared check** (if the user chose update notices): "Link to WP Repo Standard" in the rules, after copying `linked-issue.yml`, with its section in `AGENTS.md`.
 - **Requirements and agent files:** follow "Requirements and agent files" in the rules.
   - `AGENTS.md` and `CLAUDE.md`: write or extend them from what the audit found.
   - `REQUIREMENTS.md`: draft it from the code: the header and `readme.txt` (purpose, versions), post types, blocks, shortcodes, settings pages and REST routes (features), `wp_remote_*` calls and bundled libraries (outside services), options, tables, meta and scheduled events with what uninstall removes (data stored). Mark every line you inferred and couldn't confirm with "(to confirm)".
@@ -87,10 +89,7 @@ Create a branch from an up-to-date default branch, e.g. `git switch -c repo-stan
 - **Merge** each of `.gitignore` and `.distignore`:
   as "Merge an ignore file" in the rules describes, including reading the "Project-specific" block afterwards.
 - **Merge `.github/dependabot.yml`:** take the standard's file, then add back the repo's own `updates` entries, groups and ignore rules that the standard doesn't have (for example a group for a bundled library, with the exclude-pattern it needs on the catch-all group). Say in the PR what was kept.
-- **Record the standard:** write the pinned commit to `.github/standard-version`, so a later run can see what changed upstream since (audit section 5):
-  ```bash
-  git -C "$STD" log -1 --format='%H%n# wp-repo-standard pinned standard, %cs' > .github/standard-version
-  ```
+- **Record the standard:** "Record the standard" in the rules, so a later run can see what changed upstream since (audit section 5) and doesn't ask the same questions again.
 - **`readme.txt`:**
   - A plugin needs a `Stable tag:` equal to the header version, plus an `== Changelog ==` section.
   - A theme needs `== Changelog ==` only.
@@ -185,7 +184,9 @@ If the user chose the security review in step 2, do it now (or when they said): 
 Run this again to update. Update the plugin first: its version decides which standard is pinned.
 - **WordPress.org auto-deploy:** if the audit's variables show `DEPLOY_ENABLED=true` and `DEPLOY_METHOD=wporg` without `WPORG_AUTO_DEPLOY`, and the repo's `release.yml` doesn't mention `WPORG_AUTO_DEPLOY`, every release deploys to WordPress.org today; with the standard's `release.yml` it would stop, and each release would wait for a manual Deploy run. Ask: *keep deploying every release* (`gh variable set WPORG_AUTO_DEPLOY --body true`, with the user's yes, before the merge) or *deploy by hand from now on*. Say the choice in the PR's "What happens on merge".
 - **New labels:** the standard's labels change over time (type labels, `changelog:skip`, `release:skip`). Run `bin/setup-github.sh` again in an update run (step 7, with the user's yes): it creates the missing ones and keeps the rest.
-- **With `.github/standard-version`:** the audit's "Recorded standard" check lists every file the standard changed since, tooling files included. Replace the copied files, carry the change into fitted files, merge the merged ones again, and update `.github/standard-version` in the same PR.
+- **With `.github/standard-version`:** the audit's "Recorded standard" check lists every file the standard changed since, tooling files included. Replace the copied files, carry the change into fitted files, merge the merged ones again, and update `.github/standard-version` in the same PR. If nothing changed but the plugin version, update only that file: the update notice stops there.
+- **With the shared check:** never put the copied script back. Take the standard's `linked-issue.yml`, then switch it again as the rules say, so its version matches the plugin you're running.
+- **Without recorded answers** about the shared check and the badge (adopted before plugin 1.4.0): ask them once, as in step 2, and record them. Without a yes the copied check stays.
 - **Without it** (adopted before plugin 1.1.17): use section 6's comparison with the names swapped to find real standard changes, then write the record in the same PR.
 
 Update through issues and one PR, as on the first run.

@@ -24,6 +24,8 @@ Each asks before anything outward-facing: creating a repo, changing GitHub setti
 - **Linked issue check**: a PR must close an issue. You can switch it off per repo (`REQUIRE_LINKED_ISSUE=false`); the changelog then uses PR titles.
 - **Requirements and agent files:** `REQUIREMENTS.md` (what the project must do), `AGENTS.md` (how to work in the repo, for any coding agent) and a `CLAUDE.md` that points to it. Adopt drafts them from your code and asks only what it can't tell; existing files are extended, never replaced. They don't ship.
 - **Dependabot** for GitHub Actions.
+- **Optional: update notices.** The linked-issue check runs as a shared action from this repo, so Dependabot opens a PR when the standard has a new version, and your coding agent offers to run adopt again. Nothing updates by itself. A public repo that uses it can appear in this repo's public "Used by" list, so adopt and new ask first.
+- **Optional: a "Built with WP Repo Standard" badge** in the README.
 - **GitHub settings** (`bin/setup-github.sh`): squash-only merges, release labels, a release deploy key and a "Protect main" ruleset (on a private repo it needs a paid GitHub plan, see [Requirements](#requirements)).
 - Optional: CI with security checks on the lines each PR changes, PHPCS, PHPStan, unit tests and Plugin Check, community files, a WordPress Playground demo.
 
@@ -40,7 +42,7 @@ Updates: `/plugin marketplace update wpgenius`, or turn on auto-update for the m
 
 ### Other coding agents
 
-The commands are plain Markdown, so other coding agents (for example Codex, Cursor, Gemini CLI or GitHub Copilot) can run them too: clone a release of this repo outside your project and ask the agent to follow [`AGENTS.md`](AGENTS.md), for example "Follow `<path>/wp-repo-standard/AGENTS.md` and run adopt in this repo". `rules.md` says how the Claude Code-specific parts map to other agents. In the repos it sets up, the WordPress skills stay in `.claude/skills/`, and `AGENTS.md` points other agents to them. Only Claude Code is tested so far; if you run a command in another agent, [tell us](https://github.com/wpgenius/wp-repo-standard/issues/new) how it went.
+The commands are plain Markdown, so other coding agents (for example Codex, Cursor, Gemini CLI or GitHub Copilot) can run them too: clone a release of this repo outside your project and ask the agent to follow [`other-agents.md`](other-agents.md), for example "Follow `<path>/wp-repo-standard/other-agents.md` and run adopt in this repo". `rules.md` says how the Claude Code-specific parts map to other agents. In the repos it sets up, the WordPress skills stay in `.claude/skills/`, and `AGENTS.md` points other agents to them. Only Claude Code is tested so far; if you run a command in another agent, [tell us](https://github.com/wpgenius/wp-repo-standard/issues/new) how it went.
 
 ## Requirements
 
@@ -55,7 +57,7 @@ The plugin has no server of its own and collects or stores no personal data. Not
 
 | Service | What for | What is sent |
 |---|---|---|
-| **GitHub** (`github.com`, through `git` and the GitHub CLI) | Download the public starter (plugin boilerplate, classic or block theme); read the repo's settings; create the repo, issues, PRs, labels, the ruleset and the release deploy key; push the branch | Your repo's code and the issue and PR text, to your own GitHub repo, signed in as you. Every outward step is confirmed with you first. The security review also looks up copied-in libraries in GitHub's public advisories: only the library's name and version. |
+| **GitHub** (`github.com`, through `git` and the GitHub CLI) | Download the public starter (plugin boilerplate, classic or block theme); look up this plugin's release tag for the optional shared check; read the repo's settings; create the repo, issues, PRs, labels, the ruleset and the release deploy key; push the branch | Your repo's code and the issue and PR text, to your own GitHub repo, signed in as you. Every outward step is confirmed with you first. The security review also looks up copied-in libraries in GitHub's public advisories: only the library's name and version. |
 | **WordPress.org** (`api.wordpress.org`, `wordpress.org`) | Look up the latest WordPress version, to check "Tested up to"; the name check (whether a plugin or theme slug is taken, and similar names in the directory); whether the plugin is listed, for the README badges | The plugin or theme name and slug for those lookups; nothing else about you or your repo (plain public requests) |
 | **Packagist and npm** | Only if you add the optional tooling group: `composer install` and `npm install` download the dev tools. The security review asks both for known problems (`composer audit`, `npm audit`) | The package names and versions in `composer.json` and `package.json` and their lock files |
 

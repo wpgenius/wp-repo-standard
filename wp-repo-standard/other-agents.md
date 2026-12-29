@@ -24,6 +24,6 @@ In Claude Code, install the plugin (see `README.md`). In any other agent, keep a
 git clone --depth 1 --branch vX.Y.Z https://github.com/wpgenius/wp-repo-standard.git
 ```
 
-Use a release tag (the latest is on the repo's Releases page), the same versions Claude Code users get, rather than `main`. Then ask the agent, for example: "Follow `<path>/wp-repo-standard/AGENTS.md` and run adopt in this repo."
+Use a release tag (the latest is on the repo's Releases page), the same versions Claude Code users get, rather than `main`. Then ask the agent, for example: "Follow `<path>/wp-repo-standard/other-agents.md` and run adopt in this repo."
 
 Agents that load skill folders (a `SKILL.md` with `name` and `description`) can also be pointed at `skills/` directly; each skill still needs `rules.md` from this folder.
