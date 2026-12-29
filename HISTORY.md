@@ -614,3 +614,4 @@ Dates are in India time.
 | [S#145](https://github.com/wpgenius/wp-repo-standard/issues/145) | 30 Dec 2026 | Makarand | Update notices and badge for repos on the standard; fix the plugin directory refusal |
 | [S#147](https://github.com/wpgenius/wp-repo-standard/issues/147) | 30 Dec 2026 | Makarand | Small fixes for adopt, new and submit, and better support for block themes |
 | [S#150](https://github.com/wpgenius/wp-repo-standard/issues/150) | 30 Dec 2026 | Makarand | Ask before the first WordPress.org deploy, and block credits to AI tools |
+| [S#152](https://github.com/wpgenius/wp-repo-standard/issues/152) | 30 Dec 2026 | Makarand | List everyone to credit on each pull request with Props Bot |
