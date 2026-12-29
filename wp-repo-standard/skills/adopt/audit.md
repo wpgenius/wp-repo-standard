@@ -71,7 +71,7 @@ done
 ```
 The workflows, scripts and setup script are copied as-is; `dependabot.yml` and the two ignore files are merged. `differs` on an already-adopted repo means the standard has moved on, or (for merged files) that the repo has its own additions: check which.
 
-WordPress skills for Claude (copied as whole folders):
+WordPress skills for coding agents (copied as whole folders):
 ```bash
 for d in $(cd "$STD" && find .claude/skills -mindepth 1 -maxdepth 1 -type d | sort); do
   if [ ! -d "$d" ]; then echo "missing          $d"
@@ -80,9 +80,19 @@ done
 ```
 `wp-plugin-development` goes in every plugin repo. `wp-plugin-directory-guidelines` goes in public plugins and plugins deployed to WordPress.org. A theme gets its starter's skills instead (`wp-block-themes` and `wp-patterns` for a block theme, `wp-patterns` for a classic one), which this loop lists when `$STD` is the theme starter.
 
+Requirements and agent files:
+```bash
+for f in REQUIREMENTS.md AGENTS.md CLAUDE.md; do
+  if [ -L "$f" ]; then echo "symlink  $f -> $(readlink "$f")"; elif [ -f "$f" ]; then echo "present  $f ($(wc -l < "$f" | tr -d ' ') lines)"; else echo "missing  $f"; fi
+done
+[ -f CLAUDE.md ] && [ ! -L CLAUDE.md ] && { grep -q '^@\(\./\)\{0,1\}AGENTS\.md' CLAUDE.md && echo "CLAUDE.md imports AGENTS.md" || echo "CLAUDE.md does not import AGENTS.md"; }
+[ -f AGENTS.md ] && { grep -q '\.claude/skills/' AGENTS.md && echo "AGENTS.md points to the skills" || echo "AGENTS.md does not point to the skills"; }
+```
+These belong to the project: never compare them with the standard's or replace them, also when the recorded-standard list above names them. A present file is only extended ("Requirements and agent files" in the rules): read it for missing headings or sections, and a symlinked `CLAUDE.md` is fine as it is. All complete means no issue and no change. Read what's there now, so nothing gets repeated.
+
 ## 6. Optional groups
 ```bash
-for f in .github/workflows/ci.yml composer.json phpcs.xml.dist phpstan.neon.dist tests/phpstan/bootstrap.php phpunit.xml.dist \
+for f in .github/workflows/ci.yml composer.json phpcs.xml.dist phpcs-security.xml.dist phpstan.neon.dist tests/phpstan/bootstrap.php phpunit.xml.dist \
   $(cd "$STD" && ls bin/presubmit/*.sh bin/presubmit/*.php 2>/dev/null | grep -vE '/(plugin)\.php$') bin/asset-guard.js \
   package.json .nvmrc .editorconfig .env.example docker-compose.yml \
   CONTRIBUTING.md SECURITY.md .github/pull_request_template.md .github/ISSUE_TEMPLATE/bug_report.yml \
@@ -117,7 +127,7 @@ grep -rlIE --include='*.php' --exclude-dir={vendor,node_modules,.git,.claude} 'E
 grep -s '"node"' package.json; node -v 2>/dev/null
 ```
 Report each:
-- **Blocks:** `block.json` under `blocks/` with no `build/` and no `build` script means **plain blocks** whose runtime files live in `blocks/`. The standard `.distignore` excludes `/blocks` (it expects compiled output in `build/`), so this plugin would ship without its blocks unless that rule is commented out (step 4).
+- **Blocks:** `block.json` under `blocks/` with no `build/` and no `build` script means **plain blocks** whose runtime files live in `blocks/`. The standard `.distignore` ships `blocks/`, but the repo's own may still have a `/blocks` line (older standards did): `grep -nE '^/?blocks/?$' .distignore`. With it, this plugin ships without its blocks (step 4).
 - **Build step:** none means the tooling's block-build CI job and the `build`/`start` npm scripts don't apply.
 - **Unit tests:** no `tests/Unit` and no `phpunit.xml.dist` means the tooling's `composer test` step, the PHPUnit dev dependencies and the test bootstrap don't apply.
 - **Integration tests:** none means the tooling's integration job and the `env`/`test:integration` scripts and `@wordpress/env` don't apply.

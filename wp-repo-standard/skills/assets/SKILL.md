@@ -6,7 +6,7 @@ argument-hint: "[icon | banner | screenshots, default: all; path to repo]"
 
 # /wp-repo-standard:assets
 
-First read `${CLAUDE_PLUGIN_ROOT}/rules.md`, and follow it throughout.
+First read `rules.md` in this plugin's folder, and follow it throughout. The plugin folder is `${CLAUDE_PLUGIN_ROOT}` in Claude Code; in another coding agent it's the folder that holds `rules.md` and `AGENTS.md`, two levels above this file.
 
 Work in the repo given as `$ARGUMENTS`, or in the current folder. Make what the arguments name (`icon`, `banner`, `screenshots`), or all three. Everything you draw is a **draft**: show it to the user and change it until they approve; never ship images they haven't seen.
 

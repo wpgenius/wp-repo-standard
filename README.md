@@ -1,6 +1,6 @@
 # wp-repo-standard
 
-Source of the **WP Repo Standard** Claude Code plugin: `/wp-repo-standard:new` starts a new WordPress plugin, classic theme or block theme from the matching starter ([plugin](https://github.com/wpgenius/wordpress-plugin-boilerplate), [classic theme](https://github.com/wpgenius/wordpress-classic-theme-boilerplate), [block theme](https://github.com/wpgenius/wordpress-block-theme-boilerplate)), `/wp-repo-standard:adopt` brings an existing plugin or theme repo up to the standard, `/wp-repo-standard:submit` gets a plugin or theme through WordPress.org review, and `/wp-repo-standard:assets` makes the directory images (a plugin's icon, banner and screenshots, a theme's `screenshot.png`).
+Source of the **WP Repo Standard** Claude Code plugin: `/wp-repo-standard:new` starts a new WordPress plugin, classic theme or block theme from the matching starter ([plugin](https://github.com/wpgenius/wordpress-plugin-boilerplate), [classic theme](https://github.com/wpgenius/wordpress-classic-theme-boilerplate), [block theme](https://github.com/wpgenius/wordpress-block-theme-boilerplate)), `/wp-repo-standard:adopt` brings an existing plugin or theme repo up to the standard, `/wp-repo-standard:submit` gets a plugin or theme through WordPress.org review, `/wp-repo-standard:security` reviews one for security holes, and `/wp-repo-standard:assets` makes the directory images (a plugin's icon, banner and screenshots, a theme's `screenshot.png`).
 
 **What the plugin does, how to install it and what it needs: [wp-repo-standard/README.md](wp-repo-standard/README.md).**
 
@@ -15,7 +15,7 @@ Listed in the [Claude plugin directory](https://claude.ai/customize/plugins/id/7
 
 | Path | What |
 |---|---|
-| `wp-repo-standard/` | The plugin: `.claude-plugin/plugin.json`, `skills/`, `rules.md`, its README and LICENSE. Its icon (`.claude-plugin/icon.png`) is a copy of the root one; CI checks they match. This folder is what the Claude plugin directory reviews and what Claude Code installs. |
+| `wp-repo-standard/` | The plugin: `.claude-plugin/plugin.json`, `skills/`, `rules.md`, `AGENTS.md` (how other coding agents run the commands), its README and LICENSE. Its icon (`.claude-plugin/icon.png`) is a copy of the root one; CI checks they match. This folder is what the Claude plugin directory reviews and what Claude Code installs. |
 | `.claude-plugin/marketplace.json` | Lets people install straight from this repo (`source: ./wp-repo-standard`). |
 | `.github/` | CI, the release workflow and its scripts. Not part of the plugin. |
 | `CHANGELOG.md` | Written by the release workflow. |
