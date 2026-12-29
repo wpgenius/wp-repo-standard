@@ -29,11 +29,11 @@ Set `STD_KIND` first when a command says so: `classic-theme` or `block-theme` fo
 ```bash
 case "${STD_KIND:-plugin}" in
   classic-theme) STD_DEFAULT_REPO=wpgenius/wordpress-classic-theme-boilerplate
-                 STD_DEFAULT_SHA=9485430cd2b8b402954f3012edd0fa2258f92b6d ;;   # pinned classic theme starter: v1.1.1, includes/ structure, deploy opt-in sync, rename lockfile fix, no /blocks in .distignore, current .pot (2026-12-26)
+                 STD_DEFAULT_SHA=f9fd4d6deca60156400ca4c2702a9f3c18ae56c9 ;;   # pinned classic theme starter: v1.1.1 + security check on changed lines, REQUIREMENTS.md, AGENTS.md, CLAUDE.md (2026-12-29)
   block-theme)   STD_DEFAULT_REPO=wpgenius/wordpress-block-theme-boilerplate
-                 STD_DEFAULT_SHA=06563d47ccb2e4faa85681e32e3e91c6da400198 ;;   # pinned block theme starter: deploy opt-in sync from boilerplate c705110, rename lockfile fix, no /blocks in .distignore (2026-12-26)
+                 STD_DEFAULT_SHA=1c3fcfdca99a1b98c00173e76fed001bf1c34d17 ;;   # pinned block theme starter: v1.0.0 + security check on changed lines, REQUIREMENTS.md, AGENTS.md, CLAUDE.md (2026-12-29)
   *)             STD_DEFAULT_REPO=wpgenius/wordpress-plugin-boilerplate
-                 STD_DEFAULT_SHA=eda5ad96f17a41feec7c0b52180da385652381d1 ;;   # pinned standard: boilerplate v2.0.13 + WPORG_AUTO_DEPLOY, wporg commit messages, name-check descriptive search (2026-12-26)
+                 STD_DEFAULT_SHA=c5b7cbe6de132d3a0ccba58a535419b02c223e4b ;;   # pinned standard: boilerplate v2.0.14, security check on changed lines, REQUIREMENTS.md, AGENTS.md, CLAUDE.md (2026-12-29)
 esac
 STD_REPO="${REPO_STANDARD_SOURCE:-$STD_DEFAULT_REPO}"
 STD_SHA="${REPO_STANDARD_SHA:-$STD_DEFAULT_SHA}"
