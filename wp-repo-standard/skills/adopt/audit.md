@@ -71,7 +71,7 @@ done
 ```
 The workflows, scripts and setup script are copied as-is; `dependabot.yml` and the two ignore files are merged. `differs` on an already-adopted repo means the standard has moved on, or (for merged files) that the repo has its own additions: check which.
 
-WordPress skills for Claude (copied as whole folders):
+WordPress skills for coding agents (copied as whole folders):
 ```bash
 for d in $(cd "$STD" && find .claude/skills -mindepth 1 -maxdepth 1 -type d | sort); do
   if [ ! -d "$d" ]; then echo "missing          $d"
@@ -79,6 +79,16 @@ for d in $(cd "$STD" && find .claude/skills -mindepth 1 -maxdepth 1 -type d | so
 done
 ```
 `wp-plugin-development` goes in every plugin repo. `wp-plugin-directory-guidelines` goes in public plugins and plugins deployed to WordPress.org. A theme gets its starter's skills instead (`wp-block-themes` and `wp-patterns` for a block theme, `wp-patterns` for a classic one), which this loop lists when `$STD` is the theme starter.
+
+Requirements and agent files:
+```bash
+for f in REQUIREMENTS.md AGENTS.md CLAUDE.md; do
+  if [ -L "$f" ]; then echo "symlink  $f -> $(readlink "$f")"; elif [ -f "$f" ]; then echo "present  $f ($(wc -l < "$f" | tr -d ' ') lines)"; else echo "missing  $f"; fi
+done
+[ -f CLAUDE.md ] && [ ! -L CLAUDE.md ] && { grep -q '^@\(\./\)\{0,1\}AGENTS\.md' CLAUDE.md && echo "CLAUDE.md imports AGENTS.md" || echo "CLAUDE.md does not import AGENTS.md"; }
+[ -f AGENTS.md ] && { grep -q '\.claude/skills/' AGENTS.md && echo "AGENTS.md points to the skills" || echo "AGENTS.md does not point to the skills"; }
+```
+These belong to the project: never compare them with the standard's or replace them, also when the recorded-standard list above names them. A present file is only extended ("Requirements and agent files" in the rules): read it for missing headings or sections, and a symlinked `CLAUDE.md` is fine as it is. All complete means no issue and no change. Read what's there now, so nothing gets repeated.
 
 ## 6. Optional groups
 ```bash

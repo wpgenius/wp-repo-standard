@@ -6,13 +6,13 @@ argument-hint: "[path to repo, default: current folder]"
 
 # /wp-repo-standard:adopt
 
-First read `${CLAUDE_PLUGIN_ROOT}/rules.md`, and follow it throughout.
+First read `rules.md` in this plugin's folder, and follow it throughout. The plugin folder is `${CLAUDE_PLUGIN_ROOT}` in Claude Code; in another coding agent it's the folder that holds `rules.md` and `AGENTS.md`, two levels above this file.
 
 The goal is to add the standard files and settings automatically. Code changes are only **proposed**. Work in the repo given as `$ARGUMENTS`, or in the current folder if none is given.
 
 ## 1. Audit
 1. Download the standard ("Download the standard" in the rules).
-2. Work through `${CLAUDE_PLUGIN_ROOT}/skills/adopt/audit.md`, every section, and give the user the report. For a theme, its section 1 switches `$STD` to the matching theme starter; also follow "Themes" at the end of this file.
+2. Work through `skills/adopt/audit.md` in the plugin folder, every section, and give the user the report. For a theme, its section 1 switches `$STD` to the matching theme starter; also follow "Themes" at the end of this file.
 
 For a plugin not yet on WordPress.org that the user plans to submit (no `"slug"` from the plugin_information check in "README badges" in the rules), add "Name check" from the rules to the report, report-only, run with the standard's copy on the plugin's name (`"$STD/bin/presubmit/name-check.sh" "<Plugin Name>"`), since the repo may not have the script yet. Skip it for a listed plugin (`slug_status=listed`): its slug can't change.
 
@@ -26,7 +26,7 @@ Stop and explain if any of these is true:
 If only this session can't reach GitHub as an admin (no `gh`, not signed in, a cloud session) but the user is an admin, don't stop: follow "Where it runs" in the rules.
 
 ## 2. One round of questions
-Ask everything in one round, with the recommended answer first. A question tool may take only a few questions per call (AskUserQuestion: 4): group them, for example the optional groups (tooling, community files, Playground) as one multi-select, or use two calls back to back. Skip questions that don't apply.
+Ask everything in one round, with the recommended answer first. A question tool may take only a few questions per call (Claude Code's AskUserQuestion: 4): group them, for example the optional groups (tooling, community files, Playground) as one multi-select, or use two calls back to back. Without a question tool, ask in one numbered message with the options under each question. Skip questions that don't apply.
 - **Linked-issue rule:** must every PR close an issue?
   - *on* (recommended, the standard): the changelog lists the closed issues;
   - *off*: PRs need no issue; the check always passes and the changelog uses PR titles.
@@ -63,7 +63,8 @@ Create one issue per change you'll actually make, each with one type label (thes
 - **Linked issue check on PRs:** the workflow, with the chosen on/off setting.
 - **Dependabot for GitHub Actions.**
 - **GitHub setup script:** `bin/setup-github.sh`.
-- **WordPress skills for Claude:** for a plugin, the standard's (audit section 5). For a theme, the matching theme starter's `.claude/skills/` (`wp-block-themes` and `wp-patterns` for a block theme, `wp-patterns` for a classic one); audit section 5 lists them, since `$STD` is the theme starter.
+- **WordPress skills for coding agents:** for a plugin, the standard's (audit section 5). For a theme, the matching theme starter's `.claude/skills/` (`wp-block-themes` and `wp-patterns` for a block theme, `wp-patterns` for a classic one); audit section 5 lists them, since `$STD` is the theme starter.
+- **Requirements and agent files:** `REQUIREMENTS.md`, `AGENTS.md` and `CLAUDE.md`, whichever the audit (section 5) says are missing or lack a part. Not asked in step 2: they're part of the standard and don't ship. Label `maintenance` plus `changelog:skip`. A repo already on the standard gets this issue too when only the pointer to the skills is missing.
 - **Tooling group:** if chosen (name PHPStan and Plugin Check in it, and any job kept report-only).
 - **Community files:** if chosen.
 - **Playground demo:** if chosen.
@@ -77,7 +78,12 @@ Create a branch from an up-to-date default branch, e.g. `git switch -c repo-stan
   - `.github/workflows/release.yml`, `deploy.yml` and `linked-issue.yml`;
   - `.github/scripts/*`;
   - `bin/setup-github.sh` (keep it executable);
-  - for a plugin, the WordPress skills from `$STD/.claude/skills/` as whole folders: `wp-plugin-development` always, and `wp-plugin-directory-guidelines` for a public plugin or a WordPress.org deploy. Copy `$STD/.claude/skills/LICENSE` and `README.md` with them (the skills' upstream licence and source). They replace any older copy of the same folder; other skills in `.claude/skills/` stay. A theme gets its starter's skill folders the same way ("Themes" below). `.distignore` already keeps `/.claude` out of the zip.
+  - for a plugin, the WordPress skills from `$STD/.claude/skills/` as whole folders: `wp-plugin-development` always, and `wp-plugin-directory-guidelines` for a public plugin or a WordPress.org deploy. Copy `$STD/.claude/skills/LICENSE` and `README.md` with them (the skills' upstream licence and source). They replace any older copy of the same folder; other skills in `.claude/skills/` stay. Claude Code asks before writing under `.claude/`; if that's refused, give the user the `cp -R` command to run. A theme gets its starter's skill folders the same way ("Themes" below). `.distignore` already keeps `/.claude` out of the zip.
+- **Requirements and agent files:** follow "Requirements and agent files" in the rules.
+  - `AGENTS.md` and `CLAUDE.md`: write or extend them from what the audit found.
+  - `REQUIREMENTS.md`: draft it from the code: the header and `readme.txt` (purpose, versions), post types, blocks, shortcodes, settings pages and REST routes (features), `wp_remote_*` calls and bundled libraries (outside services), options, tables, meta and scheduled events with what uninstall removes (data stored). Mark every line you inferred and couldn't confirm with "(to confirm)".
+  - Then show the draft and ask only about the "(to confirm)" lines and what code can't tell (who it's for, what's out of scope), in one round, each question with your best guess as the first answer (except out of scope: ask that one openly). Correct the file and remove the marks the answers settle.
+  - **Never wait on it.** If the user doesn't know or wants to move on, leave the marks and go on; say in the PR which lines are still to confirm. On a later run, offer the marks that are left once, as one optional question.
 - **Merge** each of `.gitignore` and `.distignore`:
   as "Merge an ignore file" in the rules describes, including reading the "Project-specific" block afterwards.
 - **Merge `.github/dependabot.yml`:** take the standard's file, then add back the repo's own `updates` entries, groups and ignore rules that the standard doesn't have (for example a group for a bundled library, with the exclude-pattern it needs on the catch-all group). Say in the PR what was kept.
@@ -137,7 +143,7 @@ Create a branch from an up-to-date default branch, e.g. `git switch -c repo-stan
   Fix `.distignore` until the list is right.
 - **Ignored runtime files:** run the audit's section 8 check again, now with the merged `.gitignore`. Nothing under a runtime folder may be ignored; fix the rule and commit the missing files (they may be missing from `main` today).
 - **PHP syntax:** run `find . -name '*.php' -not -path './vendor/*' -not -path './node_modules/*' -exec php -l {} \;`.
-- **PHPCS really scans** (tooling group): `vendor/bin/phpcs --report=summary` must list the plugin's files. A clean run that checked 0 files means an exclude pattern matched the whole checkout; for example, an absolute `/.claude/*` pattern hides everything when the repo sits in a Claude worktree under `.claude/worktrees/`. Fix the pattern (the standard anchors its folder excludes to the repo root with `type="relative"`, such as `^\.claude/*`; keep that when fitting `phpcs.xml.dist`), or run PHPCS from a checkout outside `.claude/`, before trusting the result. The list must not include `release/` either, where the pre-submission checks write a packaged copy.
+- **PHPCS really scans** (tooling group): `vendor/bin/phpcs --report=summary` must list the plugin's files. A clean run that checked 0 files means an exclude pattern matched the whole checkout; for example, an absolute `/.claude/*` pattern hides everything when the repo sits in an agent's worktree inside a dot-folder, such as Claude Code's `.claude/worktrees/`. Fix the pattern (the standard anchors its folder excludes to the repo root with `type="relative"`, such as `^\.claude/*`; keep that when fitting `phpcs.xml.dist`), or run PHPCS from a checkout outside `.claude/`, before trusting the result. The list must not include `release/` either, where the pre-submission checks write a packaged copy.
 
 ## 6. Code restructuring: propose only
 Compare the code with the boilerplate's current structure (its README's "What's in the box" and its `src/` folders). Write a short proposal: what you'd move or rename, why, and the risk.
@@ -188,10 +194,11 @@ Update through issues and one PR, as on the first run.
 The same steps, with `$STD` the matching theme starter (audit section 1) and these differences. Where they don't say, follow the starter's README as it is now.
 - **Deploy target:** none, ftps or ssh. Never `wporg`: a WordPress.org theme is updated by uploading its release zip (`/wp-repo-standard:submit`).
 - **`style.css`:** `Version:` must be `X.Y.Z` (the release writes it there), and `Tested up to`, `Requires at least` and `Requires PHP` stay in the header. `readme.txt` needs `== Changelog ==` only.
-- **Skills:** the starter's `.claude/skills/` folders (`wp-block-themes` and `wp-patterns`, or `wp-patterns`), copied whole; no plugin skills.
+- **Skills:** the starter's `.claude/skills/` folders (`wp-block-themes` and `wp-patterns`, or `wp-patterns`), copied whole; no plugin skills. `AGENTS.md` lists these.
+- **`REQUIREMENTS.md`:** draft it from templates, patterns, style variations, Customizer settings, menus and widget areas instead of post types and settings pages.
 - **Tooling group:** the starter's files. In `ci.yml` remove the `rename` job and its name from `needs:`; keep "Theme Check", "Pre-submission checks" and, for a block theme, "theme.json schema". Fit `phpcs.xml.dist` (`text_domain` = the theme's slug, `prefixes` = its real prefix, `minimum_wp_version`, `testVersion`). Drop the JS/CSS lint job and `package.json` when the theme has no JS or CSS to lint. Plugin-only parts (`plugin.php`, `bin/asset-guard.js`, PHPStan's plugin bootstrap, the block build, unit and integration tests) don't apply.
 - **Pre-submission checks:** copy the starter's `bin/presubmit/` as it is; the scripts are generic for every theme of that kind. Copy `accepted-warnings.txt` once and never overwrite it. Run `bin/presubmit/run.sh` with its Theme Check argument (`check` in the block starter, `themecheck` in the classic one) and give the user the counts, so blocking or report-only is an informed choice. A repo that already has the other kind's scripts (a classic theme with block-theme scripts, or plugin scripts) gets the right ones, through its own issue.
-- **Theme name and slug:** report-only, check the name with "Name and slug" in `${CLAUDE_PLUGIN_ROOT}/skills/submit/theme.md` for a theme headed to WordPress.org that isn't listed yet (`https://wordpress.org/themes/<slug>/` is a 404). `name-check.sh` covers plugins only.
+- **Theme name and slug:** report-only, check the name with "Name and slug" in the plugin folder's `skills/submit/theme.md` for a theme headed to WordPress.org that isn't listed yet (`https://wordpress.org/themes/<slug>/` is a 404). `name-check.sh` covers plugins only.
 - **Screenshot:** report whether `screenshot.png` is 1200 × 900; a starter's placeholder screenshot left in place is a finding.
 - **Code restructuring (step 6):** compare with the starter's "Theme structure", as step 6 says.
 

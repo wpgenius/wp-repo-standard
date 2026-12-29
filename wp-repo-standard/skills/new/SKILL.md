@@ -6,7 +6,7 @@ argument-hint: "[plugin or theme name]"
 
 # /wp-repo-standard:new
 
-Read `${CLAUDE_PLUGIN_ROOT}/rules.md` first and follow it throughout.
+Read `rules.md` in this plugin's folder first and follow it throughout. The plugin folder is `${CLAUDE_PLUGIN_ROOT}` in Claude Code; in another coding agent it's the folder that holds `rules.md` and `AGENTS.md`, two levels above this file.
 
 ## 0. Plugin, classic theme or block theme?
 Ask this first, unless `$ARGUMENTS` or the conversation already says:
@@ -32,6 +32,14 @@ Read `$STD/README.md`, section "Start a new plugin" (a theme starter: "Start a n
 - **Folder:** where to create it. Default: next to the current folder.
 - **Deploy target:** none (recommended), ftps, ssh or wporg.
 - **Linked-issue rule:** on (recommended: every PR closes an issue and the changelog lists them) or off (no issue needed; the changelog uses PR titles).
+- **Requirements**, for `REQUIREMENTS.md`. Ask these in their own second call or message, so the setup answers above don't get lost:
+  - what problem does it solve, and who uses it (visitors, editors, administrators, developers)?
+  - which features must the first version have?
+  - what should it deliberately not do?
+  - does it call an outside service or need another plugin?
+  - what does it store, and what should uninstall delete?
+
+  Don't ask again what the conversation already answered. "Don't know yet" is fine: write "To decide" under that heading and go on.
 
 If the plugin will go to WordPress.org (a `wporg` deploy target, or the user says so), run "Name check" in the rules on the name now, before anything is renamed, and report its verdict with the questions' answers. This is the cheapest point to change it.
 
@@ -56,6 +64,7 @@ Before creating anything, confirm the plan in one message:
    - **Private repo:** leave the Playground link out (Playground can't download a private release). The blueprint file can stay; it isn't shipped.
    - Remove the boilerplate's `.wordpress-org/screenshot-*` files, or replace them with this plugin's.
    - **WordPress skills:** keep `.claude/skills/wp-plugin-development`. Keep `.claude/skills/wp-plugin-directory-guidelines` for a public plugin or a `wporg` deploy target, and remove it otherwise.
+   - **Requirements and agent files:** as "Requirements and agent files" in the rules. Fill `REQUIREMENTS.md` with the answers from step 2, with no prompt in brackets left. Read `AGENTS.md` once after the rename: remove the skills you removed and, with `--minimal`, anything that's gone. Both exist after `bin/rename.sh`; if the pinned starter doesn't have them, write them.
 7. **Check:**
    - No leftover boilerplate names (anything unintended is a miss):
      ```bash
@@ -97,11 +106,12 @@ Then remind the user that every further change goes issue → branch → PR, and
 ## Themes
 The same steps, with these differences. Where they don't say, follow the theme starter's README ("Start a new theme"), as it is now.
 - **Questions (step 2):** the theme name and a one-line description; what `$STD/bin/rename.sh --help` lists (prefix, author, author URI, theme URI, WordPress.org contributors, GitHub repo); the GitHub owner and visibility; the folder, named after the theme's slug (WordPress.org and Theme Check expect the folder, slug and text domain to match); the deploy target: none (recommended), ftps or ssh. Never `wporg`: WordPress.org themes are updated by uploading the release zip (see `/wp-repo-standard:submit`). There are no examples to choose.
-- **Name check:** if the theme will go to WordPress.org, check the name with "Name and slug" in `${CLAUDE_PLUGIN_ROOT}/skills/submit/theme.md` (no "WordPress", "Theme" or "Twenty"; a free slug) before renaming. `name-check.sh` covers plugins only.
+- **Name check:** if the theme will go to WordPress.org, check the name with "Name and slug" in the plugin folder's `skills/submit/theme.md` (no "WordPress", "Theme" or "Twenty"; a free slug) before renaming. `name-check.sh` covers plugins only.
 - **Rename (step 3.2):** `bin/rename.sh "Acme Studio" --description "…" --author "…" --author-uri "…" --theme-uri "…" --contributors wporg-user --github OWNER/SLUG --yes`. The theme URI must differ from the author URI. The classic starter's script also renames the class files in `includes/` and gives the classes the prefix with capitals (`Acme_Journal_Setup` for `acme_journal`); the block starter's renames the slug inside block markup, pattern slugs and `theme.json`. Use the script; never rename by hand.
 - **Hand edits (step 3.4):** `style.css` (description, tags that fit the theme) and `readme.txt` (description, FAQ, Copyright and Resources); a new `screenshot.png` (1200 × 900), from your own artwork with `bin/screenshot.sh` or a capture of the theme; `composer make-pot`.
 - **Version check (step 3.5):** the `style.css` `Version:` is `1.0.0`, and "Tested up to" in `style.css` and `readme.txt` is the latest WordPress.
-- **README (step 3.6):** keep the starter's "Theme structure" and "Local development" notes where they apply. Keep the starter's `.claude/skills/` (`wp-block-themes` and `wp-patterns` for a block theme, `wp-patterns` for a classic one).
+- **README (step 3.6):** keep the starter's "Theme structure" and "Local development" notes where they apply. Keep the starter's `.claude/skills/` (`wp-block-themes` and `wp-patterns` for a block theme, `wp-patterns` for a classic one); `AGENTS.md` lists them.
+- **Requirements (step 2):** ask what kind of site it's for, which templates, patterns and style variations the first version needs, and what belongs in a plugin instead.
 - **Check (step 3.7):** grep for the starter's names (`wordpress-block-theme-boilerplate` or `wordpress-classic-theme-boilerplate`, and their display names) instead of the plugin ones. Run the theme's own Theme Check with `bin/presubmit/run.sh` (the argument for Theme Check only is in its header comment: `check` in the block starter, `themecheck` in the classic one) and say what it needs first.
 - **Commit message (step 4.3):** "Start <Name> from wordpress-block-theme-boilerplate" (or `-classic-`). `bin/setup-github.sh OWNER/SLUG --linked-issue on|off` works the same.
 - **Report (step 5):** the first push publishes v1.0.0 with the theme zip; the version comes from `style.css`.

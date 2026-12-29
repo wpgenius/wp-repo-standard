@@ -15,7 +15,7 @@ Listed in the [Claude plugin directory](https://claude.ai/customize/plugins/id/7
 
 | Path | What |
 |---|---|
-| `wp-repo-standard/` | The plugin: `.claude-plugin/plugin.json`, `skills/`, `rules.md`, its README and LICENSE. Its icon (`.claude-plugin/icon.png`) is a copy of the root one; CI checks they match. This folder is what the Claude plugin directory reviews and what Claude Code installs. |
+| `wp-repo-standard/` | The plugin: `.claude-plugin/plugin.json`, `skills/`, `rules.md`, `AGENTS.md` (how other coding agents run the commands), its README and LICENSE. Its icon (`.claude-plugin/icon.png`) is a copy of the root one; CI checks they match. This folder is what the Claude plugin directory reviews and what Claude Code installs. |
 | `.claude-plugin/marketplace.json` | Lets people install straight from this repo (`source: ./wp-repo-standard`). |
 | `.github/` | CI, the release workflow and its scripts. Not part of the plugin. |
 | `CHANGELOG.md` | Written by the release workflow. |

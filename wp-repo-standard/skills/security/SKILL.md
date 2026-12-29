@@ -6,7 +6,7 @@ argument-hint: "[changes | path to repo, default: the whole current repo]"
 
 # /wp-repo-standard:security
 
-First read `${CLAUDE_PLUGIN_ROOT}/rules.md`, and follow it throughout.
+First read `rules.md` in this plugin's folder, and follow it throughout. The plugin folder is `${CLAUDE_PLUGIN_ROOT}` in Claude Code; in another coding agent it's the folder that holds `rules.md` and `AGENTS.md`, two levels above this file.
 
 Work in the current folder, or in the repo given as `$ARGUMENTS`. It works on any WordPress plugin or theme the user owns or maintains, on the standard or not, private or public. This review only reads code: never attack, probe or send test requests to a live site.
 
@@ -19,7 +19,7 @@ Work in the current folder, or in the repo given as `$ARGUMENTS`. It works on an
 Say which one you're doing, how many PHP and JS files that is, and start. Do the review yourself, in this conversation. Only when there are more than about 60 PHP files, offer the choice: go on here folder by folder, or use a subagent, if this tool has them. Say that a subagent keeps the long read out of the conversation but makes its own requests, so it usually uses more of the user's allowance. Never start one without their yes.
 
 ## 2. Review
-Work through `${CLAUDE_PLUGIN_ROOT}/skills/security/checklist.md`, every section. If the repo has `.claude/skills/wp-plugin-development/references/security.md`, read it too.
+Work through `skills/security/checklist.md` in the plugin folder, every section. If the repo has `.claude/skills/wp-plugin-development/references/security.md`, read it too.
 
 ## 3. Report
 Give the report here, in the conversation only:
