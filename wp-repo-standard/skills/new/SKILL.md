@@ -52,17 +52,17 @@ Before creating anything, confirm the plan in one message:
 1. **Get a fresh copy.** Copy the pinned standard into the new folder without its history, never a new clone: `rsync -a --exclude=.git "$STD/" "<folder>/" && git -C "<folder>" init --quiet -b main`.
 2. **Rename.** Run `bin/rename.sh` with the chosen values and `--yes`, for example:
    ```bash
-   bin/rename.sh "Acme Events" --vendor Acme --prefix acme_events --description "…" --author "…" --author-uri "…" --contributors wporg-user --github OWNER/SLUG --full --yes
+   bin/rename.sh "Acme Events" --vendor Acme --prefix acme_events --description "…" --author "…" --author-uri "…" --plugin-uri "…" --contributors wporg-user --github OWNER/SLUG --full --yes
    ```
    It renames every file and string, fills in the plugin header, resets the version to 1.0.0, and empties the changelog. If the README describes a different rename step, follow the README.
    Use `--minimal` instead of `--full` if chosen, and leave out `--contributors` if the user has no WordPress.org username.
 3. **Record the standard** (after the rename, which would rewrite names in it): `git -C "$STD" log -1 --format='%H%n# wp-repo-standard pinned standard, %cs' > .github/standard-version`. Later runs of `/wp-repo-standard:adopt` use it to see what changed upstream.
-4. **Hand edits.** Anything the script reports as left over, `readme.txt` (description, FAQ, and Contributors if it's still the placeholder), and regenerate the `.pot` file (`composer make-pot`) if Composer is set up.
+4. **Hand edits.** Anything the script reports as left over, `readme.txt` (description, FAQ, and Contributors if it's still the placeholder: for a private plugin, delete the line). Regenerate the `.pot` file (`composer install && composer make-pot`): after `--minimal` it still has the removed examples' text. If Composer can't run here, give the user that command, and say so in the report.
 5. **Version check.** Confirm the header `Version:`, the `*_VERSION` constant and `Stable tag:` all say `1.0.0`, and that `readme.txt` "Tested up to" is the latest WordPress (Plugin Check in CI fails otherwise).
 6. **Write a README.** Replace `README.md` with a short one for this plugin: name, the badges from "README badges" in the rules, description, a "Development" pointer and "How changes ship". Keep the boilerplate's developer notes where they still apply.
    - **Public repo:** keep a "Try it in your browser" link to `https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/OWNER/SLUG/main/.wordpress-org/blueprints/blueprint.json`. It works from the first release on.
    - **Private repo:** leave the Playground link out (Playground can't download a private release). The blueprint file can stay; it isn't shipped.
-   - Remove the boilerplate's `.wordpress-org/screenshot-*` files, or replace them with this plugin's.
+   - Remove the boilerplate's `.wordpress-org/screenshot-*` files, or replace them with this plugin's. Without screenshots, remove the `== Screenshots ==` section from `readme.txt` too.
    - **WordPress skills:** keep `.claude/skills/wp-plugin-development`. Keep `.claude/skills/wp-plugin-directory-guidelines` for a public plugin or a `wporg` deploy target. Otherwise remove it everywhere: the folder (Claude Code asks before deleting under `.claude/`; if that's refused, give the user the command), its name in `SKILLS` in `.github/workflows/agent-skills-sync.yml` (or the monthly sync brings it back), its row in `.claude/skills/README.md` and its line in `AGENTS.md`.
    - **Requirements and agent files:** as "Requirements and agent files" in the rules. Fill `REQUIREMENTS.md` with the answers from step 2, with no prompt in brackets left. Read `AGENTS.md` once after the rename, and remove anything this plugin doesn't have. Both exist after `bin/rename.sh`; if the pinned starter doesn't have them, write them.
 7. **Check:**

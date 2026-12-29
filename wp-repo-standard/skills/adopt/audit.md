@@ -127,7 +127,7 @@ grep -rlIE --include='*.php' --exclude-dir={vendor,node_modules,.git,.claude} 'E
 grep -s '"node"' package.json; node -v 2>/dev/null
 ```
 Report each:
-- **Blocks:** `block.json` under `blocks/` with no `build/` and no `build` script means **plain blocks** whose runtime files live in `blocks/`. The standard `.distignore` excludes `/blocks` (it expects compiled output in `build/`), so this plugin would ship without its blocks unless that rule is commented out (step 4).
+- **Blocks:** `block.json` under `blocks/` with no `build/` and no `build` script means **plain blocks** whose runtime files live in `blocks/`. The standard `.distignore` ships `blocks/`, but the repo's own may still have a `/blocks` line (older standards did): `grep -nE '^/?blocks/?$' .distignore`. With it, this plugin ships without its blocks (step 4).
 - **Build step:** none means the tooling's block-build CI job and the `build`/`start` npm scripts don't apply.
 - **Unit tests:** no `tests/Unit` and no `phpunit.xml.dist` means the tooling's `composer test` step, the PHPUnit dev dependencies and the test bootstrap don't apply.
 - **Integration tests:** none means the tooling's integration job and the `env`/`test:integration` scripts and `@wordpress/env` don't apply.

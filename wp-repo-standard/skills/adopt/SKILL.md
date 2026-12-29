@@ -99,7 +99,7 @@ Create a branch from an up-to-date default branch, e.g. `git switch -c repo-stan
   - Keep every existing changelog entry.
   - **Changelog style:** generated entries look like `= X.Y.Z - YYYY-MM-DD =` with lines such as `* Fix: …`, from issue titles and type labels. Compare with the existing entries: if they use other prefixes ("New:", "Fixed:") or another date format, tell the user how new entries will look next to them, and let them choose to keep the old entries as they are or reword them in this PR.
 - **Header `Version:`** must be `X.Y.Z`. Fix it if it isn't, and say so.
-- **Plain blocks** (the audit's "Code shape" found `block.json` in `blocks/` and no build): in the merged `.distignore`, comment out `/blocks` with a note (`# /blocks  - kept: this plugin's blocks are plain JS, no build step`). This is the one allowed edit to the standard part. Exclude only what really is source, if anything.
+- **Blocks ship:** after the merge, remove any `/blocks` or `blocks/` line from the "Project-specific" block of `.distignore`. Plain blocks (`block.json` in `blocks/`, no build) run from that folder, and for built blocks it's the readable source WordPress.org asks for.
 - **Tooling group** (if chosen):
   - Copy the files, including `phpstan.neon.dist` and `tests/phpstan/bootstrap.php`.
   - Adapt the names to this repo: composer `name`, the `.env.example` slug, the `paths` in `phpstan.neon.dist`, and the constants in `tests/phpstan/bootstrap.php` (the ones the main plugin file defines).

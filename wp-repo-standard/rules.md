@@ -60,7 +60,7 @@ extra=$( [ -f "$F" ] && grep -vE '^[[:space:]]*(#|$)' "$F" | sed 's/[[:space:]]*
 ```
 Then read the "Project-specific" block. Remove rules that duplicate or fight the standard (for example `!vendor/`), and keep the genuinely project-specific ones. Watch for unanchored rules that hide runtime files, such as `vendor/`, which also matches `assets/vendor/`; anchor them (`/vendor/`).
 
-The standard part stays unchanged, with one exception: a plugin whose blocks are plain JS with no build step comments out `/blocks` in `.distignore` (see adopt step 4). For `.distignore` this decides what ships, so always check the package preview afterwards.
+The standard part stays unchanged. For `.distignore` this decides what ships, so always check the package preview afterwards.
 
 ### Preview the package
 Lists exactly what the release zip will contain. Like CI, it starts from what git would commit (tracked files plus new files that aren't git-ignored), then applies `.distignore`:
