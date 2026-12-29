@@ -2,6 +2,10 @@
 
 Written by the release workflow: one entry per release, one line per issue it closed.
 
+## 1.4.2 (2026-12-29)
+
+* Deploy to WordPress.org only when the developer explicitly asks (#98)
+
 ## 1.4.1 (2026-12-29)
 
 * Small fixes for adopt and new found while testing v1.4.0 (#146)
