@@ -65,7 +65,7 @@ else
   else git -C "$STD" diff --name-status "$OLD" "$STD_SHA"; fi
 fi
 ```
-**Recorded against another starter** (a theme adopted before the theme starters existed): a list of changes between two different starters would mislead. Compare the files directly instead, with section 6's name swap. `$OLD` still helps the ignore-file merge tell the old standard's rules from the repo's own.
+**Recorded against another starter** (a theme adopted before the theme starters existed): a list of changes between two different starters would mislead. Compare the files directly instead, with section 6's name swap. If they already match, only the record is wrong: write it again in this run. `$OLD` still helps the ignore-file merge tell the old standard's rules from the repo's own.
 
 The list is every file the standard changed since this repo last took it, tooling files included. For each one the repo has: a file copied as-is is replaced; a fitted file (`ci.yml`, `composer.json`, `phpcs.xml.dist`, `phpstan.neon.dist`, `package.json`, community files and the like) gets that change carried over by hand, shown by `git -C "$STD" diff "$OLD" "$STD_SHA" -- <file>`; a merged file is merged again. With no record, use the comparison in section 6.
 
@@ -122,6 +122,7 @@ done
 git ls-files '*.json' | grep -E '(blueprint|playground)[^/]*\.json$' | sed 's/^/blueprint found  /'
 [ -f .github/workflows/agent-skills-sync.yml ] && echo "present  agent-skills-sync.yml: $(grep -m1 'SKILLS:' .github/workflows/agent-skills-sync.yml)"
 ```
+- **README links to files that aren't there** (`LICENSE`, a blueprint path in a Playground link) are a finding: point them to the right file, or remove them.
 - **A blueprint somewhere else** than `.wordpress-org/blueprints/` is this repo's demo: keep it where it is and don't add a second one.
 - **`agent-skills-sync.yml`** is reported only when the repo has it. Then compare it with the standard's: take changes, but keep the `SKILLS` list equal to the skills in this repo's `.claude/skills/`. It needs "Allow GitHub Actions to create and approve pull requests" (Settings → Actions → General); tell the user.
 - **Tooling the standard doesn't have** (for example PHPStan or a CSS lint in a block theme) is the repo's own: keep it and its CI jobs.

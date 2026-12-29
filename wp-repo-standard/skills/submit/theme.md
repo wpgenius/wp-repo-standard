@@ -20,7 +20,7 @@ Tell the user this before the first upload, because it differs from plugins:
 ## Name and slug
 Theme names follow their own rules, and the plugin name script (`name-check.sh`) doesn't cover them. Check by hand:
 - The name doesn't contain "WordPress", "Theme" or "Twenty", and isn't a trademark or close to an existing theme's name. The starters' own names ("WordPress Block Theme Boilerplate") fail this, so a theme made from one must have been renamed.
-- The slug is free: `https://wordpress.org/themes/<slug>/` is a 404, and `curl -s "https://api.wordpress.org/themes/info/1.2/?action=theme_information&request[slug]=<slug>"` returns `{"error":"Theme not found"}`. For similar names, `?action=query_themes&request[search]=<name>` lists matching themes (read `info.results` and the slugs).
+- The slug is free: `https://wordpress.org/themes/<slug>/` is a 404, and `curl -s "https://api.wordpress.org/themes/info/1.2/?action=theme_information&request%5Bslug%5D=<slug>"` returns `{"error":"Theme not found"}`. For similar names, `?action=query_themes&request%5Bsearch%5D=<name>` lists matching themes (read `info.results` and the slugs).
 - The slug, the theme's folder in the zip, and `Text Domain:` are the same.
 Then use the judgment, verdict and alternatives steps of "Name check" in the rules. Say plainly that a free slug can still be taken before approval and that reviewers can still object on trademark grounds, so submit soon after choosing. Settle the name before the audit.
 
