@@ -214,6 +214,7 @@ If `gh` is missing, not signed in, or not an admin (common in cloud sessions), d
 - **Secrets:** never ask the user to paste a secret value into the chat. Give them the exact `gh secret set NAME --repo OWNER/REPO` command to run themselves.
 - **Shell:** commands must work in zsh as well as bash. zsh doesn't split unquoted variables or `${var:+--flag "$var"}` into separate words, so write optional flags out explicitly (for example `gh issue create --label changelog:skip …`), and avoid globs that fail when nothing matches.
 - **Outward-facing steps:** creating a repo, applying GitHub settings, creating a deploy key, opening or merging a PR. Confirm each one first, unless the user already asked for it in this conversation.
+- **Deploys only on request:** never run Deploy with "deploy" ticked, or set `DEPLOY_ENABLED` or `WPORG_AUTO_DEPLOY` to `true`, unless the user explicitly asks for that deploy or setting in this conversation. A clear yes to a question that names it counts (the tag that would go out, or the variable and what it switches on), including an answer to one of a command's own questions. A yes to a plan, a merge or another step doesn't. A WordPress.org deploy reaches every site and can't be taken back: when one would help, say which tag would go out and ask. A dry run (Deploy with "deploy" unticked) uploads nothing and is fine.
 - **CI:** after opening a PR, check CI once and report the result. Don't poll in a loop, and merge only when the user asks.
 
 ## Report problems with this plugin
