@@ -1,0 +1,37 @@
+name: Linked issue
+description: Checks that a pull request closes at least one issue in its repo. Part of WP Repo Standard.
+
+# Used by repos set up with WP Repo Standard, from .github/workflows/linked-issue.yml:
+#
+#   permissions:
+#     pull-requests: read
+#     issues: read
+#   steps:
+#     - uses: wpgenius/wp-repo-standard/linked-issue@<full commit SHA> # vX.Y.Z
+#       with:
+#         required: ${{ vars.REQUIRE_LINKED_ISSUE }}
+#
+# Dependabot pull requests always pass. Needs a pull_request event.
+
+inputs:
+  required:
+    description: Set to "false" to turn the check off. Anything else, or empty, keeps it on.
+    required: false
+    default: ''
+  token:
+    description: Token that can read the repo's pull requests and issues.
+    required: false
+    default: ${{ github.token }}
+
+runs:
+  using: composite
+  steps:
+    - name: Check that the PR closes an issue
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.token }}
+        PR: ${{ github.event.pull_request.number }}
+        AUTHOR: ${{ github.event.pull_request.user.login }}
+        BODY: ${{ github.event.pull_request.body }}
+        REQUIRED: ${{ inputs.required }}
+      run: bash "$GITHUB_ACTION_PATH/check.sh"

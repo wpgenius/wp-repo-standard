@@ -17,10 +17,10 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Release scripts (syntax and ShellCheck)
+      - name: Scripts (syntax and ShellCheck)
         run: |
-          for f in .github/scripts/*.sh; do bash -n "$f"; done
-          shellcheck --severity=warning .github/scripts/*.sh
+          for f in .github/scripts/*.sh linked-issue/*.sh; do bash -n "$f"; done
+          shellcheck --severity=warning .github/scripts/*.sh linked-issue/*.sh
 
       - name: JSON
         run: for f in .claude-plugin/*.json wp-repo-standard/.claude-plugin/*.json; do jq empty "$f"; done
