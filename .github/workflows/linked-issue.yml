@@ -9,6 +9,10 @@ on:
   pull_request:
     types: [opened, edited, reopened, synchronize, ready_for_review]
 
+# It also fails a pull request that credits an AI tool: GitHub copies the
+# co-author lines of every commit into the squash commit, so one left in a
+# contributor's commit ends up on main.
+
 permissions:
   pull-requests: read
   issues: read
@@ -43,3 +47,33 @@ jobs:
           fi
           echo "Closes:"
           echo "$issues"
+
+      - name: No credits to AI tools
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          TITLE: ${{ github.event.pull_request.title }}
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          set -euo pipefail
+          # Tools are matched by their own addresses and names, so a person
+          # called Claude is fine.
+          tools='noreply@anthropic\.com|claude (code|opus|sonnet|haiku|fable)|codex@openai\.com|cursoragent@cursor\.com|copilot@users\.noreply\.github\.com|github copilot|copilot-swe-agent|gemini-code-assist|devin-ai-integration'
+          pattern="^[[:space:]]*co-authored-by:.*($tools)|^[^[:alnum:]]*generated (with|by) .*(claude|codex|cursor|copilot|gemini|devin)"
+          commits=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/commits" \
+            --jq '.[] | .sha[:7] as $s | "author: \(.commit.author.name) <\(.commit.author.email)>\n\(.commit.message)" | split("\n")[] | "\($s)\t\(.)"')
+          bad=$(
+            { printf '%s\n' "$commits"; printf '%s\n%s\n' "$TITLE" "$BODY" | sed "s/^/description$(printf '\t')/"; } \
+              | while IFS=$'\t' read -r where line; do
+                  if grep -qiE "$pattern|^author: .*<noreply@anthropic\.com>" <<< "$line"; then
+                    printf '%s: %s\n' "$where" "$line"
+                  fi
+                done
+          )
+          if [ -n "$bad" ]; then
+            echo "::error::This pull request credits an AI tool. Remove the lines below from the description, or from the commit messages on your own branch."
+            printf '%s\n' "$bad"
+            exit 1
+          fi
+          echo "No credits to AI tools."
