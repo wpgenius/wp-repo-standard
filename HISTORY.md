@@ -571,3 +571,4 @@ Dates are in India time.
 | [S#132](https://github.com/wpgenius/wp-repo-standard/issues/132) | 29 Dec 2026 | Makarand | Requirements and agent files in every repo; commands usable from other coding agents |
 | [S#135](https://github.com/wpgenius/wp-repo-standard/issues/135) | 29 Dec 2026 | Makarand, Lokesh | HISTORY.md: close Lokesh's pull request and add the missed credit |
 | [S#140](https://github.com/wpgenius/wp-repo-standard/issues/140) | 30 Dec 2026 | Makarand | HISTORY.md: add the linked-issue check fix, and update the file with every merge |
+| [S#142](https://github.com/wpgenius/wp-repo-standard/issues/142) | 30 Dec 2026 | Makarand | Offer the linked-issue check as a shared GitHub Action |
