@@ -266,7 +266,7 @@ This is the first stage with transcripts.
   - Plugin **v1.3.0**: requirements and agent files, and an `AGENTS.md` that lets other coding agents run the commands ([S#132](https://github.com/wpgenius/wp-repo-standard/issues/132)).
 - **What went wrong:**
   - The first version of the CI script passed while a new hole was in the change, in two cases, although its own tests and CI were green. The first fix then blocked very large clean changes. Both were found by testing it separately, before the merge.
-  - The co-author line for Lokesh in [S#132](https://github.com/wpgenius/wp-repo-standard/issues/132) didn't work: GitHub wrapped the long line in the squash commit, so it isn't recognised.
+  - The co-author line for Lokesh in [S#132](https://github.com/wpgenius/wp-repo-standard/issues/132) didn't work: GitHub wrapped the long line in the squash commit, so it isn't recognised. The credit was added with the next change to this file.
 - **Not tested:** no command has been run in another coding agent yet. The README says so.
 
 ## 3. Every feature
@@ -353,7 +353,7 @@ This is the first stage with transcripts.
 |---|---|
 | **Makarand Mane** (owner) | The idea, the decisions, and nearly all commits, issues and pull requests in both repos. |
 | **Satyam Vishwakarma** (`askhellosatya`) | Two merged boilerplate changes: [B#137](https://github.com/wpgenius/wordpress-plugin-boilerplate/issues/137) and [B#139](https://github.com/wpgenius/wordpress-plugin-boilerplate/issues/139). Issues [B#136](https://github.com/wpgenius/wordpress-plugin-boilerplate/issues/136) and [B#138](https://github.com/wpgenius/wordpress-plugin-boilerplate/issues/138), and [S#75](https://github.com/wpgenius/wp-repo-standard/issues/75), [S#82](https://github.com/wpgenius/wp-repo-standard/issues/82), [S#86](https://github.com/wpgenius/wp-repo-standard/issues/86), [S#87](https://github.com/wpgenius/wp-repo-standard/issues/87) and [S#98](https://github.com/wpgenius/wp-repo-standard/issues/98). Open pull request [S#99](https://github.com/wpgenius/wp-repo-standard/issues/99). |
-| **Lokesh Budhrani** (`ledgerbylokesh`) | Issues [S#94](https://github.com/wpgenius/wp-repo-standard/issues/94) and [S#96](https://github.com/wpgenius/wp-repo-standard/issues/96). [S#95](https://github.com/wpgenius/wp-repo-standard/issues/95) was closed and its fixes included in [S#121](https://github.com/wpgenius/wp-repo-standard/issues/121). The commands for other coding agents ([S#97](https://github.com/wpgenius/wp-repo-standard/issues/97), still open), which [S#132](https://github.com/wpgenius/wp-repo-standard/issues/132) is built on. |
+| **Lokesh Budhrani** (`ledgerbylokesh`) | Issues [S#94](https://github.com/wpgenius/wp-repo-standard/issues/94) and [S#96](https://github.com/wpgenius/wp-repo-standard/issues/96). [S#95](https://github.com/wpgenius/wp-repo-standard/issues/95) was closed and its fixes included in [S#121](https://github.com/wpgenius/wp-repo-standard/issues/121). The commands for other coding agents ([S#97](https://github.com/wpgenius/wp-repo-standard/issues/97)), which [S#132](https://github.com/wpgenius/wp-repo-standard/issues/132) is built on. |
 | **Anand Upadhye** | Four ideas ([S#42](https://github.com/wpgenius/wp-repo-standard/issues/42) to [S#45](https://github.com/wpgenius/wp-repo-standard/issues/45)). All four are built. |
 | **WordPress/agent-skills** | The two WordPress skills bundled with the boilerplate (GPL-2.0-or-later). |
 | **Bots** | The release bot (15 commits in the boilerplate, 41 in the plugin) and Dependabot (3 merged pull requests). |
@@ -399,7 +399,6 @@ This is the first stage with transcripts.
 
 | Item | Subject |
 |---|---|
-| [S#97](https://github.com/wpgenius/wp-repo-standard/issues/97) | Lokesh's pull request. Its work is in v1.3.0; still open |
 | [S#132](https://github.com/wpgenius/wp-repo-standard/issues/132) | Trying a command in another coding agent |
 | [S#98](https://github.com/wpgenius/wp-repo-standard/issues/98), [S#99](https://github.com/wpgenius/wp-repo-standard/issues/99) | The plugin deploys to WordPress.org only on an explicit request |
 | [S#101](https://github.com/wpgenius/wp-repo-standard/issues/101) | How to batch WordPress.org deploys |
@@ -538,7 +537,7 @@ Dates are in India time.
 | [S#92](https://github.com/wpgenius/wp-repo-standard/issues/92) | 6 Dec 2026 | Makarand | submit: steps for renaming a plugin before approval |
 | [S#93](https://github.com/wpgenius/wp-repo-standard/issues/93) | 6 Dec 2026 | Makarand | Accept known Plugin Check warnings in strict pre-submission checks |
 | [S#95](https://github.com/wpgenius/wp-repo-standard/issues/95) | closed, not merged | Lokesh | Update docs and PR template for the plugin subfolder and all four commands |
-| [S#97](https://github.com/wpgenius/wp-repo-standard/issues/97) | open | Lokesh | Make the commands usable from other coding agents |
+| [S#97](https://github.com/wpgenius/wp-repo-standard/issues/97) | closed, its work merged in [S#132](https://github.com/wpgenius/wp-repo-standard/issues/132) | Lokesh | Make the commands usable from other coding agents |
 | [S#99](https://github.com/wpgenius/wp-repo-standard/issues/99) | open | Satyam | Deploy to WordPress.org only when the developer explicitly asks |
 | [S#104](https://github.com/wpgenius/wp-repo-standard/issues/104) | 15 Dec 2026 | Makarand | submit: check that readable sources ship with compiled files |
 | [S#105](https://github.com/wpgenius/wp-repo-standard/issues/105) | 15 Dec 2026 | Makarand | Check the plugin name against WordPress.org naming rules before submission |
