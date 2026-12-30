@@ -114,23 +114,25 @@ Use `$STD/AGENTS.md` and `$STD/REQUIREMENTS.md` as the model for headings and le
 - **None of them ship.** Check "Preview the package"; if one is listed, add it to the "Project-specific" block at the end of `.distignore` (`/AGENTS.md`, `/CLAUDE.md`, `/REQUIREMENTS.md`), creating the block if the merge didn't.
 
 ### Record the standard
-`.github/standard-version` says which standard the repo last took, and what the user chose under "Link to WP Repo Standard". Write it with the plugin's folder and those answers filled in (`yes` or `no`); `$STD` and `$STD_REPO` come from the download:
+`.github/standard-version` says which standard the repo last took, and which parts of "Link to WP Repo Standard" the repo has. Write it with the plugin's folder and those values filled in (`yes`, `no` or `removed`); `$STD` and `$STD_REPO` come from the download:
 ```bash
-PLUGIN_DIR="<this plugin's folder>"; SHARED_CHECK=no; BADGE=no
+PLUGIN_DIR="<this plugin's folder>"; SHARED_CHECK=yes; BADGE=yes; SETTINGS=yes
 VER=$(grep -m1 '"version"' "$PLUGIN_DIR/.claude-plugin/plugin.json" | grep -oE '[0-9]+\.[0-9]+\.[0-9]+')
 { git -C "$STD" log -1 --format='%H%n# wp-repo-standard pinned standard, %cs'
-  printf '# source: %s\n# plugin version: %s\n# shared check: %s\n# badge: %s\n' "$STD_REPO" "$VER" "$SHARED_CHECK" "$BADGE"
+  printf '# source: %s\n# plugin version: %s\n# shared check: %s\n# badge: %s\n# plugin settings: %s\n' \
+    "$STD_REPO" "$VER" "$SHARED_CHECK" "$BADGE" "$SETTINGS"
 } > .github/standard-version
 ```
 
 ### Link to WP Repo Standard
-Two optional extras, asked together as one question. Neither is needed for anything else to work.
-- **Update notices** (the shared check): the repo's "Linked issue" check runs from wpgenius/wp-repo-standard as a GitHub Action pinned to one commit, instead of from a copied script. Dependabot then opens a PR when a new version of the standard is out, at most once a month, and the repo's coding agent offers to run adopt again. Nothing updates or merges by itself.
+`new` and `adopt` always add these three. Don't ask about them; say in the report and in the PR what was added.
+- **Shared check** (update notices): the repo's "Linked issue" check runs from wpgenius/wp-repo-standard as a GitHub Action pinned to one commit, instead of from a copied script. Dependabot then opens a PR when a new version of the standard is out, at most once a month, and the repo's coding agent offers to run adopt again. Nothing updates or merges by itself. Tell the user that a public repo can appear by name in GitHub's public "Used by" list of wpgenius/wp-repo-standard.
 - **Badge:** "Built with WP Repo Standard" in the README, linking to that repo.
+- **The plugin in the repo's Claude Code settings:** someone who continues on another computer gets this plugin offered.
 
-Say this in the question: a public repo that uses the shared check can appear by name in GitHub's public "Used by" list of wpgenius/wp-repo-standard, so for client work they may prefer no.
-
-**Ask once.** The answers are in `.github/standard-version` (`# shared check:` and `# badge:`). A recorded answer isn't asked again; change it only when the user asks. A recorded `badge: yes` with no badge in the README means someone removed it: leave it out and record `no`. A recorded `shared check: yes` with a copied script in `linked-issue.yml` means the same for the check.
+**Leave one out only when the user asks, or removed it before.** `.github/standard-version` records each as `yes`, `no` or `removed` (`# shared check:`, `# badge:`, `# plugin settings:`):
+- `yes`, but it's gone from the repo (no badge in the README, a copied script in `linked-issue.yml`, no `wp-repo-standard@wpgenius` in `.claude/settings.json`): someone removed it. Leave it out and record `removed`. Record the same when the user asks to leave one out.
+- `no`, or no record: add it now. Plugin versions before 1.5.0 asked, and `no` can also mean that it couldn't be added then.
 
 **Switching to the shared check**, after copying the standard's `linked-issue.yml`. It pins the release of the plugin version you're running, which is the one that was reviewed:
 ```bash
@@ -150,7 +152,24 @@ else echo "shared check: could not find release v$VER, keeping the copied check"
 - The job's name stays "Linked issue", which the "Protect main" ruleset requires, and `REQUIRE_LINKED_ISSUE` works as before.
 - On an update run where the line already has a newer version than yours, stop and ask the user to update this plugin first.
 
-**Tell the repo's agents.** With the shared check, add this section to the repo's `AGENTS.md`, and remove it when the user goes back to the copied check:
+**Adding the plugin to the repo's settings.** It merges into an existing `.claude/settings.json` and keeps everything in it, a `false` for this plugin too:
+```bash
+F=.claude/settings.json; NEW=$(mktemp)
+if git check-ignore -q "$F"; then echo "plugin settings: $F is ignored by git, skipped"
+elif ! command -v jq >/dev/null; then echo "plugin settings: jq is missing, merge by hand"
+elif { if [ -s "$F" ]; then cat "$F"; else echo '{}'; fi; } | jq --indent 2 '
+    .extraKnownMarketplaces = ({"wpgenius": {"source": {"source": "github", "repo": "wpgenius/wp-repo-standard"}}} + (.extraKnownMarketplaces // {}))
+    | .enabledPlugins = ({"wp-repo-standard@wpgenius": true} + (.enabledPlugins // {}))' > "$NEW" && [ -s "$NEW" ]; then
+  if [ -s "$F" ] && [ "$(jq -S . "$F")" = "$(jq -S . "$NEW")" ]; then echo "plugin settings: already there"
+  else mkdir -p .claude && cp "$NEW" "$F" && echo "plugin settings: added"; fi
+else echo "plugin settings: $F is not valid JSON, left alone"; fi
+rm -f "$NEW"
+```
+- Writing under `.claude/` can be refused: give the user this block to run. If it was skipped or not run, record `SETTINGS=no` and say so.
+- It doesn't install anything. Claude Code offers the marketplace after someone trusts the folder, and each person installs the plugin once per computer, which the `AGENTS.md` section below tells them.
+- The standard's `.distignore` keeps `/.claude` out of the zip.
+
+**Tell the repo's agents.** Add this section to the repo's `AGENTS.md`. Leave out its first paragraph's check when the shared check isn't used, and its last paragraph when the plugin settings aren't:
 ```markdown
 ## Repo standard
 This repo follows [WP Repo Standard](https://github.com/wpgenius/wp-repo-standard). In every session, whatever the task, run this once before your final message:
@@ -158,6 +177,10 @@ This repo follows [WP Repo Standard](https://github.com/wpgenius/wp-repo-standar
     grep -ohE 'linked-issue@[0-9a-f]+ # v[0-9.]+|plugin version: [0-9.]+' .github/workflows/linked-issue.yml .github/standard-version
 
 If the `linked-issue` version is newer than the `plugin version`, end your message with one line: WP Repo Standard has an update (from the `plugin version` to the `linked-issue` version; these are the standard's versions, not this project's), and `/wp-repo-standard:adopt` takes it, after updating the WP Repo Standard plugin. Never run it without a yes. If they're equal, say nothing.
+
+Claude Code only: if you have no `wp-repo-standard` skills in this session, the plugin isn't installed on this computer. End your message with one line that offers it, and install it only after a yes (skip this if the user has said no before):
+
+    claude plugin marketplace add wpgenius/wp-repo-standard && claude plugin install wp-repo-standard@wpgenius
 ```
 
 ### Name check
@@ -254,8 +277,8 @@ One line of badges under the README's title, in this order. Replace `OWNER/REPO`
 - **License:** the plugin's own licence from its header (`GPL-3.0-or-later` gives `GPL--3.0--or--later` in the badge URL, with `-` doubled). It links to the repo's licence file; when there is none, link to the licence's own page (the header's `License URI`) and tell the user the file is missing.
 - **Playground:** only for a public repo with the demo blueprint.
 - **WordPress.org version, tested and active installs:** only for a plugin listed there. Check with `curl -fsS "https://api.wordpress.org/plugins/info/1.2/?action=plugin_information&request%5Bslug%5D=<slug>" 2>/dev/null | grep -o '"slug"'`: no output means it isn't listed yet; submit adds them once it's live.
-- **Built with WP Repo Standard:** only when the user said yes ("Link to WP Repo Standard"), and never a second one. It's a fixed image, so it works in a private repo too.
-- **Private repo:** keep only the workflow badges (CI, Release, Deploy), which show to people with access, the licence, and the "Built with" badge if chosen. shields.io can't read a private repo's releases.
+- **Built with WP Repo Standard:** always, unless someone removed it ("Link to WP Repo Standard"), and never a second one. It's a fixed image, so it works in a private repo too.
+- **Private repo:** keep only the workflow badges (CI, Release, Deploy), which show to people with access, the licence, and the "Built with" badge. shields.io can't read a private repo's releases.
 - Keep badges the README already has; add the missing ones and fix wrong links.
 
 ## What the standard gives a repo
@@ -269,7 +292,7 @@ One line of badges under the README's title, in this order. Replace `OWNER/REPO`
 - **Deploys:** `deploy.yml`, with an on/off switch. It deploys only while the repo variable `DEPLOY_ENABLED` is `true`, which is off by default. `DEPLOY_METHOD` picks the target: `ftps`, `ssh` or `wporg`. FTPS and SSH deploy every release; `wporg` deploys a release only when Deploy is run by hand for it (the Release run says so), unless the repo variable `WPORG_AUTO_DEPLOY` is `true`. An automatic deploy waits `DEPLOY_DELAY_MINUTES` (default 15) and deploys only if its release is still the newest, so when several PRs merge in a row, only the last release deploys. Manual runs deploy at once.
 - **Linked issue check:** `linked-issue.yml`. A PR must close an issue, and the release changelog is built from those issues. It has an on/off switch, the repo variable `REQUIRE_LINKED_ISSUE`: on unless it is `false`. When off, the check still runs but always passes (so the required check stays green), and the changelog uses PR titles. On is the standard; off suits repos that don't want an issue for every PR. The check is a copied script, or the shared action from this plugin's repo if the user chose update notices ("Link to WP Repo Standard").
 - **Dependabot** for GitHub Actions.
-- **Recorded standard:** `.github/standard-version` holds the full commit of the standard the repo last took (written by adopt and new), so a later adopt run lists exactly what changed upstream since. It also holds this plugin's version and the user's answers about the shared check and the badge.
+- **Recorded standard:** `.github/standard-version` holds the full commit of the standard the repo last took (written by adopt and new), so a later adopt run lists exactly what changed upstream since. It also holds this plugin's version and which links to WP Repo Standard the repo has.
 - **WordPress skills for coding agents:** `.claude/skills/wp-plugin-development` (security, hooks, lifecycle) and `.claude/skills/wp-plugin-directory-guidelines` (the WordPress.org guidelines and Plugin Check), copied from WordPress/agent-skills by the boilerplate and kept current there. They're committed to the repo, so Claude Code uses them in every session there, other agents through the list in `AGENTS.md` ("Requirements and agent files"), and they never ship. The starters also have a monthly `agent-skills-sync.yml` that updates them; adopt doesn't add it, because an adopt run refreshes the skills too.
 - **Setup script:** `bin/setup-github.sh` applies the GitHub settings that templates don't copy:
   - squash-only merges;

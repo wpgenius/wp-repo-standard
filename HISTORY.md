@@ -319,6 +319,13 @@ This is the first stage with transcripts.
 - **Decision and why:** I had raised WordPress's [Props Bot](https://github.com/WordPress/props-bot-action) on 29 December, and it was put off because there were few contributors and its only release is from February 2024. I decided to add it after all, in this repo only. It is pinned to a reviewed commit, because that release doesn't leave out AI tools.
 - **What changed:** a workflow comments on each pull request with the people to credit. The lines are still pasted by hand ([S#151](https://github.com/wpgenius/wp-repo-standard/issues/151)).
 
+### Stage 26. The link to this repo is standard (30 December 2026)
+
+- **Problem:** `new` and `adopt` asked whether a repo wants the update notices and the badge ([S#153](https://github.com/wpgenius/wp-repo-standard/issues/153)). And someone who continued a project on another computer didn't get the plugin, with nothing to tell them ([S#154](https://github.com/wpgenius/wp-repo-standard/issues/154)).
+- **Decision and why:** I want an open community around the standard, so every repo gets the link and the badge without a question. The report and the pull request still say what was added. Someone who removes one keeps it removed.
+- **What I learned:** a repo's settings can register the marketplace and turn the plugin on, but Claude Code doesn't install it from there. Each person installs it once per computer, so `AGENTS.md` makes the agent offer that.
+- **What changed:** plugin **v1.5.0**: the shared check, the badge and the plugin in `.claude/settings.json` are always added. Offering Props Bot to public repos follows separately ([S#155](https://github.com/wpgenius/wp-repo-standard/issues/155)).
+
 ## 3. Every feature
 
 ### Boilerplate: the plugin code

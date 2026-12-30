@@ -24,8 +24,10 @@ Each asks before anything outward-facing: creating a repo, changing GitHub setti
 - **Linked issue check**: a PR must close an issue. You can switch it off per repo (`REQUIRE_LINKED_ISSUE=false`); the changelog then uses PR titles.
 - **Requirements and agent files:** `REQUIREMENTS.md` (what the project must do), `AGENTS.md` (how to work in the repo, for any coding agent) and a `CLAUDE.md` that points to it. Adopt drafts them from your code and asks only what it can't tell; existing files are extended, never replaced. They don't ship.
 - **Dependabot** for GitHub Actions.
-- **Optional: update notices.** The linked-issue check runs as a shared action from this repo, so Dependabot opens a PR when the standard has a new version, and your coding agent offers to run adopt again. Nothing updates by itself. A public repo that uses it can appear in this repo's public "Used by" list, so adopt and new ask first.
-- **Optional: a "Built with WP Repo Standard" badge** in the README.
+- **Update notices.** The linked-issue check runs as a shared action from this repo, so Dependabot opens a PR when the standard has a new version, and your coding agent offers to run adopt again. Nothing updates by itself. A public repo that uses it can appear in this repo's public "Used by" list.
+- **A "Built with WP Repo Standard" badge** in the README.
+- **The plugin in the repo's `.claude/settings.json`**, so someone who continues on another computer gets it offered. Each person still installs it themselves.
+- These three are always added. Ask to leave one out, or remove it later: adopt won't put it back.
 - **GitHub settings** (`bin/setup-github.sh`): squash-only merges, release labels, a release deploy key and a "Protect main" ruleset (on a private repo it needs a paid GitHub plan, see [Requirements](#requirements)).
 - Optional: CI with security checks on the lines each PR changes, PHPCS, PHPStan, unit tests and Plugin Check, community files, a WordPress Playground demo.
 
@@ -57,7 +59,7 @@ The plugin has no server of its own and collects or stores no personal data. Not
 
 | Service | What for | What is sent |
 |---|---|---|
-| **GitHub** (`github.com`, through `git` and the GitHub CLI) | Download the public starter (plugin boilerplate, classic or block theme); look up this plugin's release tags (to say when your copy is old, and for the optional shared check); read the repo's settings; create the repo, issues, PRs, labels, the ruleset and the release deploy key; push the branch | Your repo's code and the issue and PR text, to your own GitHub repo, signed in as you. Every outward step is confirmed with you first. The security review also looks up copied-in libraries in GitHub's public advisories: only the library's name and version. |
+| **GitHub** (`github.com`, through `git` and the GitHub CLI) | Download the public starter (plugin boilerplate, classic or block theme); look up this plugin's release tags (to say when your copy is old, and for the shared check); read the repo's settings; create the repo, issues, PRs, labels, the ruleset and the release deploy key; push the branch | Your repo's code and the issue and PR text, to your own GitHub repo, signed in as you. Every outward step is confirmed with you first. The security review also looks up copied-in libraries in GitHub's public advisories: only the library's name and version. |
 | **WordPress.org** (`api.wordpress.org`, `wordpress.org`) | Look up the latest WordPress version, to check "Tested up to"; the name check (whether a plugin or theme slug is taken, and similar names in the directory); whether the plugin is listed, for the README badges | The plugin or theme name and slug for those lookups; nothing else about you or your repo (plain public requests) |
 | **Packagist and npm** | Only if you add the optional tooling group: `composer install` and `npm install` download the dev tools. The security review asks both for known problems (`composer audit`, `npm audit`) | The package names and versions in `composer.json` and `package.json` and their lock files |
 
