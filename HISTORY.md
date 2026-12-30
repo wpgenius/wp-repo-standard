@@ -639,3 +639,4 @@ Dates are in India time.
 | [S#152](https://github.com/wpgenius/wp-repo-standard/issues/152) | 30 Dec 2026 | Makarand | List everyone to credit on each pull request with Props Bot |
 | [S#156](https://github.com/wpgenius/wp-repo-standard/issues/156) | 30 Dec 2026 | Makarand | Every repo gets the link to WP Repo Standard, the badge and the plugin |
 | [S#160](https://github.com/wpgenius/wp-repo-standard/issues/160) | 30 Dec 2026 | Makarand | Offer Props Bot to public repos, and say why to use WP Repo Standard |
+| [S#163](https://github.com/wpgenius/wp-repo-standard/issues/163) | 30 Dec 2026 | Makarand | Admin screen guide, and a choice between PHP and React in new |
