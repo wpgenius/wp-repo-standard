@@ -2,6 +2,12 @@
 
 Written by the release workflow: one entry per release, one line per issue it closed.
 
+## 1.6.0 (2026-12-30)
+
+* new and adopt: offer Props Bot for public repos (#155)
+* READMEs: say at the top why to use WP Repo Standard (#158)
+* adopt: small gaps on update runs (#159)
+
 ## 1.5.0 (2026-12-30)
 
 * new and adopt: always link the repo to WP Repo Standard, without asking (#153)
