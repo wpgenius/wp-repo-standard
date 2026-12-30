@@ -344,7 +344,7 @@ This is the first stage with transcripts.
 
 - **Problem:** a contributor to a plugin on the standard reported that syncing `main` in a fork started the Release workflow there, and it failed. All three starters and this repo had the same gap.
 - **Decision and why:** the Release job is skipped in forks. With more outside contributors, failed runs in every fork would look like broken projects. A fork that is a project of its own opts in with `RELEASE_ON_FORK=true`.
-- **What changed:** plugin **v1.7.1**: `adopt` checks whether a repo is a fork and asks what it's for ([S#164](https://github.com/wpgenius/wp-repo-standard/issues/164)). The starters' release workflows STARTERPRS.
+- **What changed:** plugin **v1.7.1**: `adopt` checks whether a repo is a fork and asks what it's for ([S#164](https://github.com/wpgenius/wp-repo-standard/issues/164)). The starters' release workflows got the same rule ([B#179](https://github.com/wpgenius/wordpress-plugin-boilerplate/issues/179), [classic theme #37](https://github.com/wpgenius/wordpress-classic-theme-boilerplate/pull/37), [block theme #27](https://github.com/wpgenius/wordpress-block-theme-boilerplate/pull/27)).
 
 ## 3. Every feature
 
@@ -584,6 +584,7 @@ Dates are in India time.
 | [B#170](https://github.com/wpgenius/wordpress-plugin-boilerplate/issues/170) | 29 Dec 2026 | Makarand | Linked issue check: fail when the referenced issue doesn't exist |
 | [B#174](https://github.com/wpgenius/wordpress-plugin-boilerplate/issues/174) | 30 Dec 2026 | Makarand | Starter sync fixes: neutral stamp-version.sh example, Actions PR note, renamed .pot header |
 | [B#176](https://github.com/wpgenius/wordpress-plugin-boilerplate/issues/176) | 30 Dec 2026 | Makarand | Add the Props Bot workflow to credit contributors |
+| [B#179](https://github.com/wpgenius/wordpress-plugin-boilerplate/issues/179) | 30 Dec 2026 | Makarand | Release workflow: don't run in forks |
 
 **Plugin**
 
