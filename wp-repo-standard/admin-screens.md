@@ -10,7 +10,7 @@ How to build a plugin's admin screens. Used by `new` (the choice), `adopt` (sugg
 - options that depend on each other, or
 - lists to edit and reorder, or a setup wizard.
 
-React doesn't make a screen load faster. On current WordPress it costs nothing extra, because the admin loads React anyway; on old versions it adds a few hundred KB. What users notice is no reload on save. A better layout helps more than either choice.
+React doesn't make a screen load faster. On current WordPress it costs nothing extra, because the admin loads React anyway; on old versions it adds a few hundred KB. A PHP screen that already does this well, for example with a working live preview, isn't worth rewriting. What users notice is no reload on save. A better layout helps more than either choice.
 
 ## Layout, for both
 - **Few tabs**, grouped by what people are doing, not by how the code is organised. Three is better than five.
