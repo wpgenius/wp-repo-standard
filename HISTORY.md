@@ -31,7 +31,7 @@ A history from the first commit (13 December 2022) to 29 December 2026.
 | Commits on `main` | 77 | 85 |
 | Issues | 124, all closed | 86, of which 3 open |
 | Pull requests | 44, all merged | 47: 43 merged, 1 closed unmerged, 3 open |
-| Releases | 21 (v1.0.0 to v2.0.14) | 47 (v1.0.0 to v1.6.0) |
+| Releases | 21 (v1.0.0 to v2.0.14) | 48 (v1.0.0 to v1.7.0) |
 
 ## 1. The short version
 
@@ -340,6 +340,12 @@ This is the first stage with transcripts.
 - **Decision and why:** the layout and saving rules become a guide for every plugin. `new` asks which kind of screen is wanted, with PHP as the default. WPUI is a source of ideas, not a dependency. A ready-made React example waits until a real plugin needs it ([B#177](https://github.com/wpgenius/wordpress-plugin-boilerplate/issues/177)).
 - **What changed:** plugin **v1.7.0**: `admin-screens.md` and the question ([S#161](https://github.com/wpgenius/wp-repo-standard/issues/161)), and small gaps in `new` ([S#162](https://github.com/wpgenius/wp-repo-standard/issues/162)).
 
+### Stage 29. Forks don't release (30 December 2026)
+
+- **Problem:** a contributor to a plugin on the standard reported that syncing `main` in a fork started the Release workflow there, and it failed. All three starters and this repo had the same gap.
+- **Decision and why:** the Release job is skipped in forks. With more outside contributors, failed runs in every fork would look like broken projects. A fork that is a project of its own opts in with `RELEASE_ON_FORK=true`.
+- **What changed:** plugin **v1.7.1**: `adopt` checks whether a repo is a fork and asks what it's for ([S#164](https://github.com/wpgenius/wp-repo-standard/issues/164)). The starters' release workflows STARTERPRS.
+
 ## 3. Every feature
 
 ### Boilerplate: the plugin code
@@ -523,7 +529,7 @@ Dates are in India time.
 | 26 Dec 2026 | v1.1.33, v1.1.34 |
 | 28 Dec 2026 | v1.1.35 |
 | 29 Dec 2026 | v1.2.0, v1.3.0 |
-| 30 Dec 2026 | v1.4.0, v1.4.1, v1.4.2, v1.4.3, v1.5.0, v1.6.0 |
+| 30 Dec 2026 | v1.4.0, v1.4.1, v1.4.2, v1.4.3, v1.5.0, v1.6.0, v1.7.0 |
 
 ## Appendix B. Every pull request
 

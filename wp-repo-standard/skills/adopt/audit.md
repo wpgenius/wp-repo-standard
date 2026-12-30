@@ -177,7 +177,7 @@ Workflows that aren't in the standard. An old release or deploy workflow must go
 ## 10. GitHub settings
 Only if the GitHub CLI is available (see "Where it runs" in the rules); otherwise say this part was skipped.
 ```bash
-gh api repos/OWNER/REPO --jq '{visibility, admin: .permissions.admin, squash: .allow_squash_merge, merge_commit: .allow_merge_commit, rebase: .allow_rebase_merge}'
+gh api repos/OWNER/REPO --jq '{visibility, fork, parent: .parent.full_name, admin: .permissions.admin, squash: .allow_squash_merge, merge_commit: .allow_merge_commit, rebase: .allow_rebase_merge}'
 gh api repos/OWNER/REPO/rulesets --jq '[.[].name]'
 gh api repos/OWNER/REPO/branches/main/protection --silent 2>/dev/null && echo "classic branch protection: yes" || echo "classic branch protection: no"
 gh label list --repo OWNER/REPO --search release:
@@ -187,6 +187,7 @@ gh release list --repo OWNER/REPO --limit 20
 ```
 - `DEPLOY_ENABLED`, `DEPLOY_METHOD` and `WPORG_AUTO_DEPLOY` in the variables: report them. `DEPLOY_ENABLED=true` with `DEPLOY_METHOD=wporg` and no `WPORG_AUTO_DEPLOY=true` is a finding when the repo's `release.yml` doesn't mention `WPORG_AUTO_DEPLOY` (adopt, "Already on the standard?").
 - `REQUIRE_LINKED_ISSUE` in the variables: report it. Not set means the linked-issue rule is on; `false` means off (the check always passes and the changelog uses PR titles); anything else means on.
+- `"fork": true`: releases are skipped in forks, unless the variable `RELEASE_ON_FORK` is `true`. Report the parent and that variable; adopt asks what this fork is for.
 - Secret values are never readable; the list shows names only.
 - Note draft releases: one named like a future version would clash with it.
 - `"visibility": "private"` matters for step 7 of adopt: rulesets on private repos need a paid GitHub plan.

@@ -28,7 +28,7 @@ Each asks before anything outward-facing: creating a repo, changing GitHub setti
 ## What a repo gets
 
 - `.gitignore`, and `.distignore`, which decides what ships.
-- **Automatic releases** (`release.yml`): each merge to `main` that changes the plugin zip bumps the version (patch, or minor/major by label), writes it into the plugin header (or `style.css`) and `readme.txt` with a changelog built from the closed issues, tags it and publishes a GitHub release with the zip.
+- **Automatic releases** (`release.yml`): each merge to `main` that changes the plugin zip bumps the version (patch, or minor/major by label), writes it into the plugin header (or `style.css`) and `readme.txt` with a changelog built from the closed issues, tags it and publishes a GitHub release with the zip. Forks don't release, unless you set `RELEASE_ON_FORK` to `true` there.
 - **Deploys** (`deploy.yml`) to FTPS, SSH or WordPress.org (plugins; a theme on WordPress.org is updated by uploading its release zip), off until the repo variable `DEPLOY_ENABLED` is `true`. WordPress.org gets a release when you run Deploy for it, or every release with `WPORG_AUTO_DEPLOY=true`.
 - **Linked issue check**: a PR must close an issue. You can switch it off per repo (`REQUIRE_LINKED_ISSUE=false`); the changelog then uses PR titles.
 - **Requirements and agent files:** `REQUIREMENTS.md` (what the project must do), `AGENTS.md` (how to work in the repo, for any coding agent) and a `CLAUDE.md` that points to it. Adopt drafts them from your code and asks only what it can't tell; existing files are extended, never replaced. They don't ship.

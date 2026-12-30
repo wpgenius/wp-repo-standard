@@ -32,6 +32,7 @@ Ask everything in one round, with the recommended answer first. A question tool 
   - *off*: PRs need no issue; the check always passes and the changelog uses PR titles.
 
   If the audit found `REQUIRE_LINKED_ISSUE` already set, don't ask: keep that value and tell the user, unless they ask to change it. On an update run that can't read the variables (no `gh`), don't ask either: leave the setting alone, and leave `--linked-issue` out of the setup command you hand over.
+- **Fork:** only if the audit says the repo is a fork and `RELEASE_ON_FORK` isn't set. Is it *a copy for contributing to the parent* (then adopt belongs in the parent: stop and say so), or *a project of its own* that makes its own releases? For the second, `gh variable set RELEASE_ON_FORK --body true` must run before the merge, with the user's yes; without it the repo stops releasing. Say it in the PR's "What happens on merge".
 - **Deploy target:**
   - *none for now* (recommended);
   - *ftps*;
