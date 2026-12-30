@@ -39,11 +39,11 @@ Set `STD_KIND` first when a command says so: `classic-theme` or `block-theme` fo
 ```bash
 case "${STD_KIND:-plugin}" in
   classic-theme) STD_DEFAULT_REPO=wpgenius/wordpress-classic-theme-boilerplate
-                 STD_DEFAULT_SHA=93fd9c590b2c178da35f298b0b26dbdd4af5411d ;;   # pinned classic theme starter: v1.1.1 + security check on changed lines, agent files, linked-issue and rename fixes, Props Bot (2026-12-30)
+                 STD_DEFAULT_SHA=c5a57646bd9a1d8eebb97f8df02ffc69865bc0eb ;;   # pinned classic theme starter: v1.1.1 + security check on changed lines, agent files, linked-issue and rename fixes, Props Bot, no releases in forks (2026-12-30)
   block-theme)   STD_DEFAULT_REPO=wpgenius/wordpress-block-theme-boilerplate
-                 STD_DEFAULT_SHA=189e230d612db774d0340f8ddc895db01b7a4846 ;;   # pinned block theme starter: v1.0.0 + security check on changed lines, agent files, linked-issue and rename fixes, Props Bot (2026-12-30)
+                 STD_DEFAULT_SHA=7f2b67e51c14f6624fc7a4332e6e87883780d619 ;;   # pinned block theme starter: v1.0.0 + security check on changed lines, agent files, linked-issue and rename fixes, Props Bot, no releases in forks (2026-12-30)
   *)             STD_DEFAULT_REPO=wpgenius/wordpress-plugin-boilerplate
-                 STD_DEFAULT_SHA=e51bd1e69594147db50029acb777b35588ad4207 ;;   # pinned standard: boilerplate v2.0.14 + linked-issue and rename fixes, Props Bot (2026-12-30)
+                 STD_DEFAULT_SHA=5ce9981212bb9ac07a999a406702678d678e81ba ;;   # pinned standard: boilerplate v2.0.14 + linked-issue and rename fixes, Props Bot, no releases in forks (2026-12-30)
 esac
 STD_REPO="${REPO_STANDARD_SOURCE:-$STD_DEFAULT_REPO}"
 STD_SHA="${REPO_STANDARD_SHA:-$STD_DEFAULT_SHA}"
@@ -298,6 +298,7 @@ One line of badges under the README's title, in this order. Replace `OWNER/REPO`
   2. writes the version and changelog into the plugin header (or `style.css` for a theme) and `readme.txt`;
   3. commits that to `main`;
   4. tags it and publishes a GitHub release with the zip.
+- **Forks don't release:** `release.yml` skips its job in a fork, so a contributor who syncs `main` gets no failed run or release. A fork that is a project of its own sets the repo variable `RELEASE_ON_FORK` to `true`.
 - **Deploys:** `deploy.yml`, with an on/off switch. It deploys only while the repo variable `DEPLOY_ENABLED` is `true`, which is off by default. `DEPLOY_METHOD` picks the target: `ftps`, `ssh` or `wporg`. FTPS and SSH deploy every release; `wporg` deploys a release only when Deploy is run by hand for it (the Release run says so), unless the repo variable `WPORG_AUTO_DEPLOY` is `true`. An automatic deploy waits `DEPLOY_DELAY_MINUTES` (default 15) and deploys only if its release is still the newest, so when several PRs merge in a row, only the last release deploys. Manual runs deploy at once.
 - **Linked issue check:** `linked-issue.yml`. A PR must close an issue, and the release changelog is built from those issues. It has an on/off switch, the repo variable `REQUIRE_LINKED_ISSUE`: on unless it is `false`. When off, the check still runs but always passes (so the required check stays green), and the changelog uses PR titles. On is the standard; off suits repos that don't want an issue for every PR. The check is a copied script, or the shared action from this plugin's repo if the user chose update notices ("Link to WP Repo Standard").
 - **Dependabot** for GitHub Actions.
