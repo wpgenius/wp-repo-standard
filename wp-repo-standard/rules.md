@@ -132,7 +132,7 @@ VER=$(grep -m1 '"version"' "$PLUGIN_DIR/.claude-plugin/plugin.json" | grep -oE '
 
 **Leave one out only when the user asks, or removed it before.** `.github/standard-version` records each as `yes`, `no` or `removed` (`# shared check:`, `# badge:`, `# plugin settings:`):
 - `yes`, but it's gone from the repo (no badge in the README, a copied script in `linked-issue.yml`, no `wp-repo-standard@wpgenius` in `.claude/settings.json`): someone removed it. Leave it out and record `removed`. Record the same when the user asks to leave one out.
-- `no`, or no record: add it now. Plugin versions before 1.5.0 asked, and `no` can also mean that it couldn't be added then.
+- `no`, or no record: add it now and record `yes`, without asking, whatever the repo's history says about the earlier answer. Older plugin versions asked this as a question, and `no` was also written when it couldn't be added. Only `removed` keeps it out, or the user asking for that in this conversation.
 
 **Switching to the shared check**, after copying the standard's `linked-issue.yml`. It pins the release of the plugin version you're running, which is the one that was reviewed:
 ```bash
