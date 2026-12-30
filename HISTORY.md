@@ -318,6 +318,7 @@ This is the first stage with transcripts.
 - **Problem:** outside contributors were credited by hand, and it was easy to miss someone who reviewed or reported the issue.
 - **Decision and why:** I had raised WordPress's [Props Bot](https://github.com/WordPress/props-bot-action) on 29 December, and it was put off because there were few contributors and its only release is from February 2024. I decided to add it after all, in this repo only. It is pinned to a reviewed commit, because that release doesn't leave out AI tools.
 - **What changed:** a workflow comments on each pull request with the people to credit. The lines are still pasted by hand ([S#151](https://github.com/wpgenius/wp-repo-standard/issues/151)).
+- **Correction:** its first runs didn't start, because GitHub blocks the `pull_request_target` event on public repos by default. It now uses `pull_request`. On a pull request from a fork, the list comes with the first comment ([S#157](https://github.com/wpgenius/wp-repo-standard/issues/157)).
 
 ### Stage 26. The link to this repo is standard (30 December 2026)
 
