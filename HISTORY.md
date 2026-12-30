@@ -331,7 +331,7 @@ This is the first stage with transcripts.
 
 - **Problem:** Props Bot helped only this repo, and the READMEs listed features without saying why someone should pick this.
 - **Decision and why:** unlike the link and the badge, Props Bot is a question, and only for public repos: it sends contributors' GitHub usernames to WordPress.org, so the owner decides ([S#155](https://github.com/wpgenius/wp-repo-standard/issues/155)).
-- **What changed:** plugin **v1.6.0**: `new` and `adopt` offer Props Bot, the three starters carry its workflow, update runs leave fewer leftovers ([S#159](https://github.com/wpgenius/wp-repo-standard/issues/159)), and both READMEs say at the top what you gain ([S#158](https://github.com/wpgenius/wp-repo-standard/issues/158)).
+- **What changed:** plugin **v1.6.0**: `new` and `adopt` offer Props Bot, the three starters carry its workflow ([B#176](https://github.com/wpgenius/wordpress-plugin-boilerplate/issues/176), [classic theme #35](https://github.com/wpgenius/wordpress-classic-theme-boilerplate/pull/35), [block theme #25](https://github.com/wpgenius/wordpress-block-theme-boilerplate/pull/25)), update runs leave fewer leftovers ([S#159](https://github.com/wpgenius/wp-repo-standard/issues/159)), and both READMEs say at the top what you gain ([S#158](https://github.com/wpgenius/wp-repo-standard/issues/158)).
 
 ## 3. Every feature
 
@@ -570,6 +570,7 @@ Dates are in India time.
 | [B#168](https://github.com/wpgenius/wordpress-plugin-boilerplate/issues/168) | 29 Dec 2026 | Makarand | Security hardening: filter Load more items; password fields keep the saved value out of the page |
 | [B#170](https://github.com/wpgenius/wordpress-plugin-boilerplate/issues/170) | 29 Dec 2026 | Makarand | Linked issue check: fail when the referenced issue doesn't exist |
 | [B#174](https://github.com/wpgenius/wordpress-plugin-boilerplate/issues/174) | 30 Dec 2026 | Makarand | Starter sync fixes: neutral stamp-version.sh example, Actions PR note, renamed .pot header |
+| [B#176](https://github.com/wpgenius/wordpress-plugin-boilerplate/issues/176) | 30 Dec 2026 | Makarand | Add the Props Bot workflow to credit contributors |
 
 **Plugin**
 
