@@ -2,6 +2,12 @@
 
 Written by the release workflow: one entry per release, one line per issue it closed.
 
+## 1.5.0 (2026-12-30)
+
+* new and adopt: always link the repo to WP Repo Standard, without asking (#153)
+* Repos on the standard should bring the plugin along to a new machine (#154)
+* Props Bot doesn't start: GitHub blocks pull_request_target on public repos (#157)
+
 ## 1.4.3 (2026-12-29)
 
 * adopt: ask again, naming the version, before the first WordPress.org deploy (#148)
