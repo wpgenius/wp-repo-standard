@@ -2,6 +2,10 @@
 
 Written by the release workflow: one entry per release, one line per issue it closed.
 
+## 1.7.1 (2026-12-30)
+
+* Releases also run in forks (#164)
+
 ## 1.7.0 (2026-12-30)
 
 * new: an admin screen guide, and a choice between a PHP and a React screen (#161)
