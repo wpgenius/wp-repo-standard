@@ -32,6 +32,7 @@ Read `$STD/README.md`, section "Start a new plugin" (a theme starter: "Start a n
 - **Folder:** where to create it. Default: next to the current folder.
 - **Deploy target:** none (recommended), ftps, ssh or wporg.
 - **Linked-issue rule:** on (recommended: every PR closes an issue and the changelog lists them) or off (no issue needed; the changelog uses PR titles).
+- **Props Bot:** only for a public repo; worded as in "Props Bot" in the rules.
 - **Requirements**, for `REQUIREMENTS.md`. Ask these in their own second call or message, so the setup answers above don't get lost:
   - what problem does it solve, and who uses it (visitors, editors, administrators, developers)?
   - which features must the first version have?
@@ -56,10 +57,10 @@ Before creating anything, confirm the plan in one message:
    ```
    It renames every file and string, fills in the plugin header, resets the version to 1.0.0, and empties the changelog. If the README describes a different rename step, follow the README.
    Use `--minimal` instead of `--full` if chosen, and leave out `--contributors` if the user has no WordPress.org username.
-3. **Record the standard** (after the rename, which would rewrite names in it): first follow "Link to WP Repo Standard" in the rules (always, no question): the shared check and the plugin settings; the badge and the `AGENTS.md` section come in step 6. Then write `.github/standard-version` with "Record the standard" in the rules. Later runs of `/wp-repo-standard:adopt` use it to see what changed upstream.
+3. **Record the standard** (after the rename, which would rewrite names in it): first follow "Link to WP Repo Standard" in the rules (always, no question): the shared check and the plugin settings; the badge and the `AGENTS.md` section come in step 6. Unless the user said yes to Props Bot, delete `.github/workflows/props-bot.yml`. Then write `.github/standard-version` with "Record the standard" in the rules. Later runs of `/wp-repo-standard:adopt` use it to see what changed upstream.
 4. **Hand edits.** Anything the script reports as left over, `readme.txt` (description, FAQ, and Contributors if it's still the placeholder: delete the line for a private plugin, or for a public one that isn't going to WordPress.org; for one that is, ask for the username, because the directory needs it). Regenerate the `.pot` file (`composer install && composer make-pot`): after `--minimal` it still has the removed examples' text. If Composer can't run here, give the user that command, and say so in the report.
 5. **Version check.** Confirm the header `Version:`, the `*_VERSION` constant and `Stable tag:` all say `1.0.0`, and that `readme.txt` "Tested up to" is the latest WordPress (Plugin Check in CI fails otherwise).
-6. **Write a README.** Replace `README.md` with a short one for this plugin: name, the badges from "README badges" in the rules, description, a "Development" pointer and "How changes ship". Keep the boilerplate's developer notes where they still apply.
+6. **Write a README.** Replace `README.md` with a short one for this plugin: name, the badges from "README badges" in the rules, description, a "Development" pointer and "How changes ship". Keep the boilerplate's developer notes where they still apply. In what you keep, check that constant names match the code and that links to sections still lead somewhere.
    - **Public repo:** keep a "Try it in your browser" link to `https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/OWNER/SLUG/main/.wordpress-org/blueprints/blueprint.json`. It works from the first release on.
    - **Private repo:** leave the Playground link out (Playground can't download a private release). The blueprint file can stay; it isn't shipped.
    - Remove the boilerplate's `.wordpress-org/screenshot-*` files, or replace them with this plugin's. Without screenshots, remove the `== Screenshots ==` section from `readme.txt` too.

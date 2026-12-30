@@ -80,9 +80,10 @@ done
 The links to WP Repo Standard, and what the repo recorded about them:
 ```bash
 grep -oE 'wp-repo-standard/linked-issue@[0-9a-f]{40} # v[0-9.]+' .github/workflows/linked-issue.yml 2>/dev/null || echo "linked-issue.yml: no shared check"
-grep -E '^# (plugin version|shared check|badge|plugin settings):' .github/standard-version 2>/dev/null || echo "nothing recorded"
+grep -E '^# (plugin version|shared check|badge|plugin settings|props bot):' .github/standard-version 2>/dev/null || echo "nothing recorded"
 grep -q 'Built_with-WP_Repo_Standard' README.md 2>/dev/null && echo "badge: in the README" || echo "badge: not in the README"
 grep -q '"wp-repo-standard@wpgenius"' .claude/settings.json 2>/dev/null && echo "plugin settings: there" || echo "plugin settings: not there"
+grep -rlE 'uses: +WordPress/props-bot-action' .github/workflows 2>/dev/null | sed 's/^/props bot: /'
 ```
 With the shared check, `linked-issue.yml` always shows `differs`: that's expected. A shared-check version newer than the recorded plugin version is the update notice this run answers.
 
@@ -94,6 +95,7 @@ for d in $(cd "$STD" && find .claude/skills -mindepth 1 -maxdepth 1 -type d | so
   if [ ! -d "$d" ]; then echo "missing          $d"
   elif diff -rq "$STD/$d" "$d" >/dev/null; then echo "same             $d"; else echo "differs          $d"; fi
 done
+[ ! -f .github/workflows/agent-skills-sync.yml ] && grep -qs 'Agent skills sync' .claude/skills/README.md && echo "sync sentence    .claude/skills/README.md names a workflow this repo doesn't have"
 ```
 `wp-plugin-development` goes in every plugin repo. `wp-plugin-directory-guidelines` goes in public plugins and plugins deployed to WordPress.org. A theme gets its starter's skills instead (`wp-block-themes` and `wp-patterns` for a block theme, `wp-patterns` for a classic one), which this loop lists when `$STD` is the theme starter.
 
@@ -118,7 +120,7 @@ for f in .github/workflows/ci.yml composer.json phpcs.xml.dist phpcs-security.xm
   if [ ! -f "$f" ]; then echo "missing  $f"; elif cmp -s "$STD/$f" "$f"; then echo "same     $f"; else echo "differs  $f"; fi
 done
 for f in bin/presubmit/plugin.php bin/presubmit/accepted-warnings.txt; do
-  [ -d bin/presubmit ] && { [ -f "$f" ] && echo "present  $f" || echo "missing  $f"; }
+  [ -f "$STD/$f" ] && [ -d bin/presubmit ] && { [ -f "$f" ] && echo "present  $f" || echo "missing  $f"; }
 done
 git ls-files '*.json' | grep -E '(blueprint|playground)[^/]*\.json$' | sed 's/^/blueprint found  /'
 [ -f .github/workflows/agent-skills-sync.yml ] && echo "present  agent-skills-sync.yml: $(grep -m1 'SKILLS:' .github/workflows/agent-skills-sync.yml)"

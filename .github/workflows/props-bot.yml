@@ -5,6 +5,9 @@ name: Props Bot
 # out. Paste the "Co-authored-by" lines that fit into the description before
 # the squash-merge; nothing is added by itself.
 #
+# It sends the contributors' GitHub usernames and this repo's name to
+# WordPress.org, to find their accounts there. Delete this file to stop it.
+#
 # On a pull request from a fork, GitHub gives the pull_request event a read-only
 # token, so the list comes with the first comment there, for example
 # "@propsbot refresh". pull_request_target could comment right away, but GitHub
