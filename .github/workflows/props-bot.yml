@@ -29,7 +29,9 @@ jobs:
     permissions:
       pull-requests: write # to post the comment
     concurrency:
-      group: props-bot-${{ github.event.pull_request.number || github.event.issue.number }}
+      # Per event: a comment must not cancel the pull request's own run, which
+      # would leave a red mark on it.
+      group: props-bot-${{ github.event_name }}-${{ github.event.pull_request.number || github.event.issue.number }}
       cancel-in-progress: true
     if: >-
       (github.event_name == 'pull_request' && !github.event.pull_request.draft
