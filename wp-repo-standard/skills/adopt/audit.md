@@ -77,11 +77,12 @@ for f in .github/workflows/release.yml .github/workflows/deploy.yml .github/work
   elif cmp -s "$STD/$f" "$f"; then echo "same             $f"; else echo "differs          $f"; fi
 done
 ```
-The shared check and the recorded answers:
+The links to WP Repo Standard, and what the repo recorded about them:
 ```bash
 grep -oE 'wp-repo-standard/linked-issue@[0-9a-f]{40} # v[0-9.]+' .github/workflows/linked-issue.yml 2>/dev/null || echo "linked-issue.yml: no shared check"
-grep -E '^# (plugin version|shared check|badge):' .github/standard-version 2>/dev/null || echo "no recorded answers"
+grep -E '^# (plugin version|shared check|badge|plugin settings):' .github/standard-version 2>/dev/null || echo "nothing recorded"
 grep -q 'Built_with-WP_Repo_Standard' README.md 2>/dev/null && echo "badge: in the README" || echo "badge: not in the README"
+grep -q '"wp-repo-standard@wpgenius"' .claude/settings.json 2>/dev/null && echo "plugin settings: there" || echo "plugin settings: not there"
 ```
 With the shared check, `linked-issue.yml` always shows `differs`: that's expected. A shared-check version newer than the recorded plugin version is the update notice this run answers.
 
