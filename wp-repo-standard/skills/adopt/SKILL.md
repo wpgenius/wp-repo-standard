@@ -150,9 +150,11 @@ Create a branch from an up-to-date default branch, e.g. `git switch -c repo-stan
 - **PHPCS really scans** (tooling group): `vendor/bin/phpcs --report=summary` must list the plugin's files. A clean run that checked 0 files means an exclude pattern matched the whole checkout; for example, an absolute `/.claude/*` pattern hides everything when the repo sits in an agent's worktree inside a dot-folder, such as Claude Code's `.claude/worktrees/`. Fix the pattern (the standard anchors its folder excludes to the repo root with `type="relative"`, such as `^\.claude/*`; keep that when fitting `phpcs.xml.dist`), or run PHPCS from a checkout outside `.claude/`, before trusting the result. The list must not include `release/` either, where the pre-submission checks write a packaged copy.
 
 ## 6. Code restructuring: propose only
-Compare the code with the boilerplate's current structure (its README's "What's in the box" and its `src/` folders). Write a short proposal: what you'd move or rename, why, and the risk.
+Compare the code with the boilerplate's current structure (its README's "What you get" and "Plugin structure", and its `src/` folders). Write a short proposal: what you'd move or rename, why, and the risk.
 
 For a theme, compare with the matching theme starter's structure instead: the "Theme structure" section of its README (https://github.com/wpgenius/wordpress-classic-theme-boilerplate for a classic theme, https://github.com/wpgenius/wordpress-block-theme-boilerplate for a block theme: `templates/`, `parts/`, `patterns/`, `styles/` and `theme.json`). For a classic theme: read it as it is now. At the time of writing, root files hold no code, `functions.php` only loads `includes/theme-init.php`, functionality lives in one class per file in `includes/`, the CSS lives in `assets/css/`, and templates call action hooks while classes add the default markup from `template-parts/`.
+
+**Admin screens** (plugins with a settings screen): read `admin-screens.md` in the plugin folder, compare the screen with its layout and saving rules, and name at most three improvements. Suggest React only when its "PHP or React" part says it fits. A saved value that an error wipes is a bug, not one of the three: report it separately and offer its own issue.
 
 For anything that changes behaviour, say what existing sites would notice: renamed hooks, options, classes or namespaces.
 

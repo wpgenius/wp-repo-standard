@@ -17,7 +17,7 @@ Listed in the [Claude plugin directory](https://claude.ai/customize/plugins/id/7
 
 | Path | What |
 |---|---|
-| `wp-repo-standard/` | The plugin: `.claude-plugin/plugin.json`, `skills/`, `rules.md`, `other-agents.md` (how other coding agents run the commands), its README and LICENSE. Its icon (`.claude-plugin/icon.png`) is a copy of the root one; CI checks they match. This folder is what the Claude plugin directory reviews and what Claude Code installs. |
+| `wp-repo-standard/` | The plugin: `.claude-plugin/plugin.json`, `skills/`, `rules.md`, `admin-screens.md` (the guide for admin pages), `other-agents.md` (how other coding agents run the commands), its README and LICENSE. Its icon (`.claude-plugin/icon.png`) is a copy of the root one; CI checks they match. This folder is what the Claude plugin directory reviews and what Claude Code installs. |
 | `.claude-plugin/marketplace.json` | Lets people install straight from this repo (`source: ./wp-repo-standard`). |
 | `.github/` | CI, the release workflow and its scripts. Not part of the plugin. |
 | `linked-issue/` | The linked-issue check as a shared GitHub Action, for repos set up with the plugin. Not part of the plugin, but a change here makes a release too: Dependabot in those repos follows the release tags. |
