@@ -1,5 +1,7 @@
 # wp-repo-standard
 
+**Start, release and submit WordPress plugins and themes without setting up a repo by hand.** One command gives a new or existing project automatic releases, a protected `main` and checks for the WordPress.org review. It asks before anything goes out, and everything it adds is an ordinary file in your repo. [Why use it](wp-repo-standard/README.md#why-use-it)
+
 Source of the **WP Repo Standard** Claude Code plugin: `/wp-repo-standard:new` starts a new WordPress plugin, classic theme or block theme from the matching starter ([plugin](https://github.com/wpgenius/wordpress-plugin-boilerplate), [classic theme](https://github.com/wpgenius/wordpress-classic-theme-boilerplate), [block theme](https://github.com/wpgenius/wordpress-block-theme-boilerplate)), `/wp-repo-standard:adopt` brings an existing plugin or theme repo up to the standard, `/wp-repo-standard:submit` gets a plugin or theme through WordPress.org review, `/wp-repo-standard:security` reviews one for security holes, and `/wp-repo-standard:assets` makes the directory images (a plugin's icon, banner and screenshots, a theme's `screenshot.png`).
 
 **What the plugin does, how to install it and what it needs: [wp-repo-standard/README.md](wp-repo-standard/README.md).**

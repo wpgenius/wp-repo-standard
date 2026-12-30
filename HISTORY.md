@@ -31,7 +31,7 @@ A history from the first commit (13 December 2022) to 29 December 2026.
 | Commits on `main` | 77 | 85 |
 | Issues | 124, all closed | 86, of which 3 open |
 | Pull requests | 44, all merged | 47: 43 merged, 1 closed unmerged, 3 open |
-| Releases | 21 (v1.0.0 to v2.0.14) | 45 (v1.0.0 to v1.4.3) |
+| Releases | 21 (v1.0.0 to v2.0.14) | 46 (v1.0.0 to v1.5.0) |
 
 ## 1. The short version
 
@@ -327,6 +327,12 @@ This is the first stage with transcripts.
 - **What I learned:** a repo's settings can register the marketplace and turn the plugin on, but Claude Code doesn't install it from there. Each person installs it once per computer, so `AGENTS.md` makes the agent offer that.
 - **What changed:** plugin **v1.5.0**: the shared check, the badge and the plugin in `.claude/settings.json` are always added. Offering Props Bot to public repos follows separately ([S#155](https://github.com/wpgenius/wp-repo-standard/issues/155)).
 
+### Stage 27. Props Bot for others, and why to use this (30 December 2026)
+
+- **Problem:** Props Bot helped only this repo, and the READMEs listed features without saying why someone should pick this.
+- **Decision and why:** unlike the link and the badge, Props Bot is a question, and only for public repos: it sends contributors' GitHub usernames to WordPress.org, so the owner decides ([S#155](https://github.com/wpgenius/wp-repo-standard/issues/155)).
+- **What changed:** plugin **v1.6.0**: `new` and `adopt` offer Props Bot, the three starters carry its workflow ([B#176](https://github.com/wpgenius/wordpress-plugin-boilerplate/issues/176), [classic theme #35](https://github.com/wpgenius/wordpress-classic-theme-boilerplate/pull/35), [block theme #25](https://github.com/wpgenius/wordpress-block-theme-boilerplate/pull/25)), update runs leave fewer leftovers ([S#159](https://github.com/wpgenius/wp-repo-standard/issues/159)), and both READMEs say at the top what you gain ([S#158](https://github.com/wpgenius/wp-repo-standard/issues/158)).
+
 ## 3. Every feature
 
 ### Boilerplate: the plugin code
@@ -510,7 +516,7 @@ Dates are in India time.
 | 26 Dec 2026 | v1.1.33, v1.1.34 |
 | 28 Dec 2026 | v1.1.35 |
 | 29 Dec 2026 | v1.2.0, v1.3.0 |
-| 30 Dec 2026 | v1.4.0, v1.4.1, v1.4.2, v1.4.3 |
+| 30 Dec 2026 | v1.4.0, v1.4.1, v1.4.2, v1.4.3, v1.5.0 |
 
 ## Appendix B. Every pull request
 
@@ -564,6 +570,7 @@ Dates are in India time.
 | [B#168](https://github.com/wpgenius/wordpress-plugin-boilerplate/issues/168) | 29 Dec 2026 | Makarand | Security hardening: filter Load more items; password fields keep the saved value out of the page |
 | [B#170](https://github.com/wpgenius/wordpress-plugin-boilerplate/issues/170) | 29 Dec 2026 | Makarand | Linked issue check: fail when the referenced issue doesn't exist |
 | [B#174](https://github.com/wpgenius/wordpress-plugin-boilerplate/issues/174) | 30 Dec 2026 | Makarand | Starter sync fixes: neutral stamp-version.sh example, Actions PR note, renamed .pot header |
+| [B#176](https://github.com/wpgenius/wordpress-plugin-boilerplate/issues/176) | 30 Dec 2026 | Makarand | Add the Props Bot workflow to credit contributors |
 
 **Plugin**
 
@@ -624,3 +631,4 @@ Dates are in India time.
 | [S#150](https://github.com/wpgenius/wp-repo-standard/issues/150) | 30 Dec 2026 | Makarand | Ask before the first WordPress.org deploy, and block credits to AI tools |
 | [S#152](https://github.com/wpgenius/wp-repo-standard/issues/152) | 30 Dec 2026 | Makarand | List everyone to credit on each pull request with Props Bot |
 | [S#156](https://github.com/wpgenius/wp-repo-standard/issues/156) | 30 Dec 2026 | Makarand | Every repo gets the link to WP Repo Standard, the badge and the plugin |
+| [S#160](https://github.com/wpgenius/wp-repo-standard/issues/160) | 30 Dec 2026 | Makarand | Offer Props Bot to public repos, and say why to use WP Repo Standard |

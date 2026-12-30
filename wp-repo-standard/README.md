@@ -4,6 +4,15 @@ A Claude Code plugin that starts and sets up WordPress plugin, classic theme and
 
 The standard itself lives in [wpgenius/wordpress-plugin-boilerplate](https://github.com/wpgenius/wordpress-plugin-boilerplate), with two theme starters built on it: [wordpress-classic-theme-boilerplate](https://github.com/wpgenius/wordpress-classic-theme-boilerplate) and [wordpress-block-theme-boilerplate](https://github.com/wpgenius/wordpress-block-theme-boilerplate). Each version of this plugin is pinned to one reviewed commit of each, checked by SHA on download. Improvements to the starters reach you with the next plugin update.
 
+## Why use it
+
+- **One command sets up the whole repo.** `new` starts a plugin or theme that is ready for its first release. `adopt` does the same for a project you already have, in one pull request, and never restructures your code without your yes.
+- **Merging is releasing.** Each merge that changes the plugin or theme gets a version number, a changelog and a zip on GitHub. No tagging, no hand-edited `Stable tag`.
+- **Made for WordPress.org.** It checks your project against what the review teams flag before you upload, and helps you answer them afterwards.
+- **You stay in control.** It asks before anything leaves your computer, deploys are off until you turn them on, and it has no server of its own.
+- **No lock-in.** The workflows are ordinary files in your repo. Remove this plugin and your releases keep working.
+- **It stays current.** When the standard improves, your repo gets a pull request that says so.
+
 ## Commands
 
 | Command | What it does |
@@ -29,6 +38,7 @@ Each asks before anything outward-facing: creating a repo, changing GitHub setti
 - **The plugin in the repo's `.claude/settings.json`**, so someone who continues on another computer gets it offered. Each person still installs it themselves.
 - These three are always added. Ask to leave one out, or remove it later: adopt won't put it back.
 - **GitHub settings** (`bin/setup-github.sh`): squash-only merges, release labels, a release deploy key and a "Protect main" ruleset (on a private repo it needs a paid GitHub plan, see [Requirements](#requirements)).
+- Optional, for public repos: [Props Bot](https://github.com/WordPress/props-bot-action) lists the people to credit on each pull request.
 - Optional: CI with security checks on the lines each PR changes, PHPCS, PHPStan, unit tests and Plugin Check, community files, a WordPress Playground demo.
 
 ## Install
@@ -65,7 +75,7 @@ The plugin has no server of its own and collects or stores no personal data. Not
 
 **Problem reports:** when a command hits a problem in this plugin or the standard, it ends by showing you a short report (plugin version, pinned standard, shell and OS, what failed and the fix that worked) with nothing that identifies your project. Only with your yes does it open an issue on [wpgenius/wp-repo-standard](https://github.com/wpgenius/wp-repo-standard/issues), as you. Maintainers can set `WP_REPO_STANDARD_MAINTAINER_SESSION` to the name of their maintenance Claude session to get reports there instead.
 
-Deploys (FTPS, SSH, WordPress.org SVN) run later in your repo's GitHub Actions, not in this plugin, and stay off until you turn them on.
+Deploys (FTPS, SSH, WordPress.org SVN) run later in your repo's GitHub Actions, not in this plugin, and stay off until you turn them on. Props Bot, if you choose it, runs there too: it sends contributors' GitHub usernames and the repo's name to WordPress.org.
 
 ## Use your own standard
 

@@ -31,7 +31,7 @@ Ask everything in one round, with the recommended answer first. A question tool 
   - *on* (recommended, the standard): the changelog lists the closed issues;
   - *off*: PRs need no issue; the check always passes and the changelog uses PR titles.
 
-  If the audit found `REQUIRE_LINKED_ISSUE` already set, don't ask: keep that value and tell the user, unless they ask to change it.
+  If the audit found `REQUIRE_LINKED_ISSUE` already set, don't ask: keep that value and tell the user, unless they ask to change it. On an update run that can't read the variables (no `gh`), don't ask either: leave the setting alone, and leave `--linked-issue` out of the setup command you hand over.
 - **Deploy target:**
   - *none for now* (recommended);
   - *ftps*;
@@ -47,6 +47,7 @@ Ask everything in one round, with the recommended answer first. A question tool 
   - Say which boilerplate-only parts will be left out, from the audit's "Code shape": the block build, integration tests, the rename job.
 - **Security review:** read the existing code for security holes too? *After the standard PR* (recommended), *now*, or *not now*. It never holds up adopting the standard, and its findings are shown only to the user, never in the audit report's issues or the PR.
 - **Community files:** add `CONTRIBUTING.md`, `SECURITY.md`, the issue forms and the PR template? Recommended for public repos; optional for private ones.
+- **Props Bot:** only for a public repo with no recorded answer; worded as in "Props Bot" in the rules.
 - **Playground demo:** only for a public plugin. Add the blueprint and a "Try it in your browser" link? It works once the repo has a release.
 - **Version mismatch:** only if the audit warned that the header version is ahead of the latest tag. How should they be lined up? For example, a `release:minor` or `release:major` label on this PR, or correcting the header.
 - **Old workflows:** only if the audit found workflows that aren't in the standard. Replace or keep each one. An old release or deploy workflow must go, or every change would be released twice.
@@ -68,18 +69,21 @@ Create one issue per change you'll actually make, each with one type label (thes
 - **Requirements and agent files:** `REQUIREMENTS.md`, `AGENTS.md` and `CLAUDE.md`, whichever the audit (section 5) says are missing or lack a part. Not asked in step 2: they're part of the standard and don't ship. Label `maintenance` plus `changelog:skip`. A repo already on the standard gets this issue too when only the pointer to the skills is missing.
 - **Tooling group:** if chosen (name PHPStan and Plugin Check in it, and any job kept report-only).
 - **Community files:** if chosen.
+- **Props Bot:** if chosen.
 - **Playground demo:** if chosen.
 - **Tested up to:** if the audit says it's behind, as its own issue (bump it after testing on the latest WordPress).
 - **"Tested up to" out of the plugin header:** if audit section 4 found it in the main file, its own issue (Plugin Check rejects it there; `readme.txt` keeps it). Plugins only.
 - **Remove old workflows:** if chosen.
 
 ## 4. Branch and files
-Create a branch from an up-to-date default branch, e.g. `git switch -c repo-standard`. Then:
+Create a branch from an up-to-date default branch, e.g. `git switch -c repo-standard` (`repo-standard-update` or another free name when that branch is still there from an earlier run). Then:
 - **Copy as-is** from `$STD`:
   - `.github/workflows/release.yml`, `deploy.yml` and `linked-issue.yml`;
-  - `.github/scripts/*` (without the tooling group, leave out `security-check.sh`: only its CI job uses it);
+  - `.github/scripts/*` (without the tooling group, leave out `security-check.sh`, and remove an existing copy when no workflow or script uses it: only its CI job does);
   - `bin/setup-github.sh` (keep it executable);
-  - for a plugin, the WordPress skills from `$STD/.claude/skills/` as whole folders: `wp-plugin-development` always, and `wp-plugin-directory-guidelines` for a public plugin or a WordPress.org deploy. Copy `$STD/.claude/skills/LICENSE` and `README.md` with them (the skills' upstream licence and source); when the repo has no `agent-skills-sync.yml`, first change the README's sentence about the "Agent skills sync" workflow, in a temporary copy, to "Running `/wp-repo-standard:adopt` again updates them.", and copy that one (writing files under `.claude/` directly may be refused). They replace any older copy of the same folder; other skills in `.claude/skills/` stay. Claude Code asks before writing under `.claude/`; if that's refused, give the user the `cp -R` command to run. A theme gets its starter's skill folders the same way ("Themes" below). `.distignore` already keeps `/.claude` out of the zip.
+  - for a plugin, the WordPress skills from `$STD/.claude/skills/` as whole folders: `wp-plugin-development` always, and `wp-plugin-directory-guidelines` for a public plugin or a WordPress.org deploy. Copy `$STD/.claude/skills/LICENSE` and `README.md` with them (the skills' upstream licence and source); when the repo has no `agent-skills-sync.yml`, first change the README's sentence about the "Agent skills sync" workflow, in a temporary copy, to "Running `/wp-repo-standard:adopt` again updates them.", and copy that one (writing files under `.claude/` directly may be refused). The audit says `sync sentence` when an earlier run missed this. They replace any older copy of the same folder; other skills in `.claude/skills/` stay. Claude Code asks before writing under `.claude/`; if that's refused, give the user the `cp -R` command to run. A theme gets its starter's skill folders the same way ("Themes" below). `.distignore` already keeps `/.claude` out of the zip.
+- **`bin/rename.sh`**, only when the repo has it (made with `new`): it has done its work, so offer to delete it, or leave it as it is. Never update or run it.
+- **Props Bot** (if chosen): "Props Bot" in the rules.
 - **Link to WP Repo Standard** (always, no question): follow that section in the rules, after copying `linked-issue.yml`: the shared check, the badge, the plugin settings and the `AGENTS.md` section.
 - **Requirements and agent files:** follow "Requirements and agent files" in the rules.
   - `AGENTS.md` and `CLAUDE.md`: write or extend them from what the audit found.
@@ -142,7 +146,7 @@ Create a branch from an up-to-date default branch, e.g. `git switch -c repo-stan
 
   Fix `.distignore` until the list is right.
 - **Ignored runtime files:** run the audit's section 8 check again, now with the merged `.gitignore`. Nothing under a runtime folder may be ignored; fix the rule and commit the missing files (they may be missing from `main` today).
-- **PHP syntax:** run `find . -name '*.php' -not -path './vendor/*' -not -path './node_modules/*' -exec php -l {} \;`.
+- **PHP syntax:** run `find . -name '*.php' -not -path './vendor/*' -not -path './node_modules/*' -not -path './.claude/*' -exec php -l {} \;`.
 - **PHPCS really scans** (tooling group): `vendor/bin/phpcs --report=summary` must list the plugin's files. A clean run that checked 0 files means an exclude pattern matched the whole checkout; for example, an absolute `/.claude/*` pattern hides everything when the repo sits in an agent's worktree inside a dot-folder, such as Claude Code's `.claude/worktrees/`. Fix the pattern (the standard anchors its folder excludes to the repo root with `type="relative"`, such as `^\.claude/*`; keep that when fitting `phpcs.xml.dist`), or run PHPCS from a checkout outside `.claude/`, before trusting the result. The list must not include `release/` either, where the pre-submission checks write a packaged copy.
 
 ## 6. Code restructuring: propose only

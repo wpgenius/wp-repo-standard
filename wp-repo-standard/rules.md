@@ -39,11 +39,11 @@ Set `STD_KIND` first when a command says so: `classic-theme` or `block-theme` fo
 ```bash
 case "${STD_KIND:-plugin}" in
   classic-theme) STD_DEFAULT_REPO=wpgenius/wordpress-classic-theme-boilerplate
-                 STD_DEFAULT_SHA=4ac8b24e7b1f9544f07b74dbc167205100027d1c ;;   # pinned classic theme starter: v1.1.1 + security check on changed lines, agent files, linked-issue and rename fixes (2026-12-30)
+                 STD_DEFAULT_SHA=93fd9c590b2c178da35f298b0b26dbdd4af5411d ;;   # pinned classic theme starter: v1.1.1 + security check on changed lines, agent files, linked-issue and rename fixes, Props Bot (2026-12-30)
   block-theme)   STD_DEFAULT_REPO=wpgenius/wordpress-block-theme-boilerplate
-                 STD_DEFAULT_SHA=f6dee1d314d24c448c2077663242bd4d458b1d5d ;;   # pinned block theme starter: v1.0.0 + security check on changed lines, agent files, linked-issue and rename fixes (2026-12-30)
+                 STD_DEFAULT_SHA=189e230d612db774d0340f8ddc895db01b7a4846 ;;   # pinned block theme starter: v1.0.0 + security check on changed lines, agent files, linked-issue and rename fixes, Props Bot (2026-12-30)
   *)             STD_DEFAULT_REPO=wpgenius/wordpress-plugin-boilerplate
-                 STD_DEFAULT_SHA=6a394b571a33a9bb02c00948953520944e102cd5 ;;   # pinned standard: boilerplate v2.0.14 + linked-issue and rename fixes (2026-12-30)
+                 STD_DEFAULT_SHA=e51bd1e69594147db50029acb777b35588ad4207 ;;   # pinned standard: boilerplate v2.0.14 + linked-issue and rename fixes, Props Bot (2026-12-30)
 esac
 STD_REPO="${REPO_STANDARD_SOURCE:-$STD_DEFAULT_REPO}"
 STD_SHA="${REPO_STANDARD_SHA:-$STD_DEFAULT_SHA}"
@@ -101,7 +101,7 @@ Use `$STD/AGENTS.md` and `$STD/REQUIREMENTS.md` as the model for headings and le
   - an existing `AGENTS.md` gets the missing sections at the end;
   - an existing `CLAUDE.md` keeps its text and gets `@AGENTS.md` as its first line, unless it imports it already or is a symlink to it. Rules written only there don't reach other agents, so ask whether to move the ones that hold for everyone into `AGENTS.md`. Without a yes, leave them and add one line to `AGENTS.md`: "Read `CLAUDE.md` too: it has more rules for this repo." If the two files disagree, ask;
   - requirements kept elsewhere (a `docs/` file, a README section): link to them from `REQUIREMENTS.md` instead of copying.
-- **WordPress skills section** in `AGENTS.md`: agents other than Claude Code don't look in `.claude/skills/`, so list the ones the repo has:
+- **WordPress skills section** in `AGENTS.md`: agents other than Claude Code don't look in `.claude/skills/`, so list the ones the repo has. When `AGENTS.md` already lists them under another heading (the block theme starter does), that's enough: don't add a second list.
   ```markdown
   ## WordPress skills
   Before changing this repo's code, read and follow:
@@ -114,13 +114,13 @@ Use `$STD/AGENTS.md` and `$STD/REQUIREMENTS.md` as the model for headings and le
 - **None of them ship.** Check "Preview the package"; if one is listed, add it to the "Project-specific" block at the end of `.distignore` (`/AGENTS.md`, `/CLAUDE.md`, `/REQUIREMENTS.md`), creating the block if the merge didn't.
 
 ### Record the standard
-`.github/standard-version` says which standard the repo last took, and which parts of "Link to WP Repo Standard" the repo has. Write it with the plugin's folder and those values filled in (`yes`, `no` or `removed`); `$STD` and `$STD_REPO` come from the download:
+`.github/standard-version` says which standard the repo last took, and which parts of "Link to WP Repo Standard" the repo has. Write it with the plugin's folder and those values filled in (`yes`, `no` or `removed`), and the answer about Props Bot (`yes`, `no` or `not asked`, see "Props Bot"); `$STD` and `$STD_REPO` come from the download:
 ```bash
-PLUGIN_DIR="<this plugin's folder>"; SHARED_CHECK=yes; BADGE=yes; SETTINGS=yes
+PLUGIN_DIR="<this plugin's folder>"; SHARED_CHECK=yes; BADGE=yes; SETTINGS=yes; PROPS_BOT="not asked"
 VER=$(grep -m1 '"version"' "$PLUGIN_DIR/.claude-plugin/plugin.json" | grep -oE '[0-9]+\.[0-9]+\.[0-9]+')
 { git -C "$STD" log -1 --format='%H%n# wp-repo-standard pinned standard, %cs'
-  printf '# source: %s\n# plugin version: %s\n# shared check: %s\n# badge: %s\n# plugin settings: %s\n' \
-    "$STD_REPO" "$VER" "$SHARED_CHECK" "$BADGE" "$SETTINGS"
+  printf '# source: %s\n# plugin version: %s\n# shared check: %s\n# badge: %s\n# plugin settings: %s\n# props bot: %s\n' \
+    "$STD_REPO" "$VER" "$SHARED_CHECK" "$BADGE" "$SETTINGS" "$PROPS_BOT"
 } > .github/standard-version
 ```
 
@@ -182,6 +182,15 @@ Claude Code only: if you have no `wp-repo-standard` skills in this session, the 
 
     claude plugin marketplace add wpgenius/wp-repo-standard && claude plugin install wp-repo-standard@wpgenius
 ```
+
+### Props Bot
+Optional, and only for a **public** repo: WordPress's own [Props Bot](https://github.com/WordPress/props-bot-action) comments on each pull request with ready-made `Co-authored-by` lines for its authors, reviewers, commenters and issue reporters, and leaves out bots and AI tools. Someone still pastes the lines into the PR description before the merge.
+- **The question**, with *yes* recommended for a project that takes outside contributions: "List the people to credit on each pull request, with WordPress's Props Bot?" Say in it that contributors' GitHub usernames and the repo's name are sent to WordPress.org, to find their accounts there.
+- **Ask once.** `# props bot:` in `.github/standard-version` holds the answer. `yes` and `no` aren't asked again. A private repo isn't asked: record `not asked`, so a later run asks once it's public. A repo that already runs `WordPress/props-bot-action` isn't asked either: keep its workflow and record `yes`.
+- **Yes:** copy `$STD/.github/workflows/props-bot.yml` as-is. If the pinned standard doesn't have the file, say so and record `not asked`. The same limit on which actions may run applies as for the shared check above.
+- **No**, or a private repo: the repo doesn't get the file; `new` deletes it, with the mentions of Props Bot in the files it keeps. Without a clear yes, it's no file and `not asked`.
+- `yes` with no such workflow in the repo means someone removed it: leave it out and record `no`.
+- On a pull request from a fork the list comes only after the first comment there, for example `@propsbot refresh`. Say this in the PR.
 
 ### Name check
 For a plugin headed to WordPress.org, before its name is final. The slug comes from the name and can't change after approval, and a rename later means a new text domain, zip and review round.
@@ -292,6 +301,7 @@ One line of badges under the README's title, in this order. Replace `OWNER/REPO`
 - **Deploys:** `deploy.yml`, with an on/off switch. It deploys only while the repo variable `DEPLOY_ENABLED` is `true`, which is off by default. `DEPLOY_METHOD` picks the target: `ftps`, `ssh` or `wporg`. FTPS and SSH deploy every release; `wporg` deploys a release only when Deploy is run by hand for it (the Release run says so), unless the repo variable `WPORG_AUTO_DEPLOY` is `true`. An automatic deploy waits `DEPLOY_DELAY_MINUTES` (default 15) and deploys only if its release is still the newest, so when several PRs merge in a row, only the last release deploys. Manual runs deploy at once.
 - **Linked issue check:** `linked-issue.yml`. A PR must close an issue, and the release changelog is built from those issues. It has an on/off switch, the repo variable `REQUIRE_LINKED_ISSUE`: on unless it is `false`. When off, the check still runs but always passes (so the required check stays green), and the changelog uses PR titles. On is the standard; off suits repos that don't want an issue for every PR. The check is a copied script, or the shared action from this plugin's repo if the user chose update notices ("Link to WP Repo Standard").
 - **Dependabot** for GitHub Actions.
+- **Props Bot** (optional, public repos): `props-bot.yml` lists the people to credit on each pull request.
 - **Recorded standard:** `.github/standard-version` holds the full commit of the standard the repo last took (written by adopt and new), so a later adopt run lists exactly what changed upstream since. It also holds this plugin's version and which links to WP Repo Standard the repo has.
 - **WordPress skills for coding agents:** `.claude/skills/wp-plugin-development` (security, hooks, lifecycle) and `.claude/skills/wp-plugin-directory-guidelines` (the WordPress.org guidelines and Plugin Check), copied from WordPress/agent-skills by the boilerplate and kept current there. They're committed to the repo, so Claude Code uses them in every session there, other agents through the list in `AGENTS.md` ("Requirements and agent files"), and they never ship. The starters also have a monthly `agent-skills-sync.yml` that updates them; adopt doesn't add it, because an adopt run refreshes the skills too.
 - **Setup script:** `bin/setup-github.sh` applies the GitHub settings that templates don't copy:
