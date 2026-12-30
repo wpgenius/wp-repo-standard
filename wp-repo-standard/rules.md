@@ -101,7 +101,7 @@ Use `$STD/AGENTS.md` and `$STD/REQUIREMENTS.md` as the model for headings and le
   - an existing `AGENTS.md` gets the missing sections at the end;
   - an existing `CLAUDE.md` keeps its text and gets `@AGENTS.md` as its first line, unless it imports it already or is a symlink to it. Rules written only there don't reach other agents, so ask whether to move the ones that hold for everyone into `AGENTS.md`. Without a yes, leave them and add one line to `AGENTS.md`: "Read `CLAUDE.md` too: it has more rules for this repo." If the two files disagree, ask;
   - requirements kept elsewhere (a `docs/` file, a README section): link to them from `REQUIREMENTS.md` instead of copying.
-- **WordPress skills section** in `AGENTS.md`: agents other than Claude Code don't look in `.claude/skills/`, so list the ones the repo has:
+- **WordPress skills section** in `AGENTS.md`: agents other than Claude Code don't look in `.claude/skills/`, so list the ones the repo has. When `AGENTS.md` already lists them under another heading (the block theme starter does), that's enough: don't add a second list.
   ```markdown
   ## WordPress skills
   Before changing this repo's code, read and follow:
@@ -188,7 +188,7 @@ Optional, and only for a **public** repo: WordPress's own [Props Bot](https://gi
 - **The question**, with *yes* recommended for a project that takes outside contributions: "List the people to credit on each pull request, with WordPress's Props Bot?" Say in it that contributors' GitHub usernames and the repo's name are sent to WordPress.org, to find their accounts there.
 - **Ask once.** `# props bot:` in `.github/standard-version` holds the answer. `yes` and `no` aren't asked again. A private repo isn't asked: record `not asked`, so a later run asks once it's public. A repo that already runs `WordPress/props-bot-action` isn't asked either: keep its workflow and record `yes`.
 - **Yes:** copy `$STD/.github/workflows/props-bot.yml` as-is. If the pinned standard doesn't have the file, say so and record `not asked`. The same limit on which actions may run applies as for the shared check above.
-- **No:** the repo doesn't get the file; `new` deletes it. Without a clear yes, it's no file and `not asked`.
+- **No**, or a private repo: the repo doesn't get the file; `new` deletes it, with the mentions of Props Bot in the files it keeps. Without a clear yes, it's no file and `not asked`.
 - `yes` with no such workflow in the repo means someone removed it: leave it out and record `no`.
 - On a pull request from a fork the list comes only after the first comment there, for example `@propsbot refresh`. Say this in the PR.
 

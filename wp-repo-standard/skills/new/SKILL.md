@@ -69,7 +69,7 @@ Before creating anything, confirm the plan in one message:
 7. **Check:**
    - No leftover boilerplate names (anything unintended is a miss):
      ```bash
-     grep -rIn -e wordpress-plugin-boilerplate -e 'Plugin boilerplate for WordPress' -ie myplugin --exclude-dir={.git,vendor,node_modules} --exclude=rename.sh .
+     grep -rIn -e wordpress-plugin-boilerplate -e 'Plugin boilerplate for WordPress' -ie myplugin --exclude-dir={.git,vendor,node_modules} --exclude={rename.sh,standard-version} .
      ```
      `bin/rename.sh` is left out because it holds the starter's names on purpose.
    - `php -l` passes on all PHP files.
@@ -114,7 +114,7 @@ The same steps, with these differences. Where they don't say, follow the theme s
 - **Version check (step 3.5):** the `style.css` `Version:` is `1.0.0`, and "Tested up to" in `style.css` and `readme.txt` is the latest WordPress.
 - **README (step 3.6):** keep the starter's "Theme structure" and "Local development" notes where they apply. Keep the starter's `.claude/skills/` (`wp-block-themes` and `wp-patterns` for a block theme, `wp-patterns` for a classic one); `AGENTS.md` lists them.
 - **Requirements (step 2):** ask what kind of site it's for, which templates, patterns and style variations the first version needs, and what belongs in a plugin instead.
-- **Check (step 3.7):** grep for the starter's names (`wordpress-block-theme-boilerplate` or `wordpress-classic-theme-boilerplate`, and their display names) instead of the plugin ones, also with `--exclude=rename.sh`. Run the theme's own Theme Check with `bin/presubmit/run.sh` (the argument for Theme Check only is in its header comment: `check` in the block starter, `themecheck` in the classic one) and say what it needs first.
+- **Check (step 3.7):** grep for the starter's names (`wordpress-block-theme-boilerplate` or `wordpress-classic-theme-boilerplate`, and their display names) instead of the plugin ones, also with `--exclude={rename.sh,standard-version}`. Run the theme's own Theme Check with `bin/presubmit/run.sh` (the argument for Theme Check only is in its header comment: `check` in the block starter, `themecheck` in the classic one) and say what it needs first.
 - **Commit message (step 4.3):** "Start <Name> from wordpress-block-theme-boilerplate" (or `-classic-`). `bin/setup-github.sh OWNER/SLUG --linked-issue on|off` works the same.
 - **Report (step 5):** the first push publishes v1.0.0 with the theme zip; the version comes from `style.css`.
 
