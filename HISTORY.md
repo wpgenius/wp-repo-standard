@@ -31,7 +31,7 @@ A history from the first commit (13 December 2022) to 29 December 2026.
 | Commits on `main` | 77 | 85 |
 | Issues | 124, all closed | 86, of which 3 open |
 | Pull requests | 44, all merged | 47: 43 merged, 1 closed unmerged, 3 open |
-| Releases | 21 (v1.0.0 to v2.0.14) | 46 (v1.0.0 to v1.5.0) |
+| Releases | 21 (v1.0.0 to v2.0.14) | 47 (v1.0.0 to v1.6.0) |
 
 ## 1. The short version
 
@@ -333,6 +333,13 @@ This is the first stage with transcripts.
 - **Decision and why:** unlike the link and the badge, Props Bot is a question, and only for public repos: it sends contributors' GitHub usernames to WordPress.org, so the owner decides ([S#155](https://github.com/wpgenius/wp-repo-standard/issues/155)).
 - **What changed:** plugin **v1.6.0**: `new` and `adopt` offer Props Bot, the three starters carry its workflow ([B#176](https://github.com/wpgenius/wordpress-plugin-boilerplate/issues/176), [classic theme #35](https://github.com/wpgenius/wordpress-classic-theme-boilerplate/pull/35), [block theme #25](https://github.com/wpgenius/wordpress-block-theme-boilerplate/pull/25)), update runs leave fewer leftovers ([S#159](https://github.com/wpgenius/wp-repo-standard/issues/159)), and both READMEs say at the top what you gain ([S#158](https://github.com/wpgenius/wp-repo-standard/issues/158)).
 
+### Stage 28. Admin screens: PHP or React (30 December 2026)
+
+- **Problem:** I had forked LUBUS's [WPUI](https://github.com/lubusIN/wpui), a set of admin layouts made from WordPress's React components, and wondered whether plugins made with `new` could use it to build admin screens faster.
+- **What I learned:** the settings screen of a published gallery plugin was rebuilt with React as a local trial. It was better to use, but mostly because of its layout. React made no speed difference on WordPress 7.2 and was slower on 5.8.
+- **Decision and why:** the layout and saving rules become a guide for every plugin. `new` asks which kind of screen is wanted, with PHP as the default. WPUI is a source of ideas, not a dependency. A ready-made React example waits until a real plugin needs it ([B#177](https://github.com/wpgenius/wordpress-plugin-boilerplate/issues/177)).
+- **What changed:** plugin **v1.7.0**: `admin-screens.md` and the question ([S#161](https://github.com/wpgenius/wp-repo-standard/issues/161)), and small gaps in `new` ([S#162](https://github.com/wpgenius/wp-repo-standard/issues/162)).
+
 ## 3. Every feature
 
 ### Boilerplate: the plugin code
@@ -516,7 +523,7 @@ Dates are in India time.
 | 26 Dec 2026 | v1.1.33, v1.1.34 |
 | 28 Dec 2026 | v1.1.35 |
 | 29 Dec 2026 | v1.2.0, v1.3.0 |
-| 30 Dec 2026 | v1.4.0, v1.4.1, v1.4.2, v1.4.3, v1.5.0 |
+| 30 Dec 2026 | v1.4.0, v1.4.1, v1.4.2, v1.4.3, v1.5.0, v1.6.0 |
 
 ## Appendix B. Every pull request
 

@@ -154,6 +154,8 @@ Compare the code with the boilerplate's current structure (its README's "What's 
 
 For a theme, compare with the matching theme starter's structure instead: the "Theme structure" section of its README (https://github.com/wpgenius/wordpress-classic-theme-boilerplate for a classic theme, https://github.com/wpgenius/wordpress-block-theme-boilerplate for a block theme: `templates/`, `parts/`, `patterns/`, `styles/` and `theme.json`). For a classic theme: read it as it is now. At the time of writing, root files hold no code, `functions.php` only loads `includes/theme-init.php`, functionality lives in one class per file in `includes/`, the CSS lives in `assets/css/`, and templates call action hooks while classes add the default markup from `template-parts/`.
 
+**Admin screens** (plugins with a settings screen): read `admin-screens.md` in the plugin folder, compare the screen with its layout and saving rules, and name at most three improvements. Suggest React only when its "PHP or React" part says it fits. A saved value that an error wipes is a bug: report it as its own finding.
+
 For anything that changes behaviour, say what existing sites would notice: renamed hooks, options, classes or namespaces.
 
 Do nothing until the user says yes. Then do it in its own issues and its own PR, after the standard PR.
